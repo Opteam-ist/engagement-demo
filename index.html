@@ -99,7 +99,9 @@ body[data-role=lid] .seg,body[data-role=lid] #tsel{display:none}
 .dnt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 12px;background:var(--jon);color:var(--jonk);font-size:13px;padding:6px 12px;margin:0 0 18px}
 .dnt .lnk{color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:32px;padding:4px 6px}
 .capa{display:inline-block;margin-left:8px;font-size:12px;padding:2px 8px;border:1px solid var(--rule);color:var(--ink2)}
-.capa.medida,.capa.opc{background:var(--h4);border-color:var(--h4);color:var(--ink)}
+.capa{border:0;color:var(--ink);font-weight:600}.capa.base{background:light-dark(#dbe4ff,#243266)}.capa.medida{background:var(--h4)}.capa.opc{background:var(--h2)}
+.ps2{font:300 22px/1.25 "STK Serif",Georgia,serif;margin:0 0 10px}
+.bvh{display:block;font:300 30px/1.1 "STK Serif",Georgia,serif;color:var(--ink);margin:0 0 6px}
 .cnote{background:var(--jon);color:var(--jonk);font-size:13.5px;padding:10px 12px;margin:6px 0 6px}
 .por{margin-top:10px}.por label{display:block;font-size:13.5px;color:var(--ink2);margin-bottom:4px}.por label span{color:var(--mute);font-size:12px}
 .svw .por textarea{min-height:64px}
@@ -121,6 +123,17 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
 <body>
 <style>
 .dbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px max(3vw,16px);background:var(--jon);color:var(--jonk);font-size:13.5px}
+.avw{max-width:1180px;margin:0 auto;padding:22px max(3vw,16px) 56px;width:100%}
+.avw h1{font-size:clamp(30px,3.6vw,42px);margin:6px 0 4px}
+.avc{display:flex;align-items:flex-end;gap:6px;height:170px;margin:14px 0 6px;padding-top:10px}
+.avc .d{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative}
+.avc .d i{display:block;background:var(--acc)}
+.avc .d.f i{background:none;border:1px dashed var(--rule);height:100%!important}
+.avc .d span{font-size:11.5px;color:var(--mute);text-align:center;margin-top:4px}
+.avc .d.hoy span{color:var(--ink);font-weight:600}
+.avc .d em{position:absolute;top:-2px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;color:var(--mau);font-weight:600}
+.avr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 14px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.avr .rx{grid-column:1/-1}
 .dbar .dbl{font-weight:600;white-space:nowrap}
 .dseg{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .dseg>*,#dvw>*{flex:none}
@@ -159,6 +172,7 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
   <span class="dbl">Solo en el demo</span>
   <div class="dseg" role="group" aria-label="Recorrido del demo">
     <button data-dv="sv" aria-pressed="false">Encuesta del colaborador</button>
+    <button data-dv="av" aria-pressed="false">Avance de participación</button>
     <span class="dsep">Resultados como</span>
     <button data-dv="admin" aria-pressed="false">Superadministrador</button>
     <button data-dv="dir" aria-pressed="false">Director Comercial</button>
@@ -218,10 +232,16 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
     <p style="max-width:64ch;color:var(--ink2);font-size:16px;margin:0">Este demo usa una organización ficticia de 1,200 personas, con su estructura, sus sedes y sus respuestas. Recorre las dos caras de la plataforma: lo que vive un colaborador al responder y lo que ve cada perfil al recibir los resultados.</p>
     <div class="crd">
       <div><span class="sm">Colaborador</span><h2>Responder la encuesta</h2><p>Cada persona recibe una liga personal. La abre en el teléfono o en la computadora, responde sin usuario ni contraseña, puede pausar y seguir después, y la liga se cierra al enviar.</p><div class="acts"><button class="btn" data-dv="sv">Abrir la encuesta</button></div></div>
+      <div><span class="sm">Durante la aplicación</span><h2>Seguir el avance</h2><p>Qué porcentaje de cada dirección, área o sede ya respondió y cuántas personas faltan, día por día, sin nombres.</p><div class="acts"><button class="btn sec" data-dv="av">Ver el avance</button></div></div>
       <div><span class="sm">Quienes reciben resultados</span><h2>Ver los resultados</h2><p>Cada perfil entra con su correo y su contraseña y ve solo lo que le toca, con candados que cuidan la confidencialidad.</p><div class="acts"><button class="btn" data-dv="admin">Superadministrador</button><button class="btn sec" data-dv="dir">Director Comercial</button><button class="btn sec" data-dv="ger">Gerente de área</button><button class="btn sec" data-dv="lid">Líder de equipo</button></div></div>
       <div><span class="sm">Antes de empezar</span><h2>Guía del demo</h2><p>Qué hay en cada pestaña, cómo se leen la matriz y el mapa de prioridades, de dónde salen los comentarios y las acciones sugeridas.</p><div class="acts"><button class="btn sec" data-guia>Abrir la guía</button></div></div>
     </div>
   </div>
+</div>
+
+<div id="av" class="scr" hidden>
+  <header class="hd"><img src="logo.png" alt="Opteamist" width="86" height="22"><div class="hdt"><b>Engagement for Execution™</b><span>Avance de participación · Encuesta de engagement 2027 · Distribuidora Demo</span><span class="tag">Datos ficticios</span></div></header>
+  <main class="avw" id="avw"><p class="note">Cargando el avance…</p></main>
 </div>
 
 <div id="sv" class="scr" hidden>
@@ -587,10 +607,10 @@ let SES=null;try{SES=JSON.parse(sessionStorage.getItem("op-ses")||"null")}catch(
 const setSes=s=>{SES=s;try{s?sessionStorage.setItem("op-ses",JSON.stringify(s)):sessionStorage.removeItem("op-ses")}catch(e){}};
 const TOKEN="K7QM-2XP9";
 const CLIENTES={biodist:"Biodist"};let CLI=null;try{CLI=CLIENTES[(new URLSearchParams(location.search).get("cliente")||"").toLowerCase()]||null}catch(e){}
-if(CLI){$("#bvk").textContent="Demo para "+CLI;$("#bvs").textContent="Preparamos este recorrido para "+CLI+": la encuesta que responde cada colaborador y los resultados que ve cada perfil.";}
+if(CLI){$("#bvk").innerHTML=(CLI==="Biodist"?'<span class="bvh">Hola, Cesar.</span>':"")+"Demo para "+CLI+(CLI==="Biodist"?". Así se personaliza la liga de cada persona.":"");$("#bvs").textContent="Preparamos este recorrido para "+CLI+": la encuesta que responde cada colaborador y los resultados que ve cada perfil.";}
 const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
-const show=id=>{["bv","gate","home","sv","tb"].forEach(s=>{$("#"+s).hidden=s!==id});$("#dbar").hidden=id==="gate"||id==="bv";$("#dbar").classList.toggle("anon",!SES);$("#dvw").hidden=id!=="sv";
-  document.querySelectorAll("#dbar [data-dv]").forEach(b=>b.setAttribute("aria-pressed",id==="sv"?b.dataset.dv==="sv":id==="tb"&&b.dataset.dv===((SES&&SES.v)||"admin")));window.scrollTo(0,0)};
+const show=id=>{["bv","gate","home","sv","tb","av"].forEach(s=>{$("#"+s).hidden=s!==id});$("#dbar").hidden=id==="gate"||id==="bv";$("#dbar").classList.toggle("anon",!SES);$("#dvw").hidden=id!=="sv";
+  const cdv=id==="sv"?"sv":id==="av"?"av":id==="tb"?((SES&&SES.v)||"admin"):"";document.querySelectorAll("#dbar [data-dv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dv===cdv));window.scrollTo(0,0)};
 let DP=null;
 const loadD=()=>DP||(DP=(async()=>{
   const res=await fetch("datos.json");if(!res.body){D=await res.json()}else{const rd=res.body.getReader();let got=0,parts=[];
@@ -629,6 +649,7 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(h.startsWith("r/")){show("sv");svStart(h.slice(2));return}
   if(!SES){if(h==="entrar"){show("gate");return}show("bv");return}
+  if(h==="avance"){show("av");loadD().then(()=>{if(D)avance()});return}
   if(TABS.includes(h)){if(!SES.v)setRole("admin");ST.tab=h;show("tb");enterTb();return}
   show("home");$("#hola").textContent=SES.n?`Hola, ${SES.n}`:"Hola";loadD();
 }
@@ -642,12 +663,13 @@ $("#lf").addEventListener("submit",async ev=>{ev.preventDefault();const u=$("#lu
   $("#le").textContent="";$("#lp").value="";setSes({n:x.n,v:null});go("inicio")});
 
 document.addEventListener("click",ev=>{
-  const dv=ev.target.closest("[data-dv]");if(dv){const v=dv.dataset.dv;if(v==="sv"){go("r/"+TOKEN);return}setRole(v);ST.tab=ST.tab&&TABS.includes(ST.tab)&&!(v==="lid"&&ST.tab==="comparar")?ST.tab:"resumen";if(location.hash==="#"+ST.tab){show("tb");enterTb()}else location.hash=ST.tab;return}
+  const dv=ev.target.closest("[data-dv]");if(dv){const v=dv.dataset.dv;if(v==="sv"){go("r/"+TOKEN);return}if(v==="av"){go("avance");return}setRole(v);ST.tab=ST.tab&&TABS.includes(ST.tab)&&!(v==="lid"&&ST.tab==="comparar")?ST.tab:"resumen";if(location.hash==="#"+ST.tab){show("tb");enterTb()}else location.hash=ST.tab;return}
   if(ev.target.closest("[data-guia]")){openGuide();return}
   if(ev.target.closest("[data-home]")){go("inicio");return}
   if(ev.target.closest("[data-out]")){setSes(null);ST.sel=[];history.replaceState(null,"",location.pathname+location.search);route();return}
   if(ev.target.closest("[data-bvl]")){history.replaceState(null,"",location.pathname+location.search);route();return}
   const fr=ev.target.closest("[data-fr]");if(fr){$("#sv").classList.toggle("tel",fr.dataset.fr==="tel");document.querySelectorAll("[data-fr]").forEach(b=>b.setAttribute("aria-pressed",b===fr));return}
+  const avd=ev.target.closest("[data-avd]");if(avd){ST.avd=+avd.dataset.avd;avance();return}
   const ac=ev.target.closest("[data-acc]");if(ac){ST.acc=ac.dataset.acc===""?null:+ac.dataset.acc;render();return}
   if(ev.target.closest("[data-sv]")){SV.step=1;svSave();svRender();svTop();return}
   const nv=ev.target.closest("[data-svn]");if(nv&&!nv.disabled){const d=+nv.dataset.svn;if(d>0&&SV.step===SECS.length)SV.done=true;else SV.step=Math.max(0,SV.step+d);svSave();svRender();svTop();return}
@@ -671,17 +693,18 @@ HOW.comparar=()=>{const g=ST.sel.length?ST.sel.map(x=>nm(x[0],x[1])).join(" · "
 const how=t=>`<details class="how"${ST.how?" open":""}><summary>Cómo se lee esta pestaña</summary><div>${typeof HOW[t]==="function"?HOW[t]():HOW[t]}</div></details>`;
 document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("how"))ST.how=e.target.open},true);
 const GUIA=()=>`<p>Este demo de Opteamist Engagement for Execution™ usa una organización ficticia de 1,200 personas. Las cifras y los comentarios son ficticios, pero se calculan igual que en un proyecto real.</p>
-<h3>1. Los perfiles del demo</h3><p>La franja amarilla de arriba existe solo en el demo. Sirve para recorrer la plataforma desde cada perfil sin entrar y salir con distintos usuarios. El superadministrador ve toda la organización y todos los equipos. El director comercial ve solo su dirección, el gerente solo su área y el líder solo su equipo. En la plataforma, cada persona entra con su correo y su contraseña y ve únicamente lo suyo.</p>
+<h3>1. Los perfiles del demo</h3><p>La franja amarilla de arriba existe solo en el demo. Sirve para recorrer la plataforma desde cada perfil sin entrar y salir con distintos usuarios. El superadministrador ve toda la organización y todos los equipos, y también el avance de participación. El director comercial ve solo su dirección, el gerente solo su área y el líder solo su equipo. En la plataforma, cada persona entra con su correo y su contraseña y ve únicamente lo suyo.</p>
 <h3>2. La encuesta del colaborador</h3><p>«Encuesta del colaborador» muestra lo que ve una persona al abrir su liga personal. No necesita usuario ni contraseña: la liga es suya y sirve para responder una sola vez. Puede pausar y seguir después, y la liga se cierra al enviar. Con «Pantalla» se cambia entre la vista de computadora y la de teléfono, que es como la responderá la mayoría del personal operativo.</p>
-<h3>3. Elegir qué ver</h3><p>A la izquierda están las etiquetas, agrupadas en organización, ubicación y jornada, personas, talento y grupos de afinidad. Al tocar una, todo el tablero se enfoca en ese grupo. Se pueden combinar hasta tres, por ejemplo Comercial, Mujer y Millennials. El número junto a cada etiqueta dice cuántas personas respondieron en ese grupo con lo que ya está elegido. Las áreas aparecen al elegir una dirección. En el teléfono, las etiquetas están en el botón «Filtros».</p>
-<h3>4. Los candados</h3><p>Un candado marca un grupo que no se muestra, por una de dos razones: que tenga menos de 5 respuestas, o que, comparado con el grupo de arriba, deje calcular por resta el resultado de menos de 5 personas. Los comentarios piden 10 personas que hayan escrito algo. Un ejemplo de la segunda regla, como superadministrador: elige Dirección General y luego Hombre.</p>
-<h3>5. Resumen</h3>${HOW.resumen}
-<h3>6. Palancas y la matriz</h3>${HOW.palancas}
-<h3>7. Comparar: el Execution Priorities Map™</h3>${HOW.comparar0}${HOW.comparar1}
-<h3>8. Comentarios</h3>${HOW.comentarios}
-<h3>9. Acciones</h3>${HOW.acciones}
-<h3>10. Momento y servicio</h3>${HOW.momento}
-<h3>11. Mi equipo</h3><p>Cada líder con 5 respuestas o más en su equipo tiene su propia vista, con las mismas pestañas salvo la comparación. Los equipos con menos respuestas cuentan en el resultado de su área, pero no tienen vista propia.</p>`;
+<h3>3. El avance de participación</h3><p>«Avance de participación» muestra cómo sigue la aplicación Recursos Humanos: el porcentaje que ya respondió, día por día, y por dirección, área, sede, turno u otra etiqueta, con cuántas personas faltan en cada grupo. La empresa ve porcentajes y cuántas personas faltan. La lista exacta de quién falta solo la tiene Opteamist, y la usa para mandar recordatorios a esas personas y a nadie más.</p>
+<h3>4. Elegir qué ver</h3><p>A la izquierda están las etiquetas, agrupadas en organización, ubicación y jornada, personas, talento y grupos de afinidad. Al tocar una, todo el tablero se enfoca en ese grupo. Se pueden combinar hasta tres, por ejemplo Comercial, Mujer y Millennials. El número junto a cada etiqueta dice cuántas personas respondieron en ese grupo con lo que ya está elegido. Las áreas aparecen al elegir una dirección. En el teléfono, las etiquetas están en el botón «Filtros».</p>
+<h3>5. Los candados</h3><p>Un candado marca un grupo que no se muestra, por una de dos razones: que tenga menos de 5 respuestas, o que, comparado con el grupo de arriba, deje calcular por resta el resultado de menos de 5 personas. Los comentarios piden 10 personas que hayan escrito algo. Un ejemplo de la segunda regla, como superadministrador: elige Dirección General y luego Hombre.</p>
+<h3>6. Resumen</h3>${HOW.resumen}
+<h3>7. Palancas y la matriz</h3>${HOW.palancas}
+<h3>8. Comparar: el Execution Priorities Map™</h3>${HOW.comparar0}${HOW.comparar1}
+<h3>9. Comentarios</h3>${HOW.comentarios}
+<h3>10. Acciones</h3>${HOW.acciones}
+<h3>11. Momento y servicio</h3>${HOW.momento}
+<h3>12. Mi equipo</h3><p>Cada líder con 5 respuestas o más en su equipo tiene su propia vista, con las mismas pestañas salvo la comparación. Los equipos con menos respuestas cuentan en el resultado de su área, pero no tienen vista propia.</p>`;
 
 // ===== Acciones =====
 const W0="Líderes del grupo";
@@ -758,23 +781,40 @@ function acciones(r){
   return`${head}${pick}${showing.map(card).join("")}<div class="blk" style="margin-top:30px"><b>De la sugerencia al plan</b><p class="rx" style="max-width:76ch">Estas acciones salen del banco de iniciativas de Opteamist, elegidas y ajustadas con los datos de este grupo: dónde trabaja, en qué turno, cuántos líderes tiene y qué dicen sus comentarios. Son el punto de partida. El plan a la medida, con contenidos, responsables, calendario y metas por equipo, se diseña con Opteamist en una sesión de planeación con cada dirección.</p></div>`;
 }
 
+// ===== Avance de participación =====
+function avance(){
+  const A=D.avance,inv=A.invitados,hoy=A.hoy,resp=A.serie[hoy-1],pct=Math.round(100*resp/inv),di=ST.avd||0,dm=A.dims[di];
+  const rec=new Set(A.recordatorios.map(r=>r[0]));
+  const bars=Array.from({length:A.dias},(_,i)=>{const d=i+1,f=d>hoy,v=f?0:A.serie[i];return`<div class="d${f?" f":""}${d===hoy?" hoy":""}" title="${f?`Día ${d}`:`Día ${d}: ${Math.round(100*v/inv)}%`}">${rec.has(d)?`<em>${d===1?"Inicio":"Rec."}</em>`:""}<i style="height:${f?100:Math.max(2,100*v/inv)}%"></i><span>${d}</span></div>`}).join("");
+  const g=dm.grupos.map(x=>({n:x[0],i:x[1],r:x[2],p:Math.round(100*x[2]/x[1])})).sort((a,b)=>a.p-b.p);
+  const rows=g.map(x=>`<div class="avr"><span>${esc(x.n)}</span><span class="rx" style="grid-column:auto;text-align:right">${fmt(x.r)} de ${fmt(x.i)} · faltan ${fmt(x.i-x.r)}</span><b style="font-weight:600">${x.p}%</b><div class="bar"><i style="width:${x.p}%"></i></div></div>`).join("");
+  $("#avw").innerHTML=`<div class="dnt" style="margin-top:4px"><span><b>Solo en el demo.</b> Así sigue la aplicación Recursos Humanos. ${esc(CLI||"La empresa")} ve porcentajes y cuántas personas faltan en cada grupo. La lista exacta de quién falta solo la tiene Opteamist, y la usa para mandar recordatorios a esas personas y a nadie más. Los grupos con menos de 5 invitados no se muestran por separado. La fecha es simulada.</span></div>
+  <p class="sm">Día ${hoy} de ${A.dias} de la aplicación</p><h1>Avance de participación</h1>
+  <div class="kps" style="margin-top:14px"><div class="kp"><div class="kpv">${pct}%</div><div class="kpl">Participación</div><div class="kpd">Meta sugerida: 80% o más</div></div><div class="kp"><div class="kpv">${fmt(resp)}</div><div class="kpl">Ya respondieron</div><div class="kpd">de ${fmt(inv)} personas invitadas</div></div><div class="kp"><div class="kpv">${fmt(inv-resp)}</div><div class="kpl">Faltan</div><div class="kpd">Reciben el siguiente recordatorio</div></div><div class="kp"><div class="kpv">${A.dias-hoy}</div><div class="kpl">Días restantes</div><div class="kpd">Cierre el día ${A.dias}</div></div></div>
+  <div class="grid2"><div class="blk"><b>Participación acumulada, día por día</b><div class="avc">${bars}</div><p class="note" style="margin-top:4px">Los días marcados son el inicio y los recordatorios. Cada recordatorio sube la participación.</p></div>
+  <div class="blk"><b>Recordatorios</b>${A.recordatorios.map(r=>`<div class="row"><div>Día ${r[0]} · ${esc(r[1])}<div class="rx">${r[2]!=null?`Enviado a ${fmt(r[2])} personas${r[0]>1?", solo a quienes no habían respondido":""}.`:"Programado, solo para quienes falten ese día."}</div></div></div>`).join("")}</div></div>
+  <div class="blk" style="margin-top:26px"><b>Participación por ${esc(dm.label.toLowerCase())}, de menor a mayor</b>
+  <div class="chips" style="margin:10px 0 6px">${D.avance.dims.map((x,i)=>`<button class="ch${i===di?" on":""}" data-avd="${i}">${esc(x.label)}</button>`).join("")}</div>${rows}
+  <p class="note">Los grupos con menos de 5 invitados no aparecen por separado, pero cuentan en el total.</p></div>`;
+}
+
 // ===== Encuesta del colaborador =====
 const EMP=CLI||"Distribuidora Demo";
 const NOMBRE=()=>(SES&&SES.n)||(CLI==="Biodist"?"Cesar":"");
 const PAL_Q=["Tengo claro qué resultados se esperan de mi trabajo.","Cuento con la información y las herramientas para hacer bien mi trabajo.","Mi puesto aprovecha lo que mejor sé hacer.","En el último mes, alguien reconoció algo que hice bien.","Mi jefe sabe qué me motiva y lo toma en cuenta.","Mi jefe y yo conversamos con regularidad sobre cómo voy y lo que podría seguir para mí.","Cuando propongo algo, en mi equipo lo toman en serio.","Sé cómo mi trabajo contribuye a los resultados de "+EMP+".","En mi equipo todos cuidamos que el trabajo salga bien.","En el trabajo tengo una amistad con quien de verdad puedo contar.","Tengo quien me impulse a crecer aquí.","En el último año aprendí cosas que me hacen mejor en mi trabajo."];
 const AGR=["Totalmente en desacuerdo","En desacuerdo","Ni de acuerdo ni en desacuerdo","De acuerdo","Totalmente de acuerdo"],SRV=["Muy malo","Malo","Regular","Bueno","Muy bueno"];
-const CAPA={base:"Modelo base",medida:"A la medida de "+EMP,opc:"Módulo opcional"};
-const NOTA={base:"Estas preguntas son iguales para todas las organizaciones. De ellas salen el índice de compromiso, los pesos, la matriz y el mapa de prioridades.",
+const CAPA={base:"Modelo core",medida:"A la medida de "+EMP,opc:"Módulo opcional"};
+const NOTA={base:"Estas preguntas son iguales para todas las organizaciones, con la redacción de cada una. De ellas salen el índice de compromiso, los pesos, la matriz y el mapa de prioridades.",
   medida:"Preguntas de momento: se eligen con la dirección para lo que vive el negocio, y estas son ejemplos. Se leen aparte, junto con su relación con el compromiso.",
   opc:"Servicio interno: un módulo opcional para unificar la encuesta anual de servicio en la misma aplicación. Se contrata aparte y se ajusta a sus áreas."};
 const SECS=[
- {c:"base",nota:1,t:"Tu vínculo con "+EMP,d:"Tres preguntas sobre cómo te sientes hoy. Después de cada una puedes contarnos por qué, si quieres.",por:1,
+ {c:"base",nota:1,t:"Tu vínculo con "+EMP,d:"Tres preguntas sobre cómo te sientes hoy. Después de cada una, cuéntanos por qué.",por:1,
   it:[["e0","Me gustaría quedarme en "+EMP+" al menos un año más."],["e1","Recomendaría "+EMP+" a mi familia y amigos como un buen lugar para trabajar."],["e2","Me importa que a "+EMP+" le vaya bien, y contribuyo para lograrlo."]]},
  {c:"base",t:"Tu día a día",d:"Piensa en tu trabajo de las últimas semanas.",it:PAL_Q.slice(0,6).map((q,i)=>["p"+i,q])},
  {c:"base",t:"Tu equipo y tu crecimiento",d:"Seis preguntas más sobre tu día a día.",it:PAL_Q.slice(6).map((q,i)=>["p"+(i+6),q])},
  {c:"medida",nota:1,t:"Este momento de "+EMP,d:"Preguntas que la dirección eligió para este año.",it:Object.values(BANCO_Q).map((q,i)=>["b"+i,q])},
  {c:"opc",nota:1,t:"Servicio interno",d:"¿Cómo calificas el servicio que te da cada área? Si no trabajas con alguna, márcalo.",it:["Recursos Humanos","Tecnología","Finanzas","Compras","Almacén y Distribución","Calidad y Regulatorio"].map((q,i)=>["s"+i,q]),na:1},
- {c:"base",t:"Una última pregunta",d:"Es opcional, y puede ser tan breve como quieras. No escribas nombres: así cuidamos que nadie se reconozca.",open:[["c1","Si pudieras cambiar una sola cosa para dar lo mejor de ti en "+EMP+", ¿cuál sería?"]]}];
+ {c:"base",t:"Una última pregunta",d:"Puede ser tan breve como quieras. No escribas nombres: así cuidamos que nadie se reconozca.",open:[["c1","Si pudieras cambiar una sola cosa para dar lo mejor de ti en "+EMP+", ¿cuál sería?"]]}];
 let SV={tok:"",ok:false,step:0,a:{},done:false};
 const svKey="op-sv-"+TOKEN;
 function svStart(tok){SV={tok,ok:tok.toUpperCase()===TOKEN,step:0,a:{},done:false};
@@ -782,23 +822,23 @@ function svStart(tok){SV={tok,ok:tok.toUpperCase()===TOKEN,step:0,a:{},done:fals
   const sn=$("#sv .svn");if(sn)sn.textContent="Engagement for Execution™ · "+EMP;svRender()}
 const svSave=()=>{try{localStorage.setItem(svKey,JSON.stringify({step:SV.step,a:SV.a,done:SV.done}))}catch(e){}$("#svs").textContent=SV.done||!SV.step?"":"Avance guardado"};
 const svTop=()=>{window.scrollTo(0,0);const f=$(".svf");if(f)f.scrollTop=0};
-const svMissing=()=>{const s=SECS[SV.step-1];return!s||s.open?0:s.it.filter(([id])=>SV.a[id]==null).length};
+const svMissing=()=>{const s=SECS[SV.step-1];if(!s)return 0;const vacio=id=>!(SV.a[id]&&String(SV.a[id]).trim().length>1);if(s.open)return s.open.filter(([id])=>vacio(id)).length;return s.it.filter(([id])=>SV.a[id]==null).length+(s.por?s.it.filter(([id])=>vacio("w_"+id)).length:0)};
 const faltan=m=>m?`Te ${m===1?"falta 1 respuesta":`faltan ${m} respuestas`}`:"";
 const ta=(id,lab,opt)=>`<div class="por"><label for="${id}">${esc(lab)}${opt?' <span>Opcional</span>':""}</label><textarea id="${id}" data-o="${id}" maxlength="1500" rows="${opt?2:4}">${esc(SV.a[id]||"")}</textarea></div>`;
-const lk=(id,q,lab,na,por)=>`<fieldset class="lk5"><legend>${esc(q)}</legend><div class="opts">${lab.map((l,i)=>`<label class="${SV.a[id]===i+1?"on":""}"><input type="radio" name="${id}" value="${i+1}"${SV.a[id]===i+1?" checked":""}><b>${i+1}</b><span class="ol">${l}</span></label>`).join("")}${na?`<label class="na${SV.a[id]===0?" on":""}"><input type="radio" name="${id}" value="0"${SV.a[id]===0?" checked":""}><span>No trabajo con esta área</span></label>`:""}</div><div class="ends"><span>1 · ${lab[0]}</span><span>5 · ${lab[4]}</span></div>${por?ta("w_"+id,"¿Por qué respondiste así?",1):""}</fieldset>`;
+const lk=(id,q,lab,na,por)=>`<fieldset class="lk5"><legend>${esc(q)}</legend><div class="opts">${lab.map((l,i)=>`<label class="${SV.a[id]===i+1?"on":""}"><input type="radio" name="${id}" value="${i+1}"${SV.a[id]===i+1?" checked":""}><b>${i+1}</b><span class="ol">${l}</span></label>`).join("")}${na?`<label class="na${SV.a[id]===0?" on":""}"><input type="radio" name="${id}" value="0"${SV.a[id]===0?" checked":""}><span>No trabajo con esta área</span></label>`:""}</div><div class="ends"><span>1 · ${lab[0]}</span><span>5 · ${lab[4]}</span></div>${por?ta("w_"+id,"¿Por qué respondiste así?",0):""}</fieldset>`;
 const dnt=()=>`<div class="dnt"><span><b>Solo en el demo.</b> Tus respuestas se quedan en este navegador.</span><span><button class="lnk" data-svr>Reiniciar la encuesta</button><button class="lnk" data-svb>${SES?"Volver al inicio":"Volver a la bienvenida"}</button></span></div>`;
 function svRender(){
   const w=$("#svw"),N=SECS.length,n=NOMBRE();
   if(!SV.ok){w.innerHTML=`<h1 class="svt">Esta liga no es válida</h1><p style="font-size:17px">Revisa que la hayas copiado completa o pide una nueva a Recursos Humanos.</p>`;$("#svs").textContent="";return}
   if(SV.done){w.innerHTML=`${dnt()}<p class="sm">Encuesta de engagement 2027</p><h1 class="svt">¡Gracias${n?", "+esc(n):""}!</h1><p style="font-size:17px;max-width:56ch">Tus respuestas quedaron registradas. Esta liga ya se cerró: si la vuelves a abrir, verás este mensaje.</p><div class="cfd">${esc(EMP)} compartirá los resultados con toda la organización, junto con lo que hará a partir de ellos.</div><div class="svdemo"><p class="sm"><b>Solo en el demo:</b> puedes volver a responderla desde el principio.</p><div class="acts"><button class="btn" data-svr>Reiniciar la encuesta</button><button class="btn sec" data-svb>${SES?"Volver al inicio del demo":"Volver a la bienvenida"}</button></div></div>`;$("#svs").textContent="";return}
-  if(SV.step===0){w.innerHTML=`${dnt()}<p class="sm">${n?`Hola, ${esc(n)} · `:""}Liga personal, no la compartas</p><h1 class="svt" style="font-size:clamp(32px,5vw,50px)">Encuesta de engagement 2027</h1><p style="font-size:17px;max-width:58ch">Son 28 preguntas para marcar y 4 abiertas opcionales. Toma unos 10 minutos. Puedes pausar cuando quieras y seguir después desde esta misma liga.</p><div class="cfd"><b>Tus respuestas son confidenciales.</b><p>Opteamist recibe y procesa las respuestas. ${esc(EMP)} solo ve resultados de grupos de 5 personas o más, y comentarios de grupos de 10 o más. Nadie en la empresa ve lo que respondiste tú.</p><p>${n?"Usamos tu nombre solo para saludarte y para no mandarte recordatorios cuando ya respondiste. ":""}Tu dirección, tu sede y tu antigüedad ya vienen de Recursos Humanos, así que no te las preguntamos. Sirven para formar los grupos, nunca para identificarte.</p></div><button class="btn" data-sv>Empezar</button>`;$("#svs").textContent="";return}
+  if(SV.step===0){w.innerHTML=`${dnt()}<p class="sm">Liga personal, no la compartas</p><h1 class="svt" style="font-size:clamp(32px,5vw,50px)">${n?`Hola, ${esc(n)}.`:"Encuesta de engagement 2027"}</h1>${n?`<p class="ps2">Esta es tu encuesta de engagement 2027.</p><div class="cnote"><b>Solo en el demo.</b> Así se ve una liga personal: cada colaborador recibe la suya, lo saludamos por su nombre y responde una sola vez.</div>`:""}<p style="font-size:17px;max-width:58ch">Son 28 preguntas para marcar y 4 abiertas. Toma unos 10 minutos. Puedes pausar cuando quieras y seguir después desde esta misma liga.</p><div class="cfd"><b>Tus respuestas son confidenciales.</b><p>Opteamist recibe y procesa las respuestas. ${esc(EMP)} solo ve resultados de grupos de 5 personas o más, y comentarios de grupos de 10 o más. Nadie en la empresa ve lo que respondiste tú.</p><p>${n?"Usamos tu nombre solo para saludarte y para no mandarte recordatorios cuando ya respondiste. ":""}Tu dirección, tu sede y tu antigüedad ya vienen de Recursos Humanos, así que no te las preguntamos. Sirven para formar los grupos, nunca para identificarte.</p></div><button class="btn" data-sv>Empezar</button>`;$("#svs").textContent="";return}
   const s=SECS[SV.step-1],m=svMissing();
   const body=s.open?s.open.map(([id,q])=>`<div class="lk5"><label for="${id}" style="display:block;font-size:17px;margin-bottom:8px">${esc(q)}</label><textarea id="${id}" data-o="${id}" maxlength="1500">${esc(SV.a[id]||"")}</textarea></div>`).join(""):s.it.map(([id,q])=>lk(id,q,s.na?SRV:AGR,s.na,s.por)).join("");
   w.innerHTML=`${dnt()}<div class="prog" aria-hidden="true"><i style="width:${Math.round(100*(SV.step-1)/N)}%"></i></div><p class="sm">Sección ${SV.step} de ${N} <span class="capa ${s.c}">${esc(CAPA[s.c])}</span></p><h1 class="svt">${esc(s.t)}</h1><p class="rx" style="font-size:15px;margin:0 0 8px">${esc(s.d)}</p>${s.nota?`<div class="cnote"><b>Solo en el demo · ${esc(CAPA[s.c])}.</b> ${esc(NOTA[s.c])}</div>`:""}${body}<div class="svnav"><button class="btn sec" data-svn="-1">Anterior</button><span class="sm" id="svm">${faltan(m)}</span><button class="btn" data-svn="1"${m?" disabled":""}>${SV.step===N?"Enviar respuestas":"Siguiente"}</button></div>`;
 }
 document.addEventListener("change",e=>{const t=e.target;if(t.type!=="radio"||!t.closest("#svw"))return;SV.a[t.name]=+t.value;t.closest(".opts").querySelectorAll("label").forEach(l=>l.classList.toggle("on",l.contains(t)));svSave();
   const m=svMissing(),b=$('#svw [data-svn="1"]');if(b)b.disabled=!!m;const sm=$("#svm");if(sm)sm.textContent=faltan(m)});
-document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.o){SV.a[t.dataset.o]=t.value;svSave()}});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.o){SV.a[t.dataset.o]=t.value;svSave();const m=svMissing(),b=$('#svw [data-svn="1"]');if(b)b.disabled=!!m;const sm=$("#svm");if(sm)sm.textContent=faltan(m)}});
 
 
 route();
