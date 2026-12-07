@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Plataforma de engagement Opteamist</title>
+<title>Opteamist Engagement for Execution™ · Demo</title>
 <style>
 /* VOICE work: un tablero de resultados para la dirección y los líderes, sobrio como un buen diario financiero
    IDEA la libreta de resultados de Opteamist: etiquetas que se prenden y el mapa que responde
@@ -36,7 +36,7 @@ button{font:inherit;color:inherit}
 .gtl p{max-width:46ch;margin:0;font-size:16px;opacity:.88}
 .gtr{padding:clamp(28px,6vw,72px);display:flex;flex-direction:column;justify-content:center}
 .fm{max-width:420px;width:100%}
-.fm h2{font-size:32px;margin:0 0 4px}
+.fm h2{font-size:32px;line-height:1.1;margin:0 0 4px}
 .fm label{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}
 .fm input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;min-height:46px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:10px 18px;min-height:46px;cursor:pointer;font-size:15px;text-align:center}
@@ -124,6 +124,19 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
 .dbar .dnote{flex:1 1 380px;order:3;font-size:12.5px;opacity:.85}
 .dbr{order:4}
 #dvw{display:flex;align-items:center;gap:4px}
+.dbar.anon .dseg,.dbar.anon [data-home],.dbar.anon [data-out],.dbar.anon .dnote{display:none}
+.dbar:not(.anon) [data-bvl]{display:none}
+.gtl .pk{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin:0 0 10px}
+.gtl .ps{font:300 clamp(20px,2vw,26px)/1.2 "STK Serif",Georgia,serif;margin:0 0 16px;opacity:.95}
+.opc{display:grid;gap:12px;margin-top:22px}
+.op{display:block;border:1px solid var(--ink);padding:18px 20px;color:var(--ink);text-decoration:none;background:var(--bg)}
+.op:hover{background:var(--paper)}
+.op b{display:block;font:300 26px/1.15 "STK Serif",Georgia,serif;letter-spacing:-.01em}
+.op span{display:block;font-size:14px;color:var(--ink2);margin:6px 0 12px;max-width:46ch}
+.op em{font-style:normal;font-size:14px;font-weight:600}
+.op.pri{background:var(--ink);color:var(--bg)}.op.pri span{color:inherit;opacity:.85}.op.pri:hover{opacity:.92}
+.bk{display:inline-block;margin-top:18px;font-size:13px;color:var(--acc);text-decoration:none}
+.hd .pr{font-size:12px;color:var(--ink2);letter-spacing:.02em}
 @media (max-width:700px){#dvw{display:none!important}.dbar .dnote{display:none}.dseg{flex-wrap:nowrap;overflow-x:auto;max-width:100%}}
 #sv.tel{background:var(--paper)}
 #sv.tel .svf{width:390px;max-width:100%;height:min(820px,calc(100vh - 120px));margin:20px auto;border:10px solid var(--ink);border-radius:30px;overflow-y:auto;background:var(--bg)}
@@ -141,15 +154,33 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
     <button data-dv="lid" aria-pressed="false">Líder de equipo</button>
   </div>
   <span id="dvw" hidden><span>Pantalla</span><span class="dseg"><button data-fr="pc" aria-pressed="true">Computadora</button><button data-fr="tel" aria-pressed="false">Teléfono</button></span></span>
-  <span class="dbr"><button class="lnk" data-home>Inicio</button><button class="lnk" data-guia>Guía</button><button class="lnk" data-out>Salir</button></span>
+  <span class="dbr"><button class="lnk" data-bvl>Volver a la bienvenida</button><button class="lnk" data-home>Inicio</button><button class="lnk" data-guia>Guía</button><button class="lnk" data-out>Salir</button></span>
   <span class="dnote">Esta franja sirve para recorrer el demo desde cada perfil. En la plataforma, cada persona entra con su propio usuario y ve solo lo que le toca.</span>
+</div>
+
+<div id="bv" class="scr" hidden>
+  <div class="gt">
+    <div class="gtl">
+      <img src="logo.png" alt="Opteamist" width="101" height="26">
+      <div><h1>Engagement for Execution™</h1><p class="ps">Demo de la plataforma</p><p id="bvs">Recorre las dos caras de la plataforma: la encuesta que responde cada colaborador y los resultados que ve cada perfil.</p></div>
+      <p class="sm" style="color:inherit;opacity:.7">Datos ficticios de una organización inventada de 1,200 personas.</p>
+    </div>
+    <div class="gtr"><div class="fm" style="max-width:470px">
+      <p class="sm" id="bvk" style="margin:0 0 6px">Demo</p>
+      <h2>¿Por dónde quieres empezar?</h2>
+      <div class="opc">
+        <a class="op" href="#r/K7QM-2XP9"><b>Responde la encuesta</b><span>Así la vive cada colaborador. Se abre con su liga personal, sin usuario ni contraseña, en el teléfono o en la computadora.</span><em>Abrir la encuesta →</em></a>
+        <a class="op pri" href="#entrar"><b>Entra a tu tablero</b><span>Así ven los resultados Recursos Humanos, cada director y cada líder. Tu correo y tu contraseña vienen en la guía del demo.</span><em>Entrar al tablero →</em></a>
+      </div>
+    </div></div>
+  </div>
 </div>
 
 <div id="gate" class="scr" hidden>
   <div class="gt">
     <div class="gtl">
       <img src="logo.png" alt="Opteamist" width="101" height="26">
-      <div><h1>Resultados de engagement</h1><p>Cada persona ve lo que le toca. Recursos Humanos ve toda la organización, cada director su dirección y cada líder su equipo.</p></div>
+      <div><h1>Engagement for Execution™</h1><p class="ps">Resultados de engagement 2027</p><p>Cada persona ve lo que le toca. Recursos Humanos ve toda la organización, cada director su dirección y cada líder su equipo.</p></div>
       <p class="sm" style="color:inherit;opacity:.7">Demo con datos ficticios de una organización de 1,200 personas.</p>
     </div>
     <div class="gtr">
@@ -162,13 +193,14 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
         <button class="btn" type="submit" style="width:100%">Entrar</button>
         <p class="sm" style="margin-top:20px">¿Olvidaste tu contraseña? Pídele a Recursos Humanos que la restablezca.</p>
         <p class="sm">¿Vienes a responder la encuesta? Usa la liga personal que te llegó. Para eso no necesitas contraseña.</p>
+        <a class="bk" href="#">← Volver a la bienvenida</a>
       </form>
     </div>
   </div>
 </div>
 
 <div id="home" class="scr" hidden>
-  <header class="hd"><img src="logo.png" alt="Opteamist" width="86" height="22"><div class="hdt"><b>Demo de la plataforma de engagement</b><span class="tag">Datos ficticios</span></div></header>
+  <header class="hd"><img src="logo.png" alt="Opteamist" width="86" height="22"><div class="hdt"><b>Engagement for Execution™</b><span>Demo de la plataforma</span><span class="tag">Datos ficticios</span></div></header>
   <div class="hm0">
     <h1 id="hola">Hola</h1>
     <p style="max-width:64ch;color:var(--ink2);font-size:16px;margin:0">Este demo usa una organización inventada de 1,200 personas, con su estructura, sus sedes y sus respuestas. Recorre las dos caras de la plataforma: lo que vive un colaborador al responder y lo que ve cada perfil al recibir los resultados.</p>
@@ -182,7 +214,7 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
 
 <div id="sv" class="scr" hidden>
   <div class="svf">
-    <header class="hd svh"><img src="logo.png" alt="Opteamist" width="86" height="22"><span class="sm svn">Distribuidora Demo</span><span class="sm" id="svs" style="margin-left:auto"></span></header>
+    <header class="hd svh"><img src="logo.png" alt="Opteamist" width="86" height="22"><span class="sm svn">Engagement for Execution™ · Distribuidora Demo</span><span class="sm" id="svs" style="margin-left:auto"></span></header>
     <div class="svw" id="svw"></div>
     <div class="dbn"><span>En el demo, las respuestas se quedan solo en este navegador.</span><button class="lnk" id="svr">Reiniciar la encuesta</button><button class="lnk" id="svb">Volver al inicio del demo</button></div>
   </div>
@@ -207,7 +239,7 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
 </style>
 <header class="hd">
   <img src="logo.png" alt="Opteamist" width="86" height="22">
-  <div class="hdt"><b>Resultados de engagement 2027</b><span>Distribuidora Demo · aplicación de marzo</span><span class="tag">Datos ficticios</span></div>
+  <div class="hdt"><b>Engagement for Execution™</b><span>Resultados de engagement 2027 · Distribuidora Demo · aplicación de marzo</span><span class="tag">Datos ficticios</span></div>
   <div class="seg" role="group" aria-label="Vista"><button id="m-org" aria-pressed="true">Organización</button><button id="m-eq" aria-pressed="false">Mi equipo</button></div>
 </header>
 
@@ -542,8 +574,10 @@ const sha=async s=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder
 let SES=null;try{SES=JSON.parse(sessionStorage.getItem("op-ses")||"null")}catch(e){}
 const setSes=s=>{SES=s;try{s?sessionStorage.setItem("op-ses",JSON.stringify(s)):sessionStorage.removeItem("op-ses")}catch(e){}};
 const TOKEN="K7QM-2XP9";
+const CLIENTES={biodist:"Biodist"};let CLI=null;try{CLI=CLIENTES[(new URLSearchParams(location.search).get("cliente")||"").toLowerCase()]||null}catch(e){}
+if(CLI){$("#bvk").textContent="Demo para "+CLI;$("#bvs").textContent="Preparamos este recorrido para "+CLI+": la encuesta que responde cada colaborador y los resultados que ve cada perfil.";}
 const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
-const show=id=>{["gate","home","sv","tb"].forEach(s=>{$("#"+s).hidden=s!==id});$("#dbar").hidden=!SES||id==="gate";$("#dvw").hidden=id!=="sv";
+const show=id=>{["bv","gate","home","sv","tb"].forEach(s=>{$("#"+s).hidden=s!==id});$("#dbar").hidden=id==="gate"||id==="bv";$("#dbar").classList.toggle("anon",!SES);$("#dvw").hidden=id!=="sv";
   document.querySelectorAll("#dbar [data-dv]").forEach(b=>b.setAttribute("aria-pressed",id==="sv"?b.dataset.dv==="sv":id==="tb"&&b.dataset.dv===((SES&&SES.v)||"admin")));window.scrollTo(0,0)};
 let DP=null;
 const loadD=()=>DP||(DP=(async()=>{
@@ -582,7 +616,7 @@ function setRole(v){SES.v=v;setSes(SES);ST.sel=[];ST.acc=null;ST.team=null;ST.mo
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(h.startsWith("r/")){show("sv");svStart(h.slice(2));return}
-  if(!SES){show("gate");return}
+  if(!SES){if(h==="entrar"){show("gate");return}show("bv");return}
   if(TABS.includes(h)){if(!SES.v)setRole("admin");ST.tab=h;show("tb");enterTb();return}
   show("home");$("#hola").textContent=SES.n?`Hola, ${SES.n}`:"Hola";loadD();
 }
@@ -600,6 +634,7 @@ document.addEventListener("click",ev=>{
   if(ev.target.closest("[data-guia]")){openGuide();return}
   if(ev.target.closest("[data-home]")){go("inicio");return}
   if(ev.target.closest("[data-out]")){setSes(null);ST.sel=[];history.replaceState(null,"",location.pathname+location.search);route();return}
+  if(ev.target.closest("[data-bvl]")){history.replaceState(null,"",location.pathname+location.search);route();return}
   const fr=ev.target.closest("[data-fr]");if(fr){$("#sv").classList.toggle("tel",fr.dataset.fr==="tel");document.querySelectorAll("[data-fr]").forEach(b=>b.setAttribute("aria-pressed",b===fr));return}
   const ac=ev.target.closest("[data-acc]");if(ac){ST.acc=ac.dataset.acc===""?null:+ac.dataset.acc;render();return}
   if(ev.target.closest("[data-sv]")){SV.step=1;svSave();svRender();svTop();return}
@@ -622,7 +657,7 @@ HOW.comparar=()=>{const g=ST.sel.length?ST.sel.map(x=>nm(x[0],x[1])).join(" · "
   return`<p>El mapa pone lado a lado a un grupo y sus partes. La primera columna es el grupo completo, ahora ${esc(g)}. Las siguientes lo dividen por la etiqueta elegida en «Comparar por», ahora ${esc(dm.label.toLowerCase())}: cada columna es la parte de ${esc(g)} con ese valor. Por ejemplo, con Comercial elegido y comparando por gente a cargo, la primera columna es todo Comercial y las otras dos son quienes en Comercial tienen gente a cargo y quienes no.</p>`+HOW.comparar1};
 const how=t=>`<details class="how"${ST.how?" open":""}><summary>Cómo se lee esta pestaña</summary><div>${typeof HOW[t]==="function"?HOW[t]():HOW[t]}</div></details>`;
 document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("how"))ST.how=e.target.open},true);
-const GUIA=()=>`<p>Este demo usa una organización inventada de 1,200 personas. Las cifras y los comentarios son ficticios, pero se calculan igual que en un proyecto real.</p>
+const GUIA=()=>`<p>Este demo de Opteamist Engagement for Execution™ usa una organización inventada de 1,200 personas. Las cifras y los comentarios son ficticios, pero se calculan igual que en un proyecto real.</p>
 <h3>1. Los perfiles del demo</h3><p>La franja amarilla de arriba existe solo en el demo. Sirve para recorrer la plataforma desde cada perfil sin entrar y salir con distintos usuarios. El superadministrador ve toda la organización y todos los equipos. El director comercial ve solo su dirección, el gerente solo su área y el líder solo su equipo. En la plataforma, cada persona entra con su correo y su contraseña y ve únicamente lo suyo.</p>
 <h3>2. La encuesta del colaborador</h3><p>«Encuesta del colaborador» muestra lo que ve una persona al abrir su liga personal. No necesita usuario ni contraseña: la liga es suya y sirve para responder una sola vez. Puede pausar y seguir después, y la liga se cierra al enviar. Con «Pantalla» se cambia entre la vista de computadora y la de teléfono, que es como la responderá la mayoría del personal operativo.</p>
 <h3>3. Elegir qué ver</h3><p>A la izquierda están las etiquetas, agrupadas en organización, ubicación y jornada, personas, talento y grupos de afinidad. Al tocar una, todo el tablero se enfoca en ese grupo. Se pueden combinar hasta tres, por ejemplo Comercial, Mujer y Millennials. El número junto a cada etiqueta dice cuántas personas respondieron en ese grupo con lo que ya está elegido. Las áreas aparecen al elegir una dirección. En el teléfono, las etiquetas están en el botón «Filtros».</p>
@@ -724,7 +759,7 @@ let SV={tok:"",ok:false,step:0,a:{},done:false};
 const svKey="op-sv-"+TOKEN;
 function svStart(tok){SV={tok,ok:tok.toUpperCase()===TOKEN,step:0,a:{},done:false};
   if(SV.ok){try{const s=JSON.parse(localStorage.getItem(svKey)||"null");if(s){SV.step=s.step||0;SV.a=s.a||{};SV.done=!!s.done}}catch(e){}}
-  $("#svb").textContent=SES?"Volver al inicio del demo":"Ir a la entrada del demo";svRender()}
+  $("#svb").textContent=SES?"Volver al inicio del demo":"Volver a la bienvenida";svRender()}
 const svSave=()=>{try{localStorage.setItem(svKey,JSON.stringify({step:SV.step,a:SV.a,done:SV.done}))}catch(e){}$("#svs").textContent=SV.done||!SV.step?"":"Avance guardado"};
 const svTop=()=>{window.scrollTo(0,0);const f=$(".svf");if(f)f.scrollTop=0};
 const svMissing=()=>{const s=SECS[SV.step-1];return!s||s.open?0:s.it.filter(([id])=>SV.a[id]==null).length};
