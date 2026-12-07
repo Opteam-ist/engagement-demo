@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Plataforma de engagement Opteamist</title>
+<style>
+/* VOICE work: un tablero de resultados para la dirección y los líderes, sobrio como un buen diario financiero
+   IDEA la libreta de resultados de Opteamist: etiquetas que se prenden y el mapa que responde
+   PICTURE el mapa de calor de palancas por corte, con candados donde un grupo es demasiado chico
+   COLOUR blanco o noche, tinta, azul perano para barras, verde y lila del sistema para el mapa, jonquil para lo elegido
+   TYPE STK Bureau Serif Light para cifras y títulos, STK Bureau Sans para todo lo demás
+   LAYOUT laptop: filtros a la izquierda, resultados a la derecha. Teléfono: etiquetas arriba en un cajón, pestañas, resultados apilados */
+@font-face{font-family:"STK Sans";src:url(fonts/sans-400.woff) format("woff");font-weight:400}
+@font-face{font-family:"STK Sans";src:url(fonts/sans-600.woff) format("woff");font-weight:600}
+@font-face{font-family:"STK Serif";src:url(fonts/serif-300.woff) format("woff");font-weight:300}
+@font-face{font-family:"STK Serif";src:url(fonts/serif-500.woff) format("woff");font-weight:500}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1115);--ink:light-dark(#111827,#eceef2);--ink2:light-dark(#374151,#c3c7cf);--mute:light-dark(#6b7280,#9aa1ac);--rule:light-dark(#e5e7eb,#2a2e36);--paper:light-dark(#f6f7f9,#171a20);--acc:light-dark(#3357f4,#7d96ff);--mau:light-dark(#a700d3,#e299ff);--reef:light-dark(#439b00,#86d24f);--jon:light-dark(#e9ff99,#3c4410);--jonk:light-dark(#445000,#eef7c8);--h1:light-dark(#bdffa3,#2f5a14);--h2:light-dark(#dbffcd,#22381a);--h3:light-dark(#f1f2f4,#22252b);--h4:light-dark(#f0ccff,#3d2150);--h5:light-dark(#e4a3ff,#5a2178)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "STK Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:"STK Serif",Georgia,serif;font-weight:300;letter-spacing:-.02em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Entrada, inicio del demo, encuesta, guía, cómo se lee y acciones */
+.scr{min-height:100vh;display:flex;flex-direction:column}
+.gt{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,1fr)}
+.gtl{background:var(--ink);color:var(--bg);padding:clamp(28px,6vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.gtl img{height:26px;width:auto;align-self:flex-start;filter:invert(1)}
+:root[data-theme=dark] .gtl img{filter:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .gtl img{filter:none}}
+.gtl h1{font-size:clamp(36px,4.6vw,60px);line-height:1.04;margin:0 0 14px;max-width:13ch}
+.gtl p{max-width:46ch;margin:0;font-size:16px;opacity:.88}
+.gtr{padding:clamp(28px,6vw,72px);display:flex;flex-direction:column;justify-content:center}
+.fm{max-width:420px;width:100%}
+.fm h2{font-size:32px;margin:0 0 4px}
+.fm label{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}
+.fm input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;min-height:46px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:10px 18px;min-height:46px;cursor:pointer;font-size:15px;text-align:center}
+.btn.sec{background:var(--bg);color:var(--ink)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.err{color:var(--mau);font-size:14px;min-height:22px;margin:10px 0 2px}
+.sm{font-size:13px;color:var(--ink2)}
+@media (max-width:820px){.gt{grid-template-columns:1fr}.gtl{gap:20px}.gtl h1{font-size:34px}}
+.hm0{max-width:1100px;margin:0 auto;padding:clamp(24px,5vw,56px) max(3vw,16px) 56px;width:100%}
+.hm0 h1{font-size:clamp(36px,4.8vw,58px);margin:0 0 10px}
+.crd{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:28px}
+.crd>div{background:var(--paper);padding:22px;display:flex;flex-direction:column;gap:8px}
+.crd h2{font-size:28px;margin:0}
+.crd p{margin:0;color:var(--ink2)}
+.crd .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
+.hdu{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}
+.hdu select{font:inherit;font-size:14px;padding:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);min-height:40px;max-width:250px;margin-left:6px}
+.lnk{border:0;background:none;color:var(--acc);cursor:pointer;font-size:14px;padding:8px 6px;min-height:40px}
+body[data-role=lid] .seg,body[data-role=lid] #tsel{display:none}
+.how{border:1px solid var(--rule);margin:0 0 18px}
+.how summary{cursor:pointer;padding:10px 14px;font-size:14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+";font-weight:400;font-size:18px;line-height:1}
+.how[open] summary::after{content:"−"}
+.how>div{padding:0 14px 10px;font-size:14px;color:var(--ink2);max-width:84ch}
+.how p{margin:6px 0 8px}
+.pf{background:var(--paper);padding:14px 18px;display:grid;gap:4px;margin-bottom:6px}
+.pf b{font-size:13px}
+.acard{border-top:2px solid var(--ink);padding:14px 0 4px;margin-top:26px}
+.acard h3{font:300 28px/1.15 "STK Serif",Georgia,serif;letter-spacing:-.02em;margin:0}
+.ev{display:grid;gap:2px;margin:6px 0 2px;font-size:14px;color:var(--ink2)}
+.ac{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:12px}
+.ac>div{border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column}
+.ac h4{margin:0 0 6px;font-size:16px}
+.ac p{margin:0 0 12px;font-size:14px}
+.ac dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:13px}
+.ac dt{color:var(--mute)}
+.ac dd{margin:0}
+.why{font-size:13px;background:var(--jon);color:var(--jonk);padding:6px 8px;margin-top:12px}
+.ch i.pr{color:var(--mau);font-weight:600}
+.hm th.grp{text-align:left;color:var(--ink);font-weight:600;border-bottom:1px solid var(--ink);padding:0 2px 4px}
+.hm th.g0{color:var(--ink);font-weight:600;max-width:120px}
+.hd.svh{gap:8px 16px}
+.svw{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,40px) 16px 48px;width:100%;flex:1}
+.svt{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:4px 0 10px}
+.prog{height:6px;background:var(--h3);margin:0 0 8px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.lk5{border:0;margin:0;padding:18px 0 14px;border-top:1px solid var(--rule)}
+.lk5 legend{font-size:17px;line-height:1.35;padding:0;margin-bottom:10px;float:left;width:100%}
+.opts{clear:both;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.opts label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid var(--rule);min-height:56px;padding:6px 4px;cursor:pointer;font-size:12.5px;text-align:center;line-height:1.2;position:relative}
+.opts label:hover{border-color:var(--ink)}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts b{font:300 20px/1 "STK Serif",Georgia,serif}
+.opts label.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opts label:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.opts label.na{grid-column:1/-1;min-height:44px;flex-direction:row}
+.ends{display:none;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:5px}
+@media (max-width:600px){.opts .ol{display:none}.ends{display:flex}.opts label{min-height:50px}}
+.svnav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;align-items:center;flex-wrap:wrap}
+.svw textarea{width:100%;min-height:120px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;resize:vertical}
+.cfd{background:var(--paper);padding:16px 18px;margin:20px 0 24px}
+.cfd p{margin:6px 0 0}
+.dbn{border-top:1px solid var(--rule);padding:12px max(3vw,16px);font-size:13px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+dialog.gd{border:0;padding:0;max-width:780px;width:calc(100% - 24px);max-height:calc(100vh - 40px);background:var(--bg);color:var(--ink)}
+dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
+.gdh{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--rule);z-index:1}
+.gdh h2{margin:0;font-size:28px}
+.gdb{padding:4px 22px 26px}
+.gdb h3{font-size:16px;margin:22px 0 4px}
+.gdb p{font-size:14.5px;color:var(--ink2);margin:4px 0 8px;max-width:72ch}
+</style>
+</head>
+<body>
+<style>
+.dbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px max(3vw,16px);background:var(--jon);color:var(--jonk);font-size:13.5px}
+.dbar .dbl{font-weight:600;white-space:nowrap}
+.dseg{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.dseg>*,#dvw>*{flex:none}
+.dseg button{border:1px solid currentColor;background:none;color:inherit;padding:6px 10px;min-height:36px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.dseg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dseg .dsep{margin:0 2px 0 8px;white-space:nowrap}
+.dbar .lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.dbr{margin-left:auto;display:flex;gap:2px}
+.dbar .dnote{flex:1 1 380px;order:3;font-size:12.5px;opacity:.85}
+.dbr{order:4}
+#dvw{display:flex;align-items:center;gap:4px}
+@media (max-width:700px){#dvw{display:none!important}.dbar .dnote{display:none}.dseg{flex-wrap:nowrap;overflow-x:auto;max-width:100%}}
+#sv.tel{background:var(--paper)}
+#sv.tel .svf{width:390px;max-width:100%;height:min(820px,calc(100vh - 120px));margin:20px auto;border:10px solid var(--ink);border-radius:30px;overflow-y:auto;background:var(--bg)}
+.svf{container-type:inline-size;display:flex;flex-direction:column;flex:1}
+@container (max-width:600px){.opts .ol{display:none}.ends{display:flex}.opts label{min-height:50px}.svh .sm.svn{display:none}}
+</style>
+<div class="dbar" id="dbar" hidden>
+  <span class="dbl">Solo en el demo</span>
+  <div class="dseg" role="group" aria-label="Recorrido del demo">
+    <button data-dv="sv" aria-pressed="false">Encuesta del colaborador</button>
+    <span class="dsep">Resultados como</span>
+    <button data-dv="admin" aria-pressed="false">Superadministrador</button>
+    <button data-dv="dir" aria-pressed="false">Director Comercial</button>
+    <button data-dv="ger" aria-pressed="false">Gerente de área</button>
+    <button data-dv="lid" aria-pressed="false">Líder de equipo</button>
+  </div>
+  <span id="dvw" hidden><span>Pantalla</span><span class="dseg"><button data-fr="pc" aria-pressed="true">Computadora</button><button data-fr="tel" aria-pressed="false">Teléfono</button></span></span>
+  <span class="dbr"><button class="lnk" data-home>Inicio</button><button class="lnk" data-guia>Guía</button><button class="lnk" data-out>Salir</button></span>
+  <span class="dnote">Esta franja sirve para recorrer el demo desde cada perfil. En la plataforma, cada persona entra con su propio usuario y ve solo lo que le toca.</span>
+</div>
+
+<div id="gate" class="scr" hidden>
+  <div class="gt">
+    <div class="gtl">
+      <img src="logo.png" alt="Opteamist" width="101" height="26">
+      <div><h1>Resultados de engagement</h1><p>Cada persona ve lo que le toca. Recursos Humanos ve toda la organización, cada director su dirección y cada líder su equipo.</p></div>
+      <p class="sm" style="color:inherit;opacity:.7">Demo con datos ficticios de una organización de 1,200 personas.</p>
+    </div>
+    <div class="gtr">
+      <form class="fm" id="lf" novalidate>
+        <h2>Entra a tu tablero</h2>
+        <p class="sm" style="margin:0">Con tu correo y la contraseña que te enviamos.</p>
+        <label for="lu">Correo</label><input id="lu" type="email" autocomplete="username" inputmode="email" spellcheck="false">
+        <label for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password">
+        <p class="err" id="le" role="alert"></p>
+        <button class="btn" type="submit" style="width:100%">Entrar</button>
+        <p class="sm" style="margin-top:20px">¿Olvidaste tu contraseña? Pídele a Recursos Humanos que la restablezca.</p>
+        <p class="sm">¿Vienes a responder la encuesta? Usa la liga personal que te llegó. Para eso no necesitas contraseña.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="home" class="scr" hidden>
+  <header class="hd"><img src="logo.png" alt="Opteamist" width="86" height="22"><div class="hdt"><b>Demo de la plataforma de engagement</b><span class="tag">Datos ficticios</span></div></header>
+  <div class="hm0">
+    <h1 id="hola">Hola</h1>
+    <p style="max-width:64ch;color:var(--ink2);font-size:16px;margin:0">Este demo usa una organización inventada de 1,200 personas, con su estructura, sus sedes y sus respuestas. Recorre las dos caras de la plataforma: lo que vive un colaborador al responder y lo que ve cada perfil al recibir los resultados.</p>
+    <div class="crd">
+      <div><span class="sm">Colaborador</span><h2>Responder la encuesta</h2><p>Cada persona recibe una liga personal. La abre en el teléfono o en la computadora, responde sin usuario ni contraseña, puede pausar y seguir después, y la liga se cierra al enviar.</p><div class="acts"><button class="btn" data-dv="sv">Abrir la encuesta</button></div></div>
+      <div><span class="sm">Quienes reciben resultados</span><h2>Ver los resultados</h2><p>Cada perfil entra con su correo y su contraseña y ve solo lo que le toca, con candados que cuidan la confidencialidad.</p><div class="acts"><button class="btn" data-dv="admin">Superadministrador</button><button class="btn sec" data-dv="dir">Director Comercial</button><button class="btn sec" data-dv="ger">Gerente de área</button><button class="btn sec" data-dv="lid">Líder de equipo</button></div></div>
+      <div><span class="sm">Antes de empezar</span><h2>Guía del demo</h2><p>Qué hay en cada pestaña, cómo se leen la matriz y el mapa de prioridades, de dónde salen los comentarios y las acciones sugeridas.</p><div class="acts"><button class="btn sec" data-guia>Abrir la guía</button></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="sv" class="scr" hidden>
+  <div class="svf">
+    <header class="hd svh"><img src="logo.png" alt="Opteamist" width="86" height="22"><span class="sm svn">Distribuidora Demo</span><span class="sm" id="svs" style="margin-left:auto"></span></header>
+    <div class="svw" id="svw"></div>
+    <div class="dbn"><span>En el demo, las respuestas se quedan solo en este navegador.</span><button class="lnk" id="svr">Reiniciar la encuesta</button><button class="lnk" id="svb">Volver al inicio del demo</button></div>
+  </div>
+</div>
+
+<dialog class="gd" id="guia" aria-labelledby="gdt"><div class="gdh"><h2 id="gdt">Guía del demo</h2><button class="btn sec" id="gdx">Cerrar</button></div><div class="gdb" id="gdb"></div></dialog>
+
+<div id="tb" hidden>
+<style>
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px max(3vw,16px);border-bottom:1px solid var(--rule)}
+.hd img{height:22px;width:auto}
+:root[data-theme=dark] .hd img{filter:invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hd img{filter:invert(1)}}
+.hdt{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.hdt b{font:300 20px/1.2 "STK Serif",Georgia,serif;letter-spacing:-.01em}
+.hdt span{font-size:13px;color:var(--ink2)}
+.tag{font-size:12px;background:var(--jon);color:var(--jonk);padding:3px 8px;white-space:nowrap}
+.seg{display:flex;border:1px solid var(--ink)}
+.seg button{border:0;background:none;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (max-width:700px){.hdt{order:3;flex-basis:100%}.seg{margin-left:auto}.hdt b{font-size:22px}}
+</style>
+<header class="hd">
+  <img src="logo.png" alt="Opteamist" width="86" height="22">
+  <div class="hdt"><b>Resultados de engagement 2027</b><span>Distribuidora Demo · aplicación de marzo</span><span class="tag">Datos ficticios</span></div>
+  <div class="seg" role="group" aria-label="Vista"><button id="m-org" aria-pressed="true">Organización</button><button id="m-eq" aria-pressed="false">Mi equipo</button></div>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 60px)}
+.fl{border-right:1px solid var(--rule);padding:18px 18px 40px;background:var(--paper);position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto}
+.flh{display:flex;justify-content:space-between;align-items:baseline}
+.flh h2{font-size:22px;margin:0}
+.flh button{border:0;background:none;color:var(--acc);cursor:pointer;font-size:13px;padding:6px 0}
+.fln{font-size:13px;color:var(--ink2);margin:4px 0 10px}
+.cat{border-top:1px solid var(--rule);padding:10px 0 6px}
+.cat>b{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
+.dm{font-size:12.5px;color:var(--mute);margin:8px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.ch{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--bg);padding:6px 9px;min-height:34px;cursor:pointer;font-size:13.5px;text-align:left}
+.ch:hover{border-color:var(--ink)}
+.ch i{font-style:normal;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ch.on{background:var(--jon);color:var(--jonk);border-color:var(--jonk)}
+.ch.on i{color:inherit}
+.ch.lk{color:var(--mute);background:repeating-linear-gradient(135deg,var(--bg) 0 6px,var(--paper) 6px 9px)}
+.ch.off{opacity:.45;cursor:not-allowed}
+.ch svg{width:11px;height:12px;flex:none}
+.flx{display:none}
+.app.eq{grid-template-columns:1fr}.app.eq .fl{display:none}
+#flc{position:sticky;bottom:12px;width:100%;justify-content:center;background:var(--ink);color:var(--bg);border-color:var(--ink);min-height:46px;font-size:15px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.fl{position:fixed;inset:0;z-index:20;max-height:none;display:none;border:0}.fl.open{display:block}.flx{display:inline-flex}}
+</style>
+<div class="app">
+<aside class="fl" id="fl" aria-label="Filtros">
+  <div class="flh"><h2>Filtrar por</h2><button id="clr">Quitar todo</button></div>
+  <p class="fln" id="fln0">Elige hasta tres etiquetas. El número es cuántas personas respondieron en ese grupo; el candado marca un grupo que no se muestra.</p>
+  <div id="cats"><p class="fln" id="load">Cargando resultados…</p></div>
+  <button class="ch flx" id="flc" style="margin-top:14px">Ver resultados</button>
+</aside>
+
+<main>
+<style>
+main{padding:18px max(3vw,16px) 48px}
+.sel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:40px}
+.sel .lbl{font-size:13px;color:var(--ink2);margin-right:2px}
+.sx{display:inline-flex;align-items:center;gap:8px;background:var(--jon);color:var(--jonk);border:0;padding:7px 10px;min-height:36px;cursor:pointer;font-size:14px}
+.sx span{font-size:16px;line-height:1}
+.ttl{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;margin:10px 0 6px}
+.ttl h1{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin:0;text-wrap:balance}
+.ttl p{margin:0;color:var(--ink2);font-size:14px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);overflow-x:auto;margin:10px 0 18px}
+.tabs button{flex:none;border:0;background:none;padding:10px 14px;min-height:44px;cursor:pointer;font-size:14.5px;color:var(--ink2);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.tsel{margin:6px 0 4px}
+.tsel select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);max-width:100%;min-height:44px}
+</style>
+  <div class="sel" id="sel"></div>
+  <div class="tsel" id="tsel" hidden><label for="team" class="fln" style="display:block">Elige el equipo (cada líder ve solo el suyo)</label><select id="team"></select></div>
+  <div class="ttl"><h1 id="h"></h1><p id="hs"></p></div>
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-t="resumen">Resumen</button><button role="tab" data-t="palancas">Palancas</button><button role="tab" data-t="comparar">Comparar</button><button role="tab" data-t="comentarios">Comentarios</button><button role="tab" data-t="acciones">Acciones</button><button role="tab" data-t="momento">Momento y servicio</button>
+  </nav>
+<style>
+.kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kp{background:var(--paper);padding:14px 16px}
+.kpv{font:300 clamp(34px,4vw,44px)/1 "STK Serif",Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
+.kpl{font-size:14px;font-weight:600;margin-top:6px}
+.kpd{font-size:13px;color:var(--ink2)}
+.dl{font-size:13px;color:var(--mute);white-space:nowrap}
+.dl.bad{color:var(--mau);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px 32px;margin-top:22px}
+.blk>b{display:block;font-size:13px;font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--ink);margin-bottom:4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.row .v{font:300 20px/1 "STK Serif",Georgia,serif;text-align:right;white-space:nowrap}
+.rx{font-size:13px;color:var(--ink2)}
+.bar{position:relative;height:9px;background:var(--h3);grid-column:1/-1}
+.bar>i{position:absolute;left:0;top:0;bottom:0;background:var(--acc)}
+.bar>u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.stk{display:flex;height:12px;grid-column:1/-1}
+.stk i{display:block;height:100%}
+.note{font-size:13px;color:var(--ink2);margin-top:14px}
+.lock{border:1px solid var(--rule);background:repeating-linear-gradient(135deg,var(--bg) 0 10px,var(--paper) 10px 16px);padding:28px clamp(18px,4vw,40px)}
+.lock h2{font-size:26px;margin:0 0 8px}
+.lock p{max-width:62ch;margin:6px 0}
+.lock button{margin-top:10px}
+.fig{position:relative;min-height:440px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12.5px "STK Sans",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.scroll{overflow-x:auto}
+.hm{border-collapse:separate;border-spacing:2px;font-size:13px;min-width:100%}
+.hm th{font-weight:400;font-size:12.5px;color:var(--ink2);padding:4px 2px;vertical-align:bottom;min-width:62px;line-height:1.2}
+.hm th button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;padding:0}
+.hm th small{display:block;color:var(--mute);font-size:12px}
+.hm th small svg{width:10px;height:11px;vertical-align:-1px}
+.hm td{height:30px;text-align:center;font-variant-numeric:tabular-nums}
+.hm td.l{text-align:left;white-space:nowrap;padding-right:10px;position:sticky;left:0;background:var(--bg);z-index:1}
+.hm td.c{cursor:default}
+.hm td.c:hover,.hm td.c:focus{outline:2px solid var(--ink);outline-offset:-2px}
+.hm td.p{box-shadow:inset 0 0 0 2px var(--ink);font-weight:600}
+.hm td.k{background:repeating-linear-gradient(135deg,var(--bg) 0 5px,var(--rule) 5px 7px);color:var(--mute)}
+.hm tr.sep td{height:auto;font-size:12px;color:var(--mute);text-align:left;padding-top:8px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--ink2);margin-top:10px}
+.lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+.tip{position:fixed;z-index:30;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 10px;max-width:260px;display:none}
+.q{border-top:1px solid var(--rule);padding:10px 0}
+.q small{display:block;font-size:12.5px;color:var(--mute)}
+.q div{font:300 18px/1.35 "STK Serif",Georgia,serif}
+.chip2{font-size:12px;padding:2px 6px;background:var(--h3);color:var(--ink2);white-space:nowrap}
+.chip2.a{background:var(--h4);color:var(--ink)}
+</style>
+  <section id="view" aria-live="polite"></section>
+  <div class="tip" id="tip" role="tooltip"></div>
+</main>
+</div>
+
+<style>
+.ft{border-top:1px solid var(--rule);padding:18px max(3vw,16px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;font-size:13px;color:var(--ink2)}
+.ft b{color:var(--ink)}
+</style>
+<footer class="ft">
+  <p><b>Cómo se leen los números.</b> Favorable es de acuerdo o totalmente de acuerdo, en enteros y por franjas de color: dos resultados en la misma franja se tratan como iguales.</p>
+  <p><b>Candados.</b> Resultados con 5 respuestas o más y comentarios con 10 o más. Un cruce también se bloquea si, comparado con el grupo de arriba, dejaría calcular por resta a un grupo de menos de 5 personas.</p>
+  <p><b>Datos ficticios.</b> Una organización de 1,200 personas inventada para mostrar el tablero. Ninguna respuesta individual viaja a esta página: solo resultados de grupos ya calculados.</p>
+</footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LOCK='<svg viewBox="0 0 11 12" aria-hidden="true"><path d="M2.5 5V3.5a3 3 0 0 1 6 0V5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1" y="5" width="9" height="7" fill="currentColor"/></svg>';
+const BANCO_Q={"Solidez del negocio":"Confío en la solidez del negocio.","Confianza en la dirección":"Confío en las decisiones que toma la dirección.","Congruencia de la dirección":"La dirección actúa en congruencia con lo que dice.","Cambio al nuevo ERP":"Entiendo por qué cambiamos al nuevo ERP.","Capacitación de producto":"Viví la capacitación de producto de este año y me sirvió.","Energía para la temporada alta":"Llego con energía a la temporada de más trabajo.","Claridad en el proyecto":"Tengo claro qué se espera de mí en mi proyecto."};
+const EJE_Q={"Permanencia":"Me gustaría quedarme al menos un año más.","Recomendación":"Lo recomendaría a mi familia y amigos.","Contribución":"Me importa que le vaya bien, y contribuyo."};
+const TABS=["resumen","palancas","comparar","comentarios","acciones","momento"];
+let D,ST={sel:[],tab:"resumen",mode:"org",team:null,cmp:0,role:"admin",acc:null,how:false};
+try{const s=JSON.parse(localStorage.getItem("op-tablero")||"{}");if(Array.isArray(s.sel))ST.sel=s.sel;if(typeof s.cmp==="number")ST.cmp=s.cmp}catch(e){}
+if(TABS.includes(location.hash.slice(1)))ST.tab=location.hash.slice(1);
+const save=()=>{try{localStorage.setItem("op-tablero",JSON.stringify({sel:ST.sel,cmp:ST.cmp}))}catch(e){}};
+const key=sel=>sel.slice().sort((a,b)=>a[0]-b[0]).map(x=>x[0]+":"+x[1]).join("|");
+const rec=sel=>D.cubo[key(sel)];
+const vl=(d,v)=>D.dims[d].values[v];
+const nm=(d,v)=>{const x=D.dims[d];return x.values.length===1?x.label:vl(d,v)};
+const fmt=n=>n.toLocaleString("es-MX");
+const band=v=>v==null?"":v>=75?"var(--h1)":v>=65?"var(--h2)":v>=55?"var(--h3)":v>=45?"var(--h4)":"var(--h5)";
+const AVG=100/12;
+// Registro: 0 n, 1 invitados, 2 índice, 3..8 ejes (fav, desf), 9 comprometidos, 10 desconectados, 11..22 palancas, 23..29 banco, 30..35 servicio, 36 temas
+const EJ=i=>({fav:3+2*i,des:4+2*i});const PI=i=>11+i,BI=i=>23+i,SI=i=>30+i;
+const E=()=>D.cubo[""];
+const dl=(v,b)=>{if(v==null||b==null)return"";const d=v-b;if(Math.abs(d)<1)return'<span class="dl">igual que la empresa</span>';return`<span class="dl${d<=-10?" bad":""}">${d>0?"+":"−"}${Math.abs(d)} vs. empresa</span>`};
+const cur=()=>ST.mode==="eq"?(ST.team==null?undefined:D.equipos[ST.team][2]):rec(ST.sel);
+const isBase=()=>ST.mode==="org"&&!ST.sel.length;
+
+function chipState(d,v){
+  const on=ST.sel.some(x=>x[0]===d&&x[1]===v);
+  if(on)return{c:"on",n:null};
+  const other=ST.sel.filter(x=>x[0]!==d);
+  if(other.length>=3)return{c:"off",t:"Máximo tres etiquetas a la vez"};
+  const r=rec([...other,[d,v]]);
+  if(r===undefined)return{c:"off",t:"Nadie en este grupo con la selección actual",z:1};
+  if(r==="p"||r==="c")return{c:"lk",t:r==="p"?"Menos de 5 respuestas":"Protege a un grupo de menos de 5 personas"};
+  return{c:"",n:r[0]};
+}
+function renderChips(){
+  const cats=[...new Set(D.dims.map(x=>x.cat))];
+  const dirSel=ST.sel.find(x=>D.dims[x[0]].k==="dir");
+  const chip=(d,i,lab)=>{const s=chipState(d,i);if(s.z)return"";
+    return`<button class="ch ${s.c}" data-d="${d}" data-v="${i}" ${s.c==="off"?'aria-disabled="true"':""} title="${esc(s.t||"")}">${esc(lab)}${s.c==="lk"?LOCK:s.n!=null?`<i>${fmt(s.n)}</i>`:""}</button>`};
+  $("#cats").innerHTML=cats.map(c=>{
+    let h="",singles="";
+    D.dims.forEach((x,d)=>{
+      if(x.cat!==c)return;
+      if(isLocked(d)){const lv=LOCKS().find(y=>y[0]===d)[1];h+=`<div class="dm">${esc(x.label)}</div><div class="chips"><span class="ch on" title="Viene fija con tu perfil">${esc(x.values[lv])}</span></div>`;return}
+      if(x.values.length===1){singles+=chip(d,0,x.label);return}
+      let vals=x.values.map((v,i)=>i);
+      if(x.k==="are"){if(!dirSel){h+=`<div class="dm">Área</div><div class="fln" style="margin:0">Elige una dirección para ver sus áreas.</div>`;return}vals=vals.filter(i=>D.area_dir[x.values[i]]===vl(dirSel[0],dirSel[1]))}
+      const cs=vals.map(i=>chip(d,i,x.values[i])).join("");
+      if(cs)h+=`<div class="dm">${esc(x.label)}</div><div class="chips">${cs}</div>`;
+    });
+    if(singles)h+=`<div class="dm">${c==="Grupos de afinidad"?"Declarados de manera voluntaria":"Distinciones"}</div><div class="chips">${singles}</div>`;
+    return`<div class="cat"><b>${esc(c)}</b>${h}</div>`}).join("");
+}
+function renderSel(){
+  const s=$("#sel");
+  if(ST.mode==="eq"){s.innerHTML="";return}
+  const r=rec(ST.sel);
+  s.innerHTML=`<span class="lbl">${ST.sel.length?"Viendo":"Viendo toda la organización"}</span>`+ST.sel.map(x=>isLocked(x[0])?`<span class="sx" style="cursor:default" title="Viene fija con tu perfil">${esc(nm(x[0],x[1]))}</span>`:`<button class="sx" data-d="${x[0]}" data-v="${x[1]}" aria-label="Quitar ${esc(nm(x[0],x[1]))}">${esc(nm(x[0],x[1]))}<span aria-hidden="true">×</span></button>`).join("")+`<button class="ch flx" id="flo">Filtros${ST.sel.length?` (${ST.sel.length})`:""}</button>`;
+  $("#flo").onclick=()=>$("#fl").classList.add("open");
+}
+function title(r){
+  const h=$("#h"),hs=$("#hs");
+  if(ST.mode==="eq"){const t=ST.team==null?null:D.equipos[ST.team];h.textContent=t?D.eqn[ST.team]:"Elige un equipo";hs.textContent=t?(ST.role==="lid"?"Tu equipo · ":"")+(Array.isArray(t[2])?`${t[1]} · ${t[2][0]} de ${t[2][1]} personas respondieron`:t[1]):"";return}
+  h.textContent=ST.sel.length?ST.sel.map(x=>nm(x[0],x[1])).join(" · "):D.empresa;
+  hs.textContent=Array.isArray(r)?`${fmt(r[0])} de ${fmt(r[1])} personas respondieron · ${Math.round(100*r[0]/r[1])}% de participación`:"";
+}
+function lockView(r){
+  let alt="";
+  if(ST.mode==="org"){for(const x of ST.sel){if(isLocked(x[0]))continue;const rest=ST.sel.filter(y=>y!==x);const q=rec(rest);if(Array.isArray(q)){alt=`<button class="ch" id="alt">Quitar «${esc(nm(x[0],x[1]))}» y ver ${fmt(q[0])} respuestas</button>`;ST._alt=x;break}}}
+  const why=r==="c"?"Este grupo sí tiene 5 respuestas o más, pero comparado con el grupo de arriba dejaría calcular por resta los resultados de un grupo de menos de 5 personas. Para cuidarlas, tampoco se muestra.":"Este grupo tiene menos de 5 respuestas. Con tan pocas personas, un resultado podría señalar a alguien, así que no se muestra.";
+  return`<div class="lock"><h2>Este cruce está protegido</h2><p>${why}</p><p class="rx">La regla aplica igual para todos: resultados con 5 respuestas o más y comentarios con 10 o más.</p>${alt}</div>`;
+}
+function resumen(r){
+  const e=E(),base=isBase();
+  const k=[[`${fmt(r[0])}`,"Respuestas",`de ${fmt(r[1])} personas · ${Math.round(100*r[0]/r[1])}%`],[r[2]+"%","Índice de compromiso",base?"Promedio de favorables en las tres preguntas eje":dl(r[2],e[2])],[r[9]+"%","Comprometidos",base?"De acuerdo, en promedio, con las tres":dl(r[9],e[9])],[r[10]+"%","Desconectados",base?"En desacuerdo, en promedio, con las tres":dl(r[10],e[10])]];
+  const ejes=D.ejes.map((n,i)=>{const f=r[EJ(i).fav],d=r[EJ(i).des],u=100-f-d;return`<div class="row"><div><div>${n}</div><div class="rx">«${EJE_Q[n]}»</div></div><div class="v">${f}%</div><div class="stk" title="${d}% en desacuerdo · ${u}% neutral · ${f}% favorable"><i style="width:${d}%;background:var(--h5)"></i><i style="width:${u}%;background:var(--h3)"></i><i style="width:${f}%;background:var(--h1)"></i></div><div class="rx">${d}% en desacuerdo · ${u}% neutral</div><div>${base?"":dl(f,e[EJ(i).fav])}</div></div>`}).join("");
+  const pal=D.palancas.map((p,i)=>({...p,i,v:r[PI(i)],b:e[PI(i)]})).filter(p=>p.v!=null);
+  const mover=pal.filter(p=>p.peso>=AVG).sort((a,b)=>a.v-b.v).slice(0,3);
+  const cuida=pal.slice().sort((a,b)=>b.v-a.v).slice(0,3);
+  const li=p=>`<div class="row"><div>${esc(p.n)}<div>${base?`<span class="chip2${p.nivel==="Alto"?" a":""}">Peso ${p.nivel.toLowerCase()}</span>`:dl(p.v,p.b)}</div></div><div class="v">${p.v}%</div></div>`;
+  return`<div class="kps">${k.map(x=>`<div class="kp"><div class="kpv">${x[0]}</div><div class="kpl">${x[1]}</div><div class="kpd">${x[2]}</div></div>`).join("")}</div>
+  <div class="grid2"><div class="blk"><b>El vínculo, en tres preguntas</b>${ejes}</div>
+  <div><div class="blk"><b>Qué mover primero en este grupo</b>${mover.map(li).join("")}<p class="note">Las palancas que más pesan en el compromiso, ordenadas de peor a mejor resultado.</p></div>
+  <div class="blk" style="margin-top:16px"><b>Lo que se cuida</b>${cuida.map(li).join("")}</div></div></div>`;
+}
+function palancas(r){
+  const e=E(),base=isBase();
+  const gs=[...new Set(D.palancas.map(p=>p.grupo))];
+  const rows=gs.map(g=>`<div class="blk"><b>${esc(g)}</b>${D.palancas.map((p,i)=>p.grupo!==g?"":`<div class="row"><div>${esc(p.n)} <span class="chip2${p.nivel==="Alto"?" a":""}">Peso ${p.nivel.toLowerCase()}</span></div><div class="v">${r[PI(i)]??"—"}%</div><div class="bar"><i style="width:${r[PI(i)]||0}%"></i>${base?"":`<u style="left:${e[PI(i)]}%" title="Empresa ${e[PI(i)]}%"></u>`}</div>${base?"":`<div>${dl(r[PI(i)],e[PI(i)])}</div>`}</div>`).join("")}</div>`).join("");
+  return`<div class="grid2" style="margin-top:0"><div>${rows}${base?"":'<p class="note">La raya negra marca el resultado de toda la empresa.</p>'}</div>
+  <div><div class="blk"><b>Qué mover: peso en el compromiso contra resultado</b></div><div class="fig" id="mx"><svg id="mxs" role="img" aria-label="Matriz de palancas: peso contra resultado"></svg></div>
+  <div class="lg"><span><i style="background:var(--mau)"></i>Priorizar</span><span><i style="background:var(--acc)"></i>Las demás palancas</span></div>
+  <p class="note">Eje horizontal: el resultado de cada palanca en este grupo. Eje vertical: su peso, es decir, cuánto explica del compromiso, calculado con las respuestas de toda la organización (entre las 12 explican el ${Math.round(D.r2*100)}% de lo que varía). La línea vertical es la mediana de las 12 palancas en este grupo y la horizontal, el peso promedio.</p></div></div>`;
+}
+function drawMx(r){
+  const s=$("#mxs");if(!s)return;
+  const W=s.clientWidth,H=s.clientHeight,L=32,R=12,T=12,B=42;
+  const pts=D.palancas.map((p,i)=>({n:p.n,x:r[PI(i)],y:p.peso})).filter(p=>p.x!=null);
+  const xs=pts.map(p=>p.x),x0=Math.max(0,Math.floor((Math.min(...xs)-5)/10)*10),x1=Math.min(100,Math.ceil((Math.max(...xs)+5)/10)*10),y1=24;
+  const sx=v=>L+(v-x0)/(x1-x0)*(W-L-R),sy=v=>T+(1-Math.sqrt(Math.max(v,0)/y1))*(H-T-B);
+  const med=xs.slice().sort((a,b)=>a-b)[Math.floor(xs.length/2)];
+  let o=`<rect x="${sx(x0)}" y="${sy(y1)}" width="${sx(med)-sx(x0)}" height="${sy(AVG)-sy(y1)}" fill="var(--h4)" opacity=".55"/>`;
+  o+=`<line x1="${sx(med)}" y1="${sy(y1)}" x2="${sx(med)}" y2="${sy(0)}" stroke="var(--mute)" stroke-dasharray="3 3"/><line x1="${sx(x0)}" y1="${sy(AVG)}" x2="${sx(x1)}" y2="${sy(AVG)}" stroke="var(--mute)" stroke-dasharray="3 3"/>`;
+  o+=`<line x1="${sx(x0)}" y1="${sy(0)}" x2="${sx(x1)}" y2="${sy(0)}" stroke="var(--ink2)"/><line x1="${sx(x0)}" y1="${sy(0)}" x2="${sx(x0)}" y2="${sy(y1)}" stroke="var(--ink2)"/>`;
+  const step=W<520?20:10;for(let v=x0;v<=x1;v+=step)o+=`<text x="${sx(v)}" y="${sy(0)+18}" text-anchor="middle" style="fill:var(--mute)">${v}%</text>`;
+  o+=`<text x="${(sx(x0)+sx(x1))/2}" y="${H-4}" text-anchor="middle" style="fill:var(--ink2)">Resultado en este grupo · % favorable →</text>`;
+  o+=`<text transform="translate(13 ${(sy(y1)+sy(0))/2}) rotate(-90)" text-anchor="middle" style="fill:var(--ink2)">Peso en el compromiso →</text>`;
+  const placed=[];const cv=(drawMx.c||(drawMx.c=document.createElement('canvas'))).getContext('2d');
+  const quad=(x,y,an,t,sub,col)=>{cv.font='600 12.5px "STK Sans", system-ui, sans-serif';const w1=cv.measureText(t).width;cv.font='11.5px "STK Sans", system-ui, sans-serif';const w=Math.max(w1,cv.measureText(sub).width)+6;const lx=an==="end"?x-w:x;placed.push([lx,y-12,lx+w,y+17]);
+    return`<text x="${x}" y="${y}" text-anchor="${an}" style="font-weight:600;fill:${col}">${t}</text><text x="${x}" y="${y+14}" text-anchor="${an}" style="font-size:11.5px;fill:var(--mute)">${sub}</text>`};
+  o+=quad(sx(x0)+6,sy(y1)+15,"start","Priorizar","pesa mucho, sale bajo","var(--mau)")+quad(sx(x1)-4,sy(y1)+15,"end","Cuidar","pesa mucho, sale bien","var(--ink)")+quad(sx(x0)+6,sy(0)-22,"start","Vigilar","pesa poco, sale bajo","var(--ink)")+quad(sx(x1)-4,sy(0)-22,"end","Mantener","pesa poco, sale bien","var(--ink)");
+  cv.font='12.5px "STK Sans", system-ui, sans-serif';
+  pts.sort((a,b)=>b.y-a.y).forEach(p=>{const x=sx(p.x),y=sy(p.y),pri=p.y>=AVG&&p.x<med;
+    o+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="${pri?"var(--mau)":"var(--acc)"}"/>`;
+    const w=cv.measureText(p.n).width+4;let best=null,bs=1e9;
+    for(const [dx,dy,an] of [[9,4,"s"],[-9,4,"e"],[9,-10,"s"],[-9,-10,"e"],[9,17,"s"],[-9,17,"e"],[9,-23,"s"],[-9,-23,"e"],[9,30,"s"],[-9,30,"e"],[-5,-14,"m"],[-5,24,"m"]]){
+      const lx=an==="s"?x+dx:an==="e"?x+dx-w:x-w/2,ly=y+dy;if(lx<L+2||lx+w>W-2||ly<T+12||ly>sy(0)-4)continue;
+      const bb=[lx,ly-11,lx+w,ly+3];let sc=Math.abs(dy)*.4+(an==="s"?0:2);
+      for(const q of placed){const ox=Math.min(bb[2],q[2])-Math.max(bb[0],q[0]),oy=Math.min(bb[3],q[3])-Math.max(bb[1],q[1]);if(ox>0&&oy>0)sc+=ox*oy}
+      for(const q of pts){if(q===p)continue;const qx=sx(q.x),qy=sy(q.y);if(qx>bb[0]-6&&qx<bb[2]+6&&qy>bb[1]-6&&qy<bb[3]+6)sc+=400}
+      if(sc<bs){bs=sc;best=[lx,ly,bb]}}
+    if(!best){const lx=x+9+w>W-2?x-9-w:x+9;best=[lx,y+4,[lx,y-7,lx+w,y+7]]}
+    placed.push(best[2]);
+    o+=`<text x="${best[0]}" y="${best[1]}">${esc(p.n)}</text>`});
+  s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.innerHTML=o;
+}
+function comparar(r){
+  if(ST.mode==="eq")return'<p class="note">La comparación está en la vista de organización.</p>';
+  if(ST.sel.length>=3)return`<div class="lock"><h2>Quita una etiqueta para comparar</h2><p>Con tres etiquetas elegidas, cada columna sería un cuarto cruce. Para comparar, deja hasta dos.</p></div>`;
+  const used=new Set(ST.sel.map(x=>x[0]));const dirSel=ST.sel.find(x=>D.dims[x[0]].k==="dir");
+  const opts=D.dims.map((x,d)=>({x,d})).filter(o=>o.x.values.length>1&&!used.has(o.d)&&(o.x.k!=="are"||dirSel));
+  if(!opts.some(o=>o.d===ST.cmp))ST.cmp=opts[0].d;
+  const dm=D.dims[ST.cmp];
+  let vals=dm.values.map((v,i)=>i);if(dm.k==="are")vals=vals.filter(i=>D.area_dir[dm.values[i]]===vl(dirSel[0],dirSel[1]));
+  const cols=vals.map(i=>({i,r:rec([...ST.sel,[ST.cmp,i]])})).filter(c=>c.r!==undefined);
+  const rows=[["Índice de compromiso",2],...D.ejes.map((n,i)=>[n,EJ(i).fav]),["sep"],...D.palancas.map((p,i)=>[p.n,PI(i),p.peso])];
+  const gname=ST.sel.length?ST.sel.map(x=>nm(x[0],x[1])).join(" · "):"Toda la organización";
+  const head=`<tr><th></th><th></th><th class="grp" colspan="${cols.length}">${esc(gname)}, por ${esc(dm.label.toLowerCase())}</th></tr><tr><th></th><th class="g0">${esc(gname)}<small>grupo completo · ${fmt(r[0])}</small></th>${cols.map(c=>`<th><button data-add="${c.i}" title="Agregar como filtro">${esc(dm.values[c.i])}</button><small>${Array.isArray(c.r)?fmt(c.r[0]):LOCK}</small></th>`).join("")}</tr>`;
+  const body=rows.map(([n,ix,peso])=>{if(n==="sep")return`<tr class="sep"><td colspan="${cols.length+2}">Palancas de ejecución</td></tr>`;
+    const b=r[ix];
+    return`<tr><td class="l">${esc(n)}</td><td class="c" style="background:${band(b)};font-weight:600" tabindex="0" data-tip="${esc(`${gname}, grupo completo · ${n}: ${b}% favorable`)}">${b??""}</td>${cols.map(c=>{
+      if(!Array.isArray(c.r))return`<td class="k" tabindex="0" data-tip="${esc(dm.values[c.i]+": "+(c.r==="p"?"menos de 5 respuestas":"protege a un grupo de menos de 5 personas"))}"></td>`;
+      const v=c.r[ix];if(v==null)return`<td class="k"></td>`;
+      const pri=peso>=AVG&&b!=null&&v<=b-8;
+      return`<td class="c${pri?" p":""}" style="background:${band(v)}" tabindex="0" data-tip="${esc(`${dm.values[c.i]} · ${n}: ${v}% favorable, ${fmt(c.r[0])} respuestas. ${v===b?"Igual que el grupo completo.":(v>b?"+":"−")+Math.abs(v-b)+" puntos frente al grupo completo."}${pri?" Prioridad: pesa y sale abajo.":""}`)}">${v}</td>`}).join("")}</tr>`}).join("");
+  const sw=[["var(--h1)","75 o más"],["var(--h2)","65 a 74"],["var(--h3)","55 a 64"],["var(--h4)","45 a 54"],["var(--h5)","menos de 45"]];
+  return`<div class="dm" style="margin-top:0">Comparar por</div><div class="chips" id="cmp">${opts.map(o=>`<button class="ch${o.d===ST.cmp?" on":""}" data-c="${o.d}">${esc(o.x.label)}</button>`).join("")}</div>
+  <h2 style="font-size:24px;margin:18px 0 4px">Execution Priorities Map™ · ${esc(gname)} por ${esc(dm.label.toLowerCase())}</h2><p class="note" style="margin-top:0">Pasa el cursor o toca una celda para ver el detalle. Toca un encabezado para agregarlo como filtro.</p>
+  <div class="scroll"><table class="hm"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+  <div class="lg">${sw.map(s=>`<span><i style="background:${s[0]}"></i>${s[1]}</span>`).join("")}<span><i style="box-shadow:inset 0 0 0 2px var(--ink)"></i>Prioridad: pesa más que el promedio y sale 8 puntos o más abajo que el grupo completo</span><span><i style="background:repeating-linear-gradient(135deg,var(--bg) 0 3px,var(--rule) 3px 5px)"></i>Protegido</span></div>`;
+}
+function comentarios(r){
+  const t=r[36];
+  if(t===undefined||t===null)return`<div class="lock"><h2>Comentarios protegidos</h2><p>${t===undefined&&ST.sel.length>=3?"Con tres etiquetas los grupos se vuelven muy chicos para mostrar comentarios. Quita una para verlos.":"Los comentarios se muestran con 10 personas o más que hayan escrito algo, para que nadie se reconozca por cómo escribe."}</p></div>`;
+  const e=E()[36];const items=D.temas.map((n,i)=>({n,v:t[i+1],b:e[i+1],pos:D.temas_pos[i]})).sort((a,b)=>b.v-a.v);
+  const mx=Math.max(...items.map(x=>x.v),1);
+  const ck=ST.mode==="org"?key(ST.sel):null;const cit=ck!=null?D.citas[ck]:null;
+  return`<div class="grid2" style="margin-top:0"><div class="blk"><b>Temas que más se repiten · ${fmt(t[0])} personas comentaron</b>${items.filter(x=>x.v>0).map(x=>`<div class="row"><div>${esc(x.n)}</div><div class="v" style="font-size:17px">${x.v}%</div><div class="bar"><i style="width:${100*x.v/mx}%;background:${x.pos?"var(--reef)":"var(--mau)"}"></i></div>${isBase()?"":`<div>${dl(x.v,x.b).replace("vs. empresa","pts. vs. empresa")}</div>`}</div>`).join("")}
+  <p class="note">Porcentaje de quienes comentaron que mencionan el tema. Verde, lo que valoran. Lila, lo que piden cambiar.</p></div>
+  <div class="blk"><b>En sus palabras</b>${cit?cit.map(c=>`<div class="q"><small>${esc(c[0])}</small><div>«${esc(c[1])}»</div></div>`).join(""):'<p class="note">Las citas se muestran para toda la organización y para grupos de una sola etiqueta.</p>'}</div></div>`;
+}
+function momento(r){
+  const e=E(),base=isBase();
+  const b=D.banco.map((n,i)=>{const v=r[BI(i)];return`<div class="row"><div><div>«${esc(BANCO_Q[n])}»</div></div><div class="v">${v==null?"—":v+"%"}</div><div class="bar"><i style="width:${v||0}%"></i>${base?"":`<u style="left:${e[BI(i)]}%"></u>`}</div>${base?"":`<div>${v==null?'<span class="dl">Menos de 5 respuestas</span>':dl(v,e[BI(i)])}</div>`}</div>`}).join("");
+  const s=D.servicio.map((n,i)=>{const v=r[SI(i)];return`<div class="row"><div>${esc(n)}</div><div class="v">${v==null?"—":v+"%"}</div><div class="bar"><i style="width:${v||0}%"></i>${base?"":`<u style="left:${e[SI(i)]}%"></u>`}</div>${base?"":`<div>${v==null?'<span class="dl">Menos de 5 calificaciones</span>':dl(v,e[SI(i)])}</div>`}</div>`}).join("");
+  return`<div class="grid2" style="margin-top:0"><div class="blk"><b>Preguntas de momento</b>${b}<p class="note">Se eligen con la dirección para el momento del negocio: la confianza, un cambio en curso, una iniciativa, la temporada alta.</p></div>
+  <div class="blk"><b>Servicio interno · cómo califican a cada área</b>${s}<p class="note">Módulo unificado con la encuesta de servicio. Cada persona califica solo las áreas con las que trabaja.</p></div></div>`;
+}
+function render(){
+  renderSel();if(D)renderChips();
+  $(".app").classList.toggle("eq",ST.mode==="eq");$("#tsel").hidden=ST.mode!=="eq";if(ST.mode==="eq"&&ST.team!=null)$("#team").value=ST.team;
+  document.querySelectorAll("#tabs button").forEach(b=>{b.setAttribute("aria-selected",b.dataset.t===ST.tab);b.hidden=ST.mode==="eq"&&b.dataset.t==="comparar"});
+  if(ST.mode==="eq"&&ST.tab==="comparar")ST.tab="resumen";
+  const r=cur();title(r);const v=$("#view");
+  if(ST.mode==="eq"&&ST.team==null){v.innerHTML='<p class="note">Elige un equipo para ver sus resultados.</p>';return}
+  if(r===undefined){v.innerHTML='<div class="lock"><h2>Nadie en este grupo</h2><p>No hay personas con esa combinación de etiquetas.</p></div>';return}
+  if(!Array.isArray(r)){v.innerHTML=lockView(r);const a=$("#alt");if(a)a.onclick=()=>{ST.sel=ST.sel.filter(y=>y!==ST._alt);save();render()};return}
+  const body={resumen,palancas,comparar,comentarios,momento,acciones}[ST.tab](r);v.innerHTML=how(ST.tab)+body;
+  if(ST.tab==="palancas"){drawMx(r);ST._ro&&ST._ro.disconnect();ST._ro=new ResizeObserver(()=>drawMx(cur()));ST._ro.observe($("#mxs"))}
+  save();
+}
+function toggle(d,v){
+  if(isLocked(d))return;
+  const i=ST.sel.findIndex(x=>x[0]===d);
+  if(i>=0&&ST.sel[i][1]===v)ST.sel.splice(i,1);else if(i>=0)ST.sel[i]=[d,v];else if(ST.sel.length<3)ST.sel.push([d,v]);
+  if(!ST.sel.some(x=>D.dims[x[0]].k==="dir"))ST.sel=ST.sel.filter(x=>D.dims[x[0]].k!=="are");
+  ST.sel.sort((a,b)=>a[0]-b[0]);render();
+}
+document.addEventListener("click",ev=>{
+  const c=ev.target.closest(".ch[data-d]");if(c){if(!c.classList.contains("off"))toggle(+c.dataset.d,+c.dataset.v);return}
+  const x=ev.target.closest(".sx");if(x){toggle(+x.dataset.d,+x.dataset.v);return}
+  const t=ev.target.closest("#tabs button");if(t){ST.tab=t.dataset.t;history.replaceState(null,"","#"+ST.tab);render();return}
+  const m=ev.target.closest("#cmp .ch");if(m){ST.cmp=+m.dataset.c;render();return}
+  const a=ev.target.closest("[data-add]");if(a){toggle(ST.cmp,+a.dataset.add);return}
+});
+$("#clr").onclick=()=>{ST.sel=LOCKS().slice();render()};
+$("#flc").onclick=()=>$("#fl").classList.remove("open");
+$("#m-org").onclick=()=>{ST.mode="org";$("#m-org").setAttribute("aria-pressed",true);$("#m-eq").setAttribute("aria-pressed",false);render()};
+$("#m-eq").onclick=()=>{if(!D)return;ST.mode="eq";$("#m-eq").setAttribute("aria-pressed",true);$("#m-org").setAttribute("aria-pressed",false);if(!teamOk(ST.team))ST.team=D.equipos.findIndex((t,i)=>teamOk(i)&&Array.isArray(t[2]));fillTeams();render()};
+$("#team").onchange=e=>{ST.team=+e.target.value;render()};
+const tip=$("#tip");
+const showTip=el=>{const t=el.dataset.tip;if(!t){tip.style.display="none";return}tip.textContent=t;tip.style.display="block";const b=el.getBoundingClientRect();let x=b.left+b.width/2-130,y=b.top-tip.offsetHeight-8;x=Math.max(8,Math.min(x,innerWidth-268));if(y<8)y=b.bottom+8;tip.style.left=x+"px";tip.style.top=y+"px"};
+document.addEventListener("mouseover",e=>{const el=e.target.closest("[data-tip]");if(el)showTip(el);else tip.style.display="none"});
+document.addEventListener("focusin",e=>{const el=e.target.closest("[data-tip]");if(el)showTip(el)});
+document.addEventListener("scroll",()=>tip.style.display="none",true);
+// ===== Entrada, perfiles del demo, acciones, guía y encuesta =====
+const USERS={"f2c8266b350d35c47d403352dd2066e479e56c108b8a214f78460a2f157244de":{n:"Cesar"},"83750e3d99a54d231a69152004bc3b835dfb832d509deeba71a1a7d2538d7ab0":{n:""}};
+const sha=async s=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
+let SES=null;try{SES=JSON.parse(sessionStorage.getItem("op-ses")||"null")}catch(e){}
+const setSes=s=>{SES=s;try{s?sessionStorage.setItem("op-ses",JSON.stringify(s)):sessionStorage.removeItem("op-ses")}catch(e){}};
+const TOKEN="K7QM-2XP9";
+const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
+const show=id=>{["gate","home","sv","tb"].forEach(s=>{$("#"+s).hidden=s!==id});$("#dbar").hidden=!SES||id==="gate";$("#dvw").hidden=id!=="sv";
+  document.querySelectorAll("#dbar [data-dv]").forEach(b=>b.setAttribute("aria-pressed",id==="sv"?b.dataset.dv==="sv":id==="tb"&&b.dataset.dv===((SES&&SES.v)||"admin")));window.scrollTo(0,0)};
+let DP=null;
+const loadD=()=>DP||(DP=(async()=>{
+  const res=await fetch("datos.json");if(!res.body){D=await res.json()}else{const rd=res.body.getReader();let got=0,parts=[];
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;const l=$("#load");if(l)l.textContent=`Cargando resultados… ${(got/1e6).toFixed(1)} MB`}
+  const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+  D=JSON.parse(new TextDecoder().decode(all))}
+  const cnt={},seen={};D.equipos.forEach(t=>{cnt[t[0]]=(cnt[t[0]]||0)+1});
+  D.eqn=D.equipos.map(t=>{seen[t[0]]=(seen[t[0]]||0)+1;return cnt[t[0]]>1?`${t[0]} (${seen[t[0]]})`:t[0]});
+  ST.sel=ST.sel.filter(x=>D.dims[x[0]]&&D.dims[x[0]].values[x[1]]!==undefined);
+})().catch(e=>{DP=null;const l=$("#load");if(l)l.textContent="No se pudieron cargar los resultados.";const v=$("#view");if(v)v.innerHTML='<p class="note">No se pudieron cargar los resultados. Vuelve a abrir la página.</p>'}));
+
+// Perfiles: superadministrador ve todo, el director su dirección, el gerente su área y el líder su equipo
+const DIRN="Comercial",GERN="Ventas Sector Privado",LIDN="Supervisor de Almacén · Monterrey · Nocturno";
+const PERF={admin:"Superadministrador",dir:"Director Comercial",ger:"Gerente de Ventas Sector Privado",lid:"Líder de equipo"};
+const dirV=()=>D.dims[0].values.indexOf(DIRN),gerV=()=>D.dims[1].values.indexOf(GERN);
+const LOCKS=()=>!D?[]:ST.role==="dir"?[[0,dirV()]]:ST.role==="ger"?[[0,dirV()],[1,gerV()]]:[];
+const isLocked=d=>LOCKS().some(x=>x[0]===d);
+const lidT=()=>D.equipos.findIndex(t=>t[0]===LIDN&&Array.isArray(t[2]));
+const teamOk=i=>i!=null&&i>=0&&D.equipos[i]&&!!D.equipos[i][1]&&(ST.role==="dir"?D.area_dir[D.equipos[i][1]]===DIRN:ST.role==="ger"?D.equipos[i][1]===GERN:true);
+function fillTeams(){
+  let og="",area="";D.equipos.forEach((t,i)=>{if(!teamOk(i))return;if(t[1]!==area){og+=(area?"</optgroup>":"")+`<optgroup label="${esc(t[1])}">`;area=t[1]}og+=`<option value="${i}">${esc(D.eqn[i])}${Array.isArray(t[2])?"":" · protegido"}</option>`});
+  $("#team").innerHTML=og+(area?"</optgroup>":"");if(ST.team!=null&&teamOk(ST.team))$("#team").value=ST.team;
+}
+function applyRole(){
+  ST.role=(SES&&SES.v)||"admin";document.body.dataset.role=ST.role;
+  if(!D)return;
+  if(ST.role==="lid"){ST.mode="eq";ST.team=lidT()}
+  else{const L=LOCKS();ST.sel=[...L,...ST.sel.filter(x=>!L.some(y=>y[0]===x[0])&&(D.dims[x[0]].k!=="are"||ST.role==="admin"&&ST.sel.some(z=>z[0]===0)))].slice(0,3).sort((a,b)=>a[0]-b[0]);
+    if(ST.mode==="eq"&&!teamOk(ST.team))ST.team=null}
+  $("#m-org").setAttribute("aria-pressed",ST.mode==="org");$("#m-eq").setAttribute("aria-pressed",ST.mode==="eq");
+  $("#fln0").textContent=ST.role==="dir"?"Tu dirección ya viene fija y cuenta como una de tres etiquetas. El número es cuántas personas respondieron en ese grupo. El candado marca un grupo que no se muestra.":ST.role==="ger"?"Tu dirección y tu área ya vienen fijas, así que puedes sumar una etiqueta más. El número es cuántas personas respondieron en ese grupo. El candado marca un grupo que no se muestra.":"Elige hasta tres etiquetas. El número es cuántas personas respondieron en ese grupo. El candado marca un grupo que no se muestra.";
+  fillTeams();
+}
+function setRole(v){SES.v=v;setSes(SES);ST.sel=[];ST.acc=null;ST.team=null;ST.mode=v==="lid"?"eq":"org";if(v==="lid"&&ST.tab==="comparar")ST.tab="resumen"}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith("r/")){show("sv");svStart(h.slice(2));return}
+  if(!SES){show("gate");return}
+  if(TABS.includes(h)){if(!SES.v)setRole("admin");ST.tab=h;show("tb");enterTb();return}
+  show("home");$("#hola").textContent=SES.n?`Hola, ${SES.n}`:"Hola";loadD();
+}
+function enterTb(){applyRole();if(!D){$("#view").innerHTML='<p class="note">Cargando resultados…</p>';loadD().then(()=>{if(D){applyRole();render()}})}else render()}
+window.addEventListener("hashchange",route);
+
+$("#lf").addEventListener("submit",async ev=>{ev.preventDefault();const u=$("#lu").value.trim().toLowerCase(),p=$("#lp").value;
+  if(!u||!p){$("#le").textContent="Escribe tu correo y tu contraseña.";return}
+  let h="";try{h=await sha(u+":"+p)}catch(e){$("#le").textContent="Este navegador no permite entrar. Prueba con otro.";return}
+  const x=USERS[h];if(!x){$("#le").textContent="El correo o la contraseña no coinciden.";$("#lp").value="";$("#lp").focus();return}
+  $("#le").textContent="";$("#lp").value="";setSes({n:x.n,v:null});go("inicio")});
+
+document.addEventListener("click",ev=>{
+  const dv=ev.target.closest("[data-dv]");if(dv){const v=dv.dataset.dv;if(v==="sv"){go("r/"+TOKEN);return}setRole(v);ST.tab=ST.tab&&TABS.includes(ST.tab)&&!(v==="lid"&&ST.tab==="comparar")?ST.tab:"resumen";if(location.hash==="#"+ST.tab){show("tb");enterTb()}else location.hash=ST.tab;return}
+  if(ev.target.closest("[data-guia]")){openGuide();return}
+  if(ev.target.closest("[data-home]")){go("inicio");return}
+  if(ev.target.closest("[data-out]")){setSes(null);ST.sel=[];history.replaceState(null,"",location.pathname+location.search);route();return}
+  const fr=ev.target.closest("[data-fr]");if(fr){$("#sv").classList.toggle("tel",fr.dataset.fr==="tel");document.querySelectorAll("[data-fr]").forEach(b=>b.setAttribute("aria-pressed",b===fr));return}
+  const ac=ev.target.closest("[data-acc]");if(ac){ST.acc=ac.dataset.acc===""?null:+ac.dataset.acc;render();return}
+  if(ev.target.closest("[data-sv]")){SV.step=1;svSave();svRender();svTop();return}
+  const nv=ev.target.closest("[data-svn]");if(nv&&!nv.disabled){const d=+nv.dataset.svn;if(d>0&&SV.step===SECS.length)SV.done=true;else SV.step=Math.max(0,SV.step+d);svSave();svRender();svTop();return}
+  if(ev.target.closest("#svr")){SV.step=0;SV.a={};SV.done=false;svSave();svRender();svTop();return}
+});
+function openGuide(){$("#gdb").innerHTML=GUIA();const d=$("#guia");if(d.showModal)d.showModal();else d.setAttribute("open","")}
+$("#gdx").onclick=()=>{const d=$("#guia");if(d.close)d.close();else d.removeAttribute("open")};
+
+// ===== Cómo se lee =====
+const HOW={
+resumen:`<p>Arriba, cuatro cifras: cuántas personas respondieron, el índice de compromiso, el porcentaje de comprometidos y el de desconectados. El índice es el promedio de respuestas favorables en las tres preguntas eje: quedarse, recomendar y contribuir. Favorable es responder de acuerdo o totalmente de acuerdo.</p><p>Debajo, cada pregunta eje con su reparto completo. A la derecha, las tres palancas que conviene mover primero en este grupo: las que más pesan en el compromiso y peor salen. Con un filtro puesto, cada cifra se compara con toda la empresa.</p>`,
+palancas:`<p>Las 12 palancas de ejecución son las condiciones del día a día que mueven el compromiso, como saber qué se espera de uno o recibir reconocimiento. A la izquierda, el porcentaje favorable de cada una.</p><p>La matriz de la derecha cruza dos cosas. El eje horizontal es el resultado de cada palanca en este grupo: más a la derecha, mejor sale. El eje vertical es su peso, es decir, cuánto explica del compromiso, calculado con las respuestas de toda la organización: más arriba, más pesa.</p><p>La línea vertical es la mediana de las 12 palancas en este grupo y la horizontal es el peso promedio. Eso deja cuatro cuadrantes: <b>Priorizar</b> (pesa mucho y sale bajo), <b>Cuidar</b> (pesa mucho y sale bien), <b>Vigilar</b> (pesa poco y sale bajo) y <b>Mantener</b> (pesa poco y sale bien).</p>`,
+comparar0:`<p>El mapa pone lado a lado a un grupo y sus partes. La primera columna es el grupo completo que estás viendo. Las siguientes lo dividen por la etiqueta que elijas en «Comparar por». Por ejemplo, con Comercial elegido y comparando por gente a cargo, la primera columna es todo Comercial y las otras dos son quienes en Comercial tienen gente a cargo y quienes no.</p>`,
+comparar1:`<p>Cada fila es una pregunta: arriba el índice y las tres preguntas eje, abajo las 12 palancas. Cada celda es el porcentaje favorable, con color por franjas: verde, mejor resultado, y lila, más bajo. El recuadro negro marca una prioridad: una palanca que pesa más que el promedio y que en esa columna sale 8 puntos o más abajo que el grupo completo. Las celdas rayadas están protegidas.</p><p>Al pasar el cursor por una celda se ve el detalle. Al tocar el nombre de una columna, se agrega como filtro y todo el tablero se enfoca en esa parte.</p>`,
+comentarios:`<p>Cada comentario se clasifica en temas. Las barras dicen qué porcentaje de quienes comentaron menciona cada tema: en verde lo que valoran y en lila lo que piden cambiar. Un comentario puede tocar más de un tema.</p><p>«En sus palabras» muestra cuatro frases: una por cada uno de los tres temas de cambio que más se repiten en el grupo y una del tema que más se valora. De cada tema se elige la frase más representativa, y antes de publicarla se revisa que no lleve nombres, lugares ni detalles que identifiquen a alguien. Las frases aparecen para toda la organización y para grupos de una etiqueta con 10 personas o más que comentaron. En la plataforma, la clasificación la hace inteligencia artificial y la revisa Opteamist.</p>`,
+acciones:`<p>Para cada palanca que conviene mover, dos acciones del banco de iniciativas de Opteamist, elegidas para este grupo. Arriba se ve para quién son: cuántas personas, en qué sedes, en qué turnos y con cuántos jefes directos. Con eso se ajustan el formato (presencial, en línea, por turno o en bloques cortos para campo) y quién lleva cada acción. Cada palanca muestra también lo que dicen los comentarios del grupo y una meta para el siguiente pulso.</p><p>Al entrar se ven las tres prioridades del grupo. Con «Ver acciones para» se abre cualquier otra palanca, por ejemplo Reconocimiento. Las acciones son el punto de partida: el plan a la medida se diseña con Opteamist.</p>`,
+momento:`<p>Las preguntas de momento cambian en cada aplicación y se eligen con la dirección: la confianza, un cambio en curso, una iniciativa, la temporada alta. El servicio interno muestra cómo califica cada persona a las áreas con las que trabaja, en el mismo cuestionario.</p>`};
+HOW.comparar=()=>{const g=ST.sel.length?ST.sel.map(x=>nm(x[0],x[1])).join(" · "):"toda la organización";const dm=D.dims[ST.cmp];
+  return`<p>El mapa pone lado a lado a un grupo y sus partes. La primera columna es el grupo completo, ahora ${esc(g)}. Las siguientes lo dividen por la etiqueta elegida en «Comparar por», ahora ${esc(dm.label.toLowerCase())}: cada columna es la parte de ${esc(g)} con ese valor. Por ejemplo, con Comercial elegido y comparando por gente a cargo, la primera columna es todo Comercial y las otras dos son quienes en Comercial tienen gente a cargo y quienes no.</p>`+HOW.comparar1};
+const how=t=>`<details class="how"${ST.how?" open":""}><summary>Cómo se lee esta pestaña</summary><div>${typeof HOW[t]==="function"?HOW[t]():HOW[t]}</div></details>`;
+document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("how"))ST.how=e.target.open},true);
+const GUIA=()=>`<p>Este demo usa una organización inventada de 1,200 personas. Las cifras y los comentarios son ficticios, pero se calculan igual que en un proyecto real.</p>
+<h3>1. Los perfiles del demo</h3><p>La franja amarilla de arriba existe solo en el demo. Sirve para recorrer la plataforma desde cada perfil sin entrar y salir con distintos usuarios. El superadministrador ve toda la organización y todos los equipos. El director comercial ve solo su dirección, el gerente solo su área y el líder solo su equipo. En la plataforma, cada persona entra con su correo y su contraseña y ve únicamente lo suyo.</p>
+<h3>2. La encuesta del colaborador</h3><p>«Encuesta del colaborador» muestra lo que ve una persona al abrir su liga personal. No necesita usuario ni contraseña: la liga es suya y sirve para responder una sola vez. Puede pausar y seguir después, y la liga se cierra al enviar. Con «Pantalla» se cambia entre la vista de computadora y la de teléfono, que es como la responderá la mayoría del personal operativo.</p>
+<h3>3. Elegir qué ver</h3><p>A la izquierda están las etiquetas, agrupadas en organización, ubicación y jornada, personas, talento y grupos de afinidad. Al tocar una, todo el tablero se enfoca en ese grupo. Se pueden combinar hasta tres, por ejemplo Comercial, Mujer y Millennials. El número junto a cada etiqueta dice cuántas personas respondieron en ese grupo con lo que ya está elegido. Las áreas aparecen al elegir una dirección. En el teléfono, las etiquetas están en el botón «Filtros».</p>
+<h3>4. Los candados</h3><p>Un candado marca un grupo que no se muestra, por una de dos razones: que tenga menos de 5 respuestas, o que, comparado con el grupo de arriba, deje calcular por resta el resultado de menos de 5 personas. Los comentarios piden 10 personas que hayan escrito algo. Un ejemplo de la segunda regla, como superadministrador: elige Dirección General y luego Hombre.</p>
+<h3>5. Resumen</h3>${HOW.resumen}
+<h3>6. Palancas y la matriz</h3>${HOW.palancas}
+<h3>7. Comparar: el Execution Priorities Map™</h3>${HOW.comparar0}${HOW.comparar1}
+<h3>8. Comentarios</h3>${HOW.comentarios}
+<h3>9. Acciones</h3>${HOW.acciones}
+<h3>10. Momento y servicio</h3>${HOW.momento}
+<h3>11. Mi equipo</h3><p>Cada líder con 5 respuestas o más en su equipo tiene su propia vista, con las mismas pestañas salvo la comparación. Los equipos con menos respuestas cuentan en el resultado de su área, pero no tienen vista propia.</p>`;
+
+// ===== Acciones =====
+const W0="Líderes del grupo";
+const ACC=[
+[{t:"Tres prioridades por equipo",q:"Cada líder acuerda con su equipo las tres prioridades del trimestre y cómo se mide cada una. Se revisan diez minutos cada semana.",w:W0,pl:"30 días"},
+ {t:"Las metas de la dirección en una hoja",q:"La dirección traduce sus metas a una hoja por área y cada líder la explica a su equipo en una sesión corta, con tiempo para preguntas.",w:"La dirección y los líderes",pl:"90 días",s:1,tags:["disperso","grande","turno"]},
+ {t:"Expectativas claras desde la primera semana",q:"Quien llega o cambia de puesto recibe por escrito qué se espera de él en sus primeros 90 días y lo revisa con su jefe al mes.",w:"Recursos Humanos y líderes",pl:"90 días",tags:["chico"]}],
+[{t:"Lista de lo que estorba",q:"Cada equipo anota las cinco cosas que más le estorban para trabajar, como sistemas, refacciones o viáticos. La dirección responde en 30 días qué se arregla, cuándo y quién lo lleva.",w:"La dirección",pl:"30 días"},
+ {t:"Guardias de soporte por sede y turno",q:"Una persona por sede y turno resuelve dudas del sistema en el momento, con un canal directo a Tecnología.",w:"Tecnología con los líderes",pl:"90 días",tags:["turno","disperso"]},
+ {t:"Reembolsos con fecha",q:"Un tope de días para pagar viáticos y reembolsos, visible para todos, con seguimiento mensual de cuántos se pagan a tiempo.",w:"Finanzas",pl:"90 días",tags:["campo"]}],
+[{t:"Conversación de fortalezas",q:"Veinte minutos con cada persona: en qué parte de su trabajo es mejor y cuánto tiempo pasa ahí. Se ajusta al menos una tarea por persona.",w:W0,pl:"30 días"},
+ {t:"Reparto de tareas por fortalezas",q:"El equipo pone en un mapa sus tareas y quién las hace mejor, y mueve lo que se pueda mover sin afectar la operación.",w:"Líderes con Recursos Humanos",pl:"90 días",s:1,tags:["chico"]},
+ {t:"Refuerzo planeado para la temporada alta",q:"Si la carga no deja hacer bien el trabajo, el refuerzo de la temporada alta se planea con anticipación por sede y turno.",w:"La dirección con Recursos Humanos",pl:"90 días",tags:["turno","grande"]}],
+[{t:"Reconocimiento concreto cada semana",q:"Cada líder reconoce cada semana algo específico: qué hizo la persona y qué efecto tuvo. En persona o en el grupo del equipo, nunca en general.",w:W0,pl:"30 días"},
+ {t:"Cierre de turno con un logro",q:"Cinco minutos al cerrar el turno: una cosa que salió bien y quién la hizo posible. El turno siguiente se entera.",w:"Supervisores de turno",pl:"30 días",tags:["turno","chico"]},
+ {t:"Reconocimiento entre compañeros",q:"Un canal donde cualquiera reconoce a un compañero, con una mención mensual de la dirección a los casos que más se repiten.",w:"Recursos Humanos",pl:"90 días",tags:["disperso","campo","grande"]}],
+[{t:"Uno a uno de quince minutos",q:"Cada quince días, con cada persona: cómo estás, qué te estorba y qué necesitas de mí. El líder anota y da seguimiento.",w:W0,pl:"30 días"},
+ {t:"Taller de conversaciones para supervisores",q:"Práctica de escucha y seguimiento en sesiones cortas, con tareas entre una sesión y otra y acompañamiento a quien más lo necesita.",w:"Recursos Humanos con Opteamist",pl:"90 días",s:1,tags:["lideres","grande"]},
+ {t:"El jefe presente en cada turno",q:"Recorridos del jefe en todos los turnos, incluido el nocturno, al menos una vez por semana, para escuchar y resolver en el momento.",w:"Gerentes del área",pl:"30 días",tags:["turno"]}],
+[{t:"Conversación de avance, aparte de la evaluación",q:"Treinta minutos cada seis meses para hablar de cómo va la persona y qué sigue, sin calificación de por medio.",w:W0,pl:"30 días"},
+ {t:"Guía de conversación en una hoja",q:"Preguntas y formato para que todos los líderes la hagan igual de bien. Recursos Humanos revisa que se hagan todas.",w:"Recursos Humanos",pl:"90 días",tags:["lideres","grande","disperso"]},
+ {t:"Conversaciones a distancia que sí pasan",q:"Para quien trabaja en campo, la conversación se agenda por videollamada fuera de ruta y cuenta como parte de la jornada.",w:W0,pl:"30 días",tags:["campo"]}],
+[{t:"Ideas con respuesta",q:"Una vez al mes el equipo propone mejoras, y en la siguiente reunión el líder cuenta qué pasó con cada idea, incluidas las que no se harán y por qué.",w:W0,pl:"30 días"},
+ {t:"Mesas con la dirección",q:"Grupos de diez personas de distintos turnos y sedes con un director, cada mes. Lo que se acuerda se publica.",w:"La dirección",pl:"90 días",s:1,tags:["turno","grande","disperso"]},
+ {t:"Buzón con respuesta pública",q:"Ideas por WhatsApp o con un QR en la sede. Cada mes se publica qué se adopta y qué no, con el porqué.",w:"Comunicación interna",pl:"90 días",tags:["campo","disperso"]}],
+[{t:"Historias del cliente",q:"Cada mes, un caso real de cómo el trabajo del equipo ayudó a un cliente o a un paciente, contado por quien lo vivió.",w:"Comunicación interna",pl:"30 días"},
+ {t:"Visitas al cliente",q:"Personas de almacén, soporte o administración visitan un laboratorio u hospital cliente para ver el efecto de su trabajo.",w:"La dirección",pl:"90 días",s:1,tags:["chico","turno"]},
+ {t:"El porqué de cada meta",q:"Cada meta del área se presenta con a quién sirve y qué pasa si no se cumple.",w:W0,pl:"30 días",tags:["lideres"]}],
+[{t:"Estándar visible del equipo",q:"El equipo acuerda su estándar de calidad, lo mide y lo pone a la vista. Se revisa cada semana.",w:W0,pl:"30 días"},
+ {t:"Atender a tiempo lo que no se cumple",q:"Cuando alguien no cumple el estándar, el líder lo atiende en la misma semana. El equipo ve que se actúa.",w:W0,pl:"30 días",tags:["lideres","chico"]},
+ {t:"Revisión de errores sin culpables",q:"Cada mes, un error que llegó al cliente se revisa con el equipo para cambiar el proceso, no para buscar a quién culpar.",w:"Calidad con los líderes",pl:"90 días",s:1,tags:["grande","turno"]}],
+[{t:"Compañero guía para quien llega",q:"Cada persona nueva tiene un compañero asignado sus primeros 90 días, con tiempo reservado para acompañarla.",w:"Líderes con Recursos Humanos",pl:"30 días"},
+ {t:"Equipos por turno que se conocen",q:"Una actividad corta al mes por turno, en horario de trabajo, para que el equipo se conozca más allá de la tarea.",w:"Supervisores de turno",pl:"90 días",s:1,tags:["turno","chico"]},
+ {t:"Red entre sedes",q:"Parejas de personas del mismo puesto en distintas sedes que se llaman una vez al mes para resolver casos.",w:"Recursos Humanos",pl:"90 días",tags:["disperso","campo"]}],
+[{t:"Conversación de carrera con un siguiente paso",q:"Cada persona sale con un siguiente paso concreto para los próximos seis meses, aunque no sea un ascenso: un proyecto, una rotación o un curso.",w:W0,pl:"30 días"},
+ {t:"Vacantes internas primero",q:"Las vacantes se publican primero adentro, con requisitos claros y respuesta a cada persona que se postula.",w:"Recursos Humanos",pl:"90 días",tags:["grande","disperso"]},
+ {t:"Rutas de carrera por familia de puestos",q:"Un mapa de puestos y requisitos para operación, campo y oficina, para que cada quien vea a dónde puede llegar y qué le falta.",w:"Recursos Humanos con Opteamist",pl:"90 días",s:1,tags:["turno","campo","chico"]}],
+[{t:"Un reto de aprendizaje por trimestre",q:"Cada persona acuerda con su líder algo que va a aprender y cómo lo va a aplicar en su trabajo.",w:W0,pl:"30 días"},
+ {t:"Instructores internos",q:"Los mejores de cada puesto enseñan a otros, con tiempo asignado y reconocimiento por hacerlo.",w:"Recursos Humanos",pl:"90 días",s:1,tags:["grande","chico"]},
+ {t:"Cápsulas de diez minutos",q:"Contenidos cortos en el teléfono, pensados para campo y turnos, con una pregunta para comentar en la reunión semanal.",w:"Recursos Humanos",pl:"90 días",tags:["campo","turno","disperso"]}]];
+const PT=[["Comunicación con las sedes"],["Sistemas y herramientas","Viáticos y reembolsos"],["Carga de trabajo y turnos"],["Reconocimiento"],["Liderazgo directo"],["Liderazgo directo","Crecimiento"],["Voz y participación"],["Propósito y orgullo"],["Cuidado del cliente"],["Compañeros y ambiente"],["Crecimiento"],["Crecimiento"]];
+const sedeN=i=>D.dims[6].values[i];
+function flags(pf){if(!pf)return{};const[n,ns,,tp,nv,,ca,,jf]=pf;return{turno:nv>=30,campo:ca>=40,disperso:ns>=4&&tp<60,lideres:jf>=50,chico:n<=30,grande:n>=150}}
+function porque(tag,pf){const[n,ns,,,nv,,ca,,jf]=pf;return{turno:`el ${nv}% trabaja en turno vespertino o nocturno`,campo:`el ${ca}% trabaja en campo`,disperso:`el grupo está repartido en ${ns} sedes`,lideres:`el ${jf}% tiene gente a cargo`,chico:`es un grupo de ${n} personas`,grande:`es un grupo de ${fmt(n)} personas`}[tag]}
+function formato(pf){const[n,ns,ts,tp,nv,no,ca]=pf;let f;
+  if(n<=30)f=tp>=80?`En la reunión del equipo, presencial en ${sedeN(ts)}`:"En la reunión del equipo, en línea si están en varias sedes";
+  else if(tp>=80)f=`Presencial en ${sedeN(ts)}`;
+  else if(ns<=3)f=`Presencial en cada una de sus ${ns} sedes`;
+  else f=`En línea, en grupos de 15 a 20 personas por región${tp>=40?`, y presencial en ${sedeN(ts)}, que concentra el ${tp}%`:""}`;
+  if(no>=80)f+=", en el horario del turno nocturno";else if(nv>=30)f+=`, repetida en cada turno${no>=15?", incluido el nocturno":""}`;
+  if(ca>=80)f+=". Como trabajan en campo, en bloques de 20 minutos fuera de ruta";else if(ca>=40)f+=". Para quien está en campo, en bloques de 20 minutos fuera de ruta";
+  return f+"."}
+function perfilTxt(pf){const[n,ns,ts,tp,nv,,ca,,,nj]=pf;const a=[`${fmt(n)} personas invitadas`,ns===1?`todas en ${sedeN(ts)}`:`${ns} sedes, ${tp}% en ${sedeN(ts)}`];
+  if(nv)a.push(`${nv}% en turno vespertino o nocturno`);if(ca)a.push(`${ca}% en campo`);a.push(nj===1?"un jefe directo":`${nj} jefes directos`);return a.join(" · ")}
+const vs=(v,b)=>v===b?"igual que la empresa":`${v>b?"+":"−"}${Math.abs(v-b)} frente a la empresa`;
+function acciones(r){
+  const e=E(),base=isBase(),pf=r[37],t=r[36],te=e[36],fl=flags(pf);
+  const pal=D.palancas.map((p,i)=>({...p,i,v:r[PI(i)],b:e[PI(i)]})).filter(p=>p.v!=null);
+  const pri=pal.filter(p=>p.peso>=AVG).sort((a,b)=>a.v-b.v).slice(0,3),ps=new Set(pri.map(p=>p.i));
+  if(ST.acc!=null&&!pal.some(p=>p.i===ST.acc))ST.acc=null;
+  const showing=ST.acc!=null?pal.filter(p=>p.i===ST.acc):pri;
+  const head=pf?`<div class="pf"><b>Para quién son estas acciones</b><div>${perfilTxt(pf)}</div><div class="rx">Formato sugerido para las sesiones: ${esc(formato(pf))}</div></div>`:`<div class="pf"><div class="rx">Con tres etiquetas ya no ajustamos el formato a quién forma el grupo. Quita una para ver acciones a su medida.</div></div>`;
+  const pick=`<div class="dm">Ver acciones para</div><div class="chips">${`<button class="ch${ST.acc==null?" on":""}" data-acc="">Las prioridades de este grupo</button>`}${pal.map(p=>`<button class="ch${ST.acc===p.i?" on":""}" data-acc="${p.i}">${esc(p.n)}${ps.has(p.i)?'<i class="pr">prioridad</i>':""}</button>`).join("")}</div>`;
+  const card=p=>{
+    const goal=base?Math.min(95,p.v+8):p.v<p.b?Math.min(p.b,p.v+Math.max(10,Math.round((p.b-p.v)/2))):Math.min(95,p.v+5);
+    let ev=`<div>${p.v}% favorable${base?"":` · ${vs(p.v,p.b)}`} · peso ${p.nivel.toLowerCase()} en el compromiso</div>`;
+    if(t){const th=PT[p.i].map(n=>{const k=D.temas.indexOf(n);return{n,v:t[k+1],b:te[k+1]}}).sort((a,b)=>b.v-a.v)[0];
+      ev+=th&&th.v>=8?`<div>En los comentarios, el ${th.v}% de quienes comentaron habla de ${esc(th.n.toLowerCase())}${base?"":` (${vs(th.v,th.b)})`}.</div>`:`<div>En los comentarios de este grupo el tema casi no aparece.</div>`}
+    else ev+=`<div>No hay comentarios suficientes en este grupo para leer el tema: se necesitan 10 personas que comenten.</div>`;
+    const A=ACC[p.i],sc=a=>(a.tags||[]).filter(x=>fl[x]).length,second=sc(A[2])>sc(A[1])?A[2]:A[1];
+    const act=a=>{const why=pf?(a.tags||[]).filter(x=>fl[x]).map(x=>porque(x,pf)):[];const who=ST.mode==="eq"&&a.w===W0?"Tú, como líder del equipo":a.w;
+      return`<div><h4>${esc(a.t)}</h4><p>${esc(a.q)}</p><dl><dt>Quién</dt><dd>${esc(who)}</dd><dt>Plazo</dt><dd>${a.pl}</dd>${a.s&&pf?`<dt>Formato</dt><dd>${esc(formato(pf))}</dd>`:""}</dl>${why.length?`<div class="why">Elegida para este grupo porque ${why.join(" y ")}.</div>`:""}</div>`};
+    return`<div class="acard"><div style="display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;align-items:baseline"><h3>${esc(p.n)}</h3>${ps.has(p.i)?'<span class="chip2 a">Prioridad en este grupo</span>':'<span class="chip2">Elegida por ti</span>'}</div><div class="ev">${ev}</div><div class="ac">${act(A[0])}${act(second)}</div><p class="note" style="margin-top:10px">Cómo sabremos si funcionó: que ${esc(p.n.toLowerCase())} llegue a ${goal}% favorable en el siguiente pulso.</p></div>`};
+  return`${head}${pick}${showing.map(card).join("")}<div class="blk" style="margin-top:30px"><b>De la sugerencia al plan</b><p class="rx" style="max-width:76ch">Estas acciones salen del banco de iniciativas de Opteamist, elegidas y ajustadas con los datos de este grupo: dónde trabaja, en qué turno, cuántos líderes tiene y qué dicen sus comentarios. Son el punto de partida. El plan a la medida, con contenidos, responsables, calendario y metas por equipo, se diseña con Opteamist en una sesión de planeación con cada dirección.</p></div>`;
+}
+
+// ===== Encuesta del colaborador =====
+const PAL_Q=["Sé con claridad qué resultados se esperan de mi trabajo.","Tengo la información, los sistemas y los materiales que necesito para hacer bien mi trabajo.","En mi trabajo uso lo que mejor sé hacer casi todos los días.","En el último mes alguien reconoció de forma concreta algo que hice bien.","Mi jefe se interesa por mí como persona, no solo por mis resultados.","En los últimos seis meses alguien habló conmigo de cómo voy y qué sigue para mí.","En mi equipo se toman en cuenta mis ideas.","Lo que hace la empresa me da orgullo y hace que mi trabajo importe.","Mis compañeros cuidan que el trabajo salga bien.","En el trabajo tengo a alguien con quien puedo contar.","Aquí hay alguien que impulsa mi crecimiento.","En el último año aprendí cosas que me hacen mejor en mi trabajo."];
+const AGR=["Totalmente en desacuerdo","En desacuerdo","Ni de acuerdo ni en desacuerdo","De acuerdo","Totalmente de acuerdo"],SRV=["Muy malo","Malo","Regular","Bueno","Muy bueno"];
+const SECS=[
+ {t:"Tu vínculo con la empresa",d:"Tres preguntas sobre cómo te sientes hoy con la empresa.",it:Object.values(EJE_Q).map((q,i)=>["e"+i,q])},
+ {t:"Tu día a día",d:"Piensa en tu trabajo de las últimas semanas.",it:PAL_Q.slice(0,6).map((q,i)=>["p"+i,q])},
+ {t:"Tu equipo y tu crecimiento",d:"Seis preguntas más sobre tu día a día.",it:PAL_Q.slice(6).map((q,i)=>["p"+(i+6),q])},
+ {t:"Este momento de la empresa",d:"Preguntas que la dirección eligió para este año.",it:Object.values(BANCO_Q).map((q,i)=>["b"+i,q])},
+ {t:"Servicio interno",d:"¿Cómo calificas el servicio que te da cada área? Si no trabajas con alguna, márcalo.",it:["Recursos Humanos","Tecnología","Finanzas","Compras","Almacén y Distribución","Calidad y Regulatorio"].map((q,i)=>["s"+i,q]),na:1},
+ {t:"En tus palabras",d:"Es opcional, y puede ser tan breve como quieras. No escribas nombres: así cuidamos que nadie se reconozca.",open:[["c0","¿Qué es lo que más te hace querer quedarte aquí?"],["c1","Si pudieras cambiar una sola cosa, ¿cuál sería?"]]}];
+let SV={tok:"",ok:false,step:0,a:{},done:false};
+const svKey="op-sv-"+TOKEN;
+function svStart(tok){SV={tok,ok:tok.toUpperCase()===TOKEN,step:0,a:{},done:false};
+  if(SV.ok){try{const s=JSON.parse(localStorage.getItem(svKey)||"null");if(s){SV.step=s.step||0;SV.a=s.a||{};SV.done=!!s.done}}catch(e){}}
+  $("#svb").textContent=SES?"Volver al inicio del demo":"Ir a la entrada del demo";svRender()}
+const svSave=()=>{try{localStorage.setItem(svKey,JSON.stringify({step:SV.step,a:SV.a,done:SV.done}))}catch(e){}$("#svs").textContent=SV.done||!SV.step?"":"Avance guardado"};
+const svTop=()=>{window.scrollTo(0,0);const f=$(".svf");if(f)f.scrollTop=0};
+const svMissing=()=>{const s=SECS[SV.step-1];return!s||s.open?0:s.it.filter(([id])=>SV.a[id]==null).length};
+const faltan=m=>m?`Te ${m===1?"falta 1 respuesta":`faltan ${m} respuestas`}`:"";
+const lk=(id,q,lab,na)=>`<fieldset class="lk5"><legend>${esc(q)}</legend><div class="opts">${lab.map((l,i)=>`<label class="${SV.a[id]===i+1?"on":""}"><input type="radio" name="${id}" value="${i+1}"${SV.a[id]===i+1?" checked":""}><b>${i+1}</b><span class="ol">${l}</span></label>`).join("")}${na?`<label class="na${SV.a[id]===0?" on":""}"><input type="radio" name="${id}" value="0"${SV.a[id]===0?" checked":""}><span>No trabajo con esta área</span></label>`:""}</div><div class="ends"><span>1 · ${lab[0]}</span><span>5 · ${lab[4]}</span></div></fieldset>`;
+function svRender(){
+  const w=$("#svw"),N=SECS.length;
+  if(!SV.ok){w.innerHTML=`<h1 class="svt">Esta liga no es válida</h1><p style="font-size:17px">Revisa que la hayas copiado completa o pide una nueva a Recursos Humanos.</p>`;$("#svs").textContent="";return}
+  if(SV.done){w.innerHTML=`<p class="sm">Encuesta de engagement 2027</p><h1 class="svt">¡Gracias!</h1><p style="font-size:17px;max-width:56ch">Tus respuestas quedaron registradas. Esta liga ya se cerró: si la vuelves a abrir, verás este mensaje.</p><div class="cfd">Distribuidora Demo compartirá los resultados con toda la organización, junto con lo que hará a partir de ellos.</div>`;$("#svs").textContent="";return}
+  if(SV.step===0){w.innerHTML=`<p class="sm">Liga personal · no la compartas</p><h1 class="svt" style="font-size:clamp(32px,5vw,50px)">Encuesta de engagement 2027</h1><p style="font-size:17px;max-width:58ch">Son 30 preguntas y toma unos 10 minutos. Puedes pausar cuando quieras y seguir después desde esta misma liga, en el teléfono o en la computadora.</p><div class="cfd"><b>Tus respuestas son confidenciales.</b><p>Opteamist recibe y procesa las respuestas. Distribuidora Demo solo ve resultados de grupos de 5 personas o más, y comentarios de grupos de 10 o más. Nadie en la empresa ve lo que respondiste tú.</p><p>Tu dirección, tu sede y tu antigüedad ya vienen de Recursos Humanos, así que no te las preguntamos. Sirven para formar los grupos, nunca para identificarte.</p></div><button class="btn" data-sv>Empezar</button>`;$("#svs").textContent="";return}
+  const s=SECS[SV.step-1],m=svMissing();
+  const body=s.open?s.open.map(([id,q])=>`<div class="lk5"><label for="${id}" style="display:block;font-size:17px;margin-bottom:8px">${esc(q)}</label><textarea id="${id}" data-o="${id}" maxlength="1500">${esc(SV.a[id]||"")}</textarea></div>`).join(""):s.it.map(([id,q])=>lk(id,q,s.na?SRV:AGR,s.na)).join("");
+  w.innerHTML=`<div class="prog" aria-hidden="true"><i style="width:${Math.round(100*(SV.step-1)/N)}%"></i></div><p class="sm">Sección ${SV.step} de ${N}</p><h1 class="svt">${esc(s.t)}</h1><p class="rx" style="font-size:15px;margin:0 0 8px">${esc(s.d)}</p>${body}<div class="svnav"><button class="btn sec" data-svn="-1">Anterior</button><span class="sm" id="svm">${faltan(m)}</span><button class="btn" data-svn="1"${m?" disabled":""}>${SV.step===N?"Enviar respuestas":"Siguiente"}</button></div>`;
+}
+document.addEventListener("change",e=>{const t=e.target;if(t.type!=="radio"||!t.closest("#svw"))return;SV.a[t.name]=+t.value;t.closest(".opts").querySelectorAll("label").forEach(l=>l.classList.toggle("on",l.contains(t)));svSave();
+  const m=svMissing(),b=$('#svw [data-svn="1"]');if(b)b.disabled=!!m;const sm=$("#svm");if(sm)sm.textContent=faltan(m)});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.o){SV.a[t.dataset.o]=t.value;svSave()}});
+$("#svb").onclick=()=>{if(SES)go("inicio");else{history.replaceState(null,"",location.pathname+location.search);route()}};
+
+route();
+}
+</script>
+</body>
+</html>
