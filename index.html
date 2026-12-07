@@ -175,7 +175,7 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
     <div class="gtl gr">
       <img src="logo.png" alt="Opteamist" width="101" height="26">
       <div><h1>Opteamist Engagement for Execution™</h1><p class="ld">Un sistema de gestión del engagement. Mide el vínculo de las personas con la organización en tres conductas que el negocio siente, identifica las palancas de ejecución que lo mueven y lo convierte en prioridades que cada líder puede atender.</p><p class="ps">Demo de la plataforma</p><p id="bvs">Recorre las dos caras de la plataforma: la encuesta que responde cada colaborador y los resultados que ve cada perfil.</p></div>
-      <p class="sm" style="color:inherit;opacity:.7">Datos ficticios de una organización inventada de 1,200 personas.</p>
+      <p class="sm" style="color:inherit;opacity:.7">Datos de una organización ficticia de 1,200 personas.</p>
     </div>
     <div class="gtr"><div class="fm" style="max-width:470px">
       <p class="sm" id="bvk" style="margin:0 0 6px">Demo</p>
@@ -215,7 +215,7 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
   <header class="hd"><img src="logo.png" alt="Opteamist" width="86" height="22"><div class="hdt"><b>Engagement for Execution™</b><span>Demo de la plataforma</span><span class="tag">Datos ficticios</span></div></header>
   <div class="hm0">
     <h1 id="hola">Hola</h1>
-    <p style="max-width:64ch;color:var(--ink2);font-size:16px;margin:0">Este demo usa una organización inventada de 1,200 personas, con su estructura, sus sedes y sus respuestas. Recorre las dos caras de la plataforma: lo que vive un colaborador al responder y lo que ve cada perfil al recibir los resultados.</p>
+    <p style="max-width:64ch;color:var(--ink2);font-size:16px;margin:0">Este demo usa una organización ficticia de 1,200 personas, con su estructura, sus sedes y sus respuestas. Recorre las dos caras de la plataforma: lo que vive un colaborador al responder y lo que ve cada perfil al recibir los resultados.</p>
     <div class="crd">
       <div><span class="sm">Colaborador</span><h2>Responder la encuesta</h2><p>Cada persona recibe una liga personal. La abre en el teléfono o en la computadora, responde sin usuario ni contraseña, puede pausar y seguir después, y la liga se cierra al enviar.</p><div class="acts"><button class="btn" data-dv="sv">Abrir la encuesta</button></div></div>
       <div><span class="sm">Quienes reciben resultados</span><h2>Ver los resultados</h2><p>Cada perfil entra con su correo y su contraseña y ve solo lo que le toca, con candados que cuidan la confidencialidad.</p><div class="acts"><button class="btn" data-dv="admin">Superadministrador</button><button class="btn sec" data-dv="dir">Director Comercial</button><button class="btn sec" data-dv="ger">Gerente de área</button><button class="btn sec" data-dv="lid">Líder de equipo</button></div></div>
@@ -369,7 +369,7 @@ svg text{font:12.5px "STK Sans",system-ui,sans-serif;fill:var(--ink);paint-order
 <footer class="ft">
   <p><b>Cómo se leen los números.</b> Favorable es de acuerdo o totalmente de acuerdo, en enteros y por franjas de color: dos resultados en la misma franja se tratan como iguales.</p>
   <p><b>Candados.</b> Resultados con 5 respuestas o más y comentarios con 10 o más. Un cruce también se bloquea si, comparado con el grupo de arriba, dejaría calcular por resta a un grupo de menos de 5 personas.</p>
-  <p><b>Datos ficticios.</b> Una organización de 1,200 personas inventada para mostrar el tablero. Ninguna respuesta individual viaja a esta página: solo resultados de grupos ya calculados.</p>
+  <p><b>Datos ficticios.</b> Una organización ficticia de 1,200 personas, creada para mostrar el tablero. Ninguna respuesta individual viaja a esta página: solo resultados de grupos ya calculados.</p>
 </footer>
 </div>
 
@@ -670,7 +670,7 @@ HOW.comparar=()=>{const g=ST.sel.length?ST.sel.map(x=>nm(x[0],x[1])).join(" · "
   return`<p>El mapa pone lado a lado a un grupo y sus partes. La primera columna es el grupo completo, ahora ${esc(g)}. Las siguientes lo dividen por la etiqueta elegida en «Comparar por», ahora ${esc(dm.label.toLowerCase())}: cada columna es la parte de ${esc(g)} con ese valor. Por ejemplo, con Comercial elegido y comparando por gente a cargo, la primera columna es todo Comercial y las otras dos son quienes en Comercial tienen gente a cargo y quienes no.</p>`+HOW.comparar1};
 const how=t=>`<details class="how"${ST.how?" open":""}><summary>Cómo se lee esta pestaña</summary><div>${typeof HOW[t]==="function"?HOW[t]():HOW[t]}</div></details>`;
 document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("how"))ST.how=e.target.open},true);
-const GUIA=()=>`<p>Este demo de Opteamist Engagement for Execution™ usa una organización inventada de 1,200 personas. Las cifras y los comentarios son ficticios, pero se calculan igual que en un proyecto real.</p>
+const GUIA=()=>`<p>Este demo de Opteamist Engagement for Execution™ usa una organización ficticia de 1,200 personas. Las cifras y los comentarios son ficticios, pero se calculan igual que en un proyecto real.</p>
 <h3>1. Los perfiles del demo</h3><p>La franja amarilla de arriba existe solo en el demo. Sirve para recorrer la plataforma desde cada perfil sin entrar y salir con distintos usuarios. El superadministrador ve toda la organización y todos los equipos. El director comercial ve solo su dirección, el gerente solo su área y el líder solo su equipo. En la plataforma, cada persona entra con su correo y su contraseña y ve únicamente lo suyo.</p>
 <h3>2. La encuesta del colaborador</h3><p>«Encuesta del colaborador» muestra lo que ve una persona al abrir su liga personal. No necesita usuario ni contraseña: la liga es suya y sirve para responder una sola vez. Puede pausar y seguir después, y la liga se cierra al enviar. Con «Pantalla» se cambia entre la vista de computadora y la de teléfono, que es como la responderá la mayoría del personal operativo.</p>
 <h3>3. Elegir qué ver</h3><p>A la izquierda están las etiquetas, agrupadas en organización, ubicación y jornada, personas, talento y grupos de afinidad. Al tocar una, todo el tablero se enfoca en ese grupo. Se pueden combinar hasta tres, por ejemplo Comercial, Mujer y Millennials. El número junto a cada etiqueta dice cuántas personas respondieron en ese grupo con lo que ya está elegido. Las áreas aparecen al elegir una dirección. En el teléfono, las etiquetas están en el botón «Filtros».</p>
