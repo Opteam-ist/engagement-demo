@@ -448,6 +448,9 @@ svg text{font:12.5px "STK Sans",system-ui,sans-serif;fill:var(--ink);paint-order
 </div>
 
 <script>
+// Cada versión del demo guarda su sesión y su avance aparte (8 dic 2026).
+const NSP=((location.pathname.match(/engagement-demo\/([^\/]+)\//)||[0,"raiz"])[1])+":";
+
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -456,9 +459,9 @@ const BANCO_Q={"Solidez del negocio":"Confío en la solidez del negocio.","Confi
 const EJE_Q={"Permanencia":"Me gustaría quedarme en la empresa al menos un año más.","Recomendación":"Recomendaría la empresa a mi familia y amigos como un buen lugar para trabajar.","Contribución":"Me importa que a la empresa le vaya bien, y contribuyo para lograrlo."};
 const TABS=["resumen","energia","palancas","comparar","comentarios","acciones","plan","momento"];
 let D,ST={sel:[],tab:"resumen",mode:"org",team:null,cmp:0,role:"admin",acc:null,how:false};
-try{const s=JSON.parse(localStorage.getItem("op-tablero")||"{}");if(Array.isArray(s.sel))ST.sel=s.sel;if(typeof s.cmp==="number")ST.cmp=s.cmp}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(NSP+"op-tablero")||"{}");if(Array.isArray(s.sel))ST.sel=s.sel;if(typeof s.cmp==="number")ST.cmp=s.cmp}catch(e){}
 if(TABS.includes(location.hash.slice(1)))ST.tab=location.hash.slice(1);
-const save=()=>{try{localStorage.setItem("op-tablero",JSON.stringify({sel:ST.sel,cmp:ST.cmp}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(NSP+"op-tablero",JSON.stringify({sel:ST.sel,cmp:ST.cmp}))}catch(e){}};
 const key=sel=>sel.slice().sort((a,b)=>a[0]-b[0]).map(x=>x[0]+":"+x[1]).join("|");
 const rec=sel=>D.cubo[key(sel)];
 const vl=(d,v)=>D.dims[d].values[v];
@@ -662,8 +665,8 @@ document.addEventListener("scroll",()=>tip.style.display="none",true);
 // ===== Entrada, perfiles del demo, acciones, guía y encuesta =====
 const USERS={"1e0ec11b00dabde968e8e1b9ae3b833f83732deee05f37d95332f7aad70fcc52":{n:"Pilar"},"83750e3d99a54d231a69152004bc3b835dfb832d509deeba71a1a7d2538d7ab0":{n:""}};
 const sha=async s=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
-let SES=null;try{SES=JSON.parse(sessionStorage.getItem("op-ses")||"null")}catch(e){}
-const setSes=s=>{SES=s;try{s?sessionStorage.setItem("op-ses",JSON.stringify(s)):sessionStorage.removeItem("op-ses")}catch(e){}};
+let SES=null;try{SES=JSON.parse(sessionStorage.getItem(NSP+"op-ses")||"null")}catch(e){}
+const setSes=s=>{SES=s;try{s?sessionStorage.setItem(NSP+"op-ses",JSON.stringify(s)):sessionStorage.removeItem(NSP+"op-ses")}catch(e){}};
 const TOKEN="K7QM-2XP9";
 const CLIENTES={developmind:"Coca-Cola FEMSA"};let CLI=null;try{CLI=CLIENTES[(new URLSearchParams(location.search).get("cliente")||"").toLowerCase()]||null}catch(e){}
 if(CLI){$("#bvk").innerHTML=(CLI==="Coca-Cola FEMSA"?'<span class="bvh">Hola, Pilar.</span>':"")+"Demo para "+CLI+(CLI==="Coca-Cola FEMSA"?'.<span class="bvx"> Así se personaliza la liga de cada persona.</span>':"");$("#bvs").textContent="Preparamos este recorrido para "+CLI+". Adentro están las tres partes de la plataforma: la encuesta que responde cada colaborador, el avance de la participación y los resultados que ve cada perfil.";}
@@ -853,7 +856,7 @@ function acciones(r){
 
 // ===== Mi plan =====
 const EST=["Por empezar","En curso","Hecha"];
-const PK=()=>"op-plan-"+((SES&&SES.v)||"admin");
+const PK=()=>NSP+"op-plan-"+((SES&&SES.v)||"admin");
 const planGet=()=>{try{const a=JSON.parse(localStorage.getItem(PK())||"[]");return Array.isArray(a)?a:[]}catch(e){return []}};
 const planSet=a=>{try{localStorage.setItem(PK(),JSON.stringify(a))}catch(e){}};
 const grp=()=>ST.mode==="eq"?(ST.team!=null?D.eqn[ST.team]:"Tu equipo"):(ST.sel.length?ST.sel.map(x=>nm(x[0],x[1])).join(" · "):"Toda la organización");
@@ -957,7 +960,7 @@ const SECS=[
  {c:"medida",nota:1,t:"Este momento de "+EMP,d:"Preguntas que la dirección eligió para este año.",it:Object.values(BANCO_Q).map((q,i)=>["b"+i,q])},
  {c:"base",t:"Una última pregunta",d:"Puede ser tan breve como quieras. No hace falta escribir nombres.",open:[["c1","Si pudieras cambiar una sola cosa para dar lo mejor de ti en "+EMP+", ¿cuál sería?"]]}];
 let SV={tok:"",ok:false,step:0,a:{},done:false};
-const svKey="op-sv-"+TOKEN;
+const svKey=NSP+"op-sv-"+TOKEN;
 function svStart(tok){SV={tok,ok:tok.toUpperCase()===TOKEN,step:0,a:{},done:false};
   if(SV.ok){try{const s=JSON.parse(localStorage.getItem(svKey)||"null");if(s){SV.step=s.step||0;SV.a=s.a||{};SV.done=!!s.done}}catch(e){}}
   const sn=$("#sv .svn");if(sn)sn.textContent="Engagement for Execution™ · "+EMP;svRender()}
