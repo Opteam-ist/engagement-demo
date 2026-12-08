@@ -129,6 +129,20 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
 .gdb{padding:4px 22px 26px}
 .gdb h3{font-size:16px;margin:22px 0 4px}
 .gdb p{font-size:14.5px;color:var(--ink2);margin:4px 0 8px;max-width:72ch}
+
+/* Entrada en teléfono: todo en una sola vista (8 dic 2026) */
+.gtl .lc{display:none}
+@media (max-width:820px){
+.gtl{padding:22px 24px 20px;gap:10px;justify-content:flex-start}
+#gate .gtl.gr h1{font-size:26px;line-height:1.1;margin:0 0 8px;max-width:none}
+.gtl .ld,.gtl .ps,.gtl #bvs{display:none}
+.gtl .lc{display:block;font-size:15px;line-height:1.45;max-width:38ch;margin:0;opacity:1}
+.gtl>.sm{font-size:12px}
+.gtr{padding:18px 24px 28px;justify-content:flex-start}
+.bvh{font-size:26px}
+.fm h2{font-size:22px}
+.fm label{margin:12px 0 5px}
+}
 </style>
 </head>
 <body>
@@ -217,7 +231,7 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
   <div class="gt">
     <div class="gtl gr">
       <img src="logo.png" alt="Opteamist" width="101" height="26">
-      <div><h1>Opteamist Engagement for Execution™</h1><p class="ld">Un sistema de gestión del engagement. Mide el vínculo de las personas con la organización en tres conductas que se notan en los resultados: quedarse, recomendarla y contribuir a que le vaya bien. Mide también la energía con la que están trabajando, porque el compromiso sin energía no se sostiene. Después identifica las palancas de ejecución que más pesan y las convierte en prioridades y acciones que cada líder puede atender.</p><p class="ps">Demo de la plataforma</p><p id="bvs">Adentro están las tres partes de la plataforma: la encuesta que responde cada colaborador, el avance de la participación y los resultados que ve cada perfil.</p></div>
+      <div><h1>Opteamist Engagement for Execution™</h1><p class="lc">Mide el compromiso y la energía de las personas, y dice a cada líder qué mover primero.</p><p class="ld">Un sistema de gestión del engagement. Mide el vínculo de las personas con la organización en tres conductas que se notan en los resultados: quedarse, recomendarla y contribuir a que le vaya bien. Mide también la energía con la que están trabajando, porque el compromiso sin energía no se sostiene. Después identifica las palancas de ejecución que más pesan y las convierte en prioridades y acciones que cada líder puede atender.</p><p class="ps">Demo de la plataforma</p><p id="bvs">Adentro están las tres partes de la plataforma: la encuesta que responde cada colaborador, el avance de la participación y los resultados que ve cada perfil.</p></div>
       <p class="sm" style="color:inherit;opacity:.7">Datos de una organización ficticia de 1,200 personas.</p>
     </div>
     <div class="gtr">
