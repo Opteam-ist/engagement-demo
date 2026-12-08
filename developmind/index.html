@@ -224,8 +224,8 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
       <form class="fm" id="lf" novalidate>
         <p class="sm" id="bvk" style="margin:0 0 6px">Demo</p>
         <h2>Entra al demo</h2>
-        <p class="sm" style="margin:0">Con tu correo y tu contraseña. Vienen en la guía del demo.</p>
-        <label for="lu">Correo</label><input id="lu" type="email" autocomplete="username" inputmode="email" spellcheck="false">
+        <p class="sm" style="margin:0">Con tu usuario y tu contraseña. Vienen en la guía del demo.</p>
+        <label for="lu">Usuario</label><input id="lu" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
         <label for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password">
         <p class="err" id="le" role="alert"></p>
         <button class="btn" type="submit" style="width:100%">Entrar</button>
@@ -640,7 +640,7 @@ document.addEventListener("mouseover",e=>{const el=e.target.closest("[data-tip]"
 document.addEventListener("focusin",e=>{const el=e.target.closest("[data-tip]");if(el)showTip(el)});
 document.addEventListener("scroll",()=>tip.style.display="none",true);
 // ===== Entrada, perfiles del demo, acciones, guía y encuesta =====
-const USERS={"95e0f1d9509987e1bcccd30177e034366673a36b8c0f163bac344daa61dcc39b":{n:"Pilar"},"83750e3d99a54d231a69152004bc3b835dfb832d509deeba71a1a7d2538d7ab0":{n:""}};
+const USERS={"1e0ec11b00dabde968e8e1b9ae3b833f83732deee05f37d95332f7aad70fcc52":{n:"Pilar"},"83750e3d99a54d231a69152004bc3b835dfb832d509deeba71a1a7d2538d7ab0":{n:""}};
 const sha=async s=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
 let SES=null;try{SES=JSON.parse(sessionStorage.getItem("op-ses")||"null")}catch(e){}
 const setSes=s=>{SES=s;try{s?sessionStorage.setItem("op-ses",JSON.stringify(s)):sessionStorage.removeItem("op-ses")}catch(e){}};
@@ -698,9 +698,9 @@ document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||!t.datase
 document.addEventListener("submit",e=>{if(e.target.id!=="plo")return;e.preventDefault();const t=$("#plo_t").value.trim();if(t.length<3){$("#plo_t").focus();return}const P=planGet();P.push({id:Date.now().toString(36),p:$("#plo_p").value,t,q:"",w:$("#plo_w").value.trim(),f:$("#plo_f").value,e:"Por empezar",g:grp(),o:1});planSet(P);render()});
 
 $("#lf").addEventListener("submit",async ev=>{ev.preventDefault();const u=$("#lu").value.trim().toLowerCase(),p=$("#lp").value;
-  if(!u||!p){$("#le").textContent="Escribe tu correo y tu contraseña.";return}
+  if(!u||!p){$("#le").textContent="Escribe tu usuario y tu contraseña.";return}
   let h="";try{h=await sha(u+":"+p)}catch(e){$("#le").textContent="Este navegador no permite entrar. Prueba con otro.";return}
-  const x=USERS[h];if(!x){$("#le").textContent="El correo o la contraseña no coinciden.";$("#lp").value="";$("#lp").focus();return}
+  const x=USERS[h];if(!x){$("#le").textContent="El usuario o la contraseña no coinciden.";$("#lp").value="";$("#lp").focus();return}
   $("#le").textContent="";$("#lp").value="";setSes({n:x.n,v:null});go("inicio")});
 
 document.addEventListener("click",ev=>{
