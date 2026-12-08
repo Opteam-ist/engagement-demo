@@ -133,15 +133,18 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
 /* Entrada en teléfono: todo en una sola vista (8 dic 2026) */
 .gtl .lc{display:none}
 @media (max-width:820px){
-.gtl{padding:22px 24px 20px;gap:10px;justify-content:flex-start}
+.gtl{padding:18px 24px 16px;gap:8px;justify-content:flex-start}
+#bvk .bvx{display:none}
 #gate .gtl.gr h1{font-size:26px;line-height:1.1;margin:0 0 8px;max-width:none}
 .gtl .ld,.gtl .ps,.gtl #bvs{display:none}
-.gtl .lc{display:block;font-size:15px;line-height:1.45;max-width:38ch;margin:0;opacity:1}
-.gtl>.sm{font-size:12px}
-.gtr{padding:18px 24px 28px;justify-content:flex-start}
+.gtl .lc{display:block;font-size:17px;line-height:1.4;max-width:none;margin:0;opacity:1}
+.gtl>.sm{font-size:14px;letter-spacing:-.005em}
+#gate .sm{font-size:15px;line-height:1.4}
+.gtr{padding:16px 24px 28px;justify-content:flex-start}
 .bvh{font-size:26px}
 .fm h2{font-size:22px}
-.fm label{margin:12px 0 5px}
+.fm label{margin:10px 0 5px;font-size:15px}
+#lf .btn{font-size:17px}
 }
 </style>
 </head>
@@ -231,8 +234,8 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
   <div class="gt">
     <div class="gtl gr">
       <img src="logo.png" alt="Opteamist" width="101" height="26">
-      <div><h1>Opteamist Engagement for Execution™</h1><p class="lc">Mide el compromiso y la energía de las personas, y dice a cada líder qué mover primero.</p><p class="ld">Un sistema de gestión del engagement. Mide el vínculo de las personas con la organización en tres conductas que se notan en los resultados: quedarse, recomendarla y contribuir a que le vaya bien. Mide también la energía con la que están trabajando, porque el compromiso sin energía no se sostiene. Después identifica las palancas de ejecución que más pesan y las convierte en prioridades y acciones que cada líder puede atender.</p><p class="ps">Demo de la plataforma</p><p id="bvs">Adentro están las tres partes de la plataforma: la encuesta que responde cada colaborador, el avance de la participación y los resultados que ve cada perfil.</p></div>
-      <p class="sm" style="color:inherit;opacity:.7">Datos de una organización ficticia de 1,200 personas.</p>
+      <div><h1>Opteamist Engagement for Execution™</h1><p class="lc">Mide el compromiso de tus equipos y su energía para sostenerlo, y dile a cada líder qué mover primero.</p><p class="ld">Un sistema de gestión del engagement. Mide el vínculo de las personas con la organización en tres conductas que se notan en los resultados: quedarse, recomendarla y contribuir a que le vaya bien. Mide también la energía con la que están trabajando, porque el compromiso sin energía no se sostiene. Después identifica las palancas de ejecución que más pesan y las convierte en prioridades y acciones que cada líder puede atender.</p><p class="ps">Demo de la plataforma</p><p id="bvs">Adentro están las tres partes de la plataforma: la encuesta que responde cada colaborador, el avance de la participación y los resultados que ve cada perfil.</p></div>
+      <p class="sm" style="color:inherit;opacity:.7">Datos ficticios de una organización de 1,200 personas.</p>
     </div>
     <div class="gtr">
       <form class="fm" id="lf" novalidate>
@@ -660,7 +663,7 @@ let SES=null;try{SES=JSON.parse(sessionStorage.getItem("op-ses")||"null")}catch(
 const setSes=s=>{SES=s;try{s?sessionStorage.setItem("op-ses",JSON.stringify(s)):sessionStorage.removeItem("op-ses")}catch(e){}};
 const TOKEN="K7QM-2XP9";
 const CLIENTES={developmind:"Developmind"};let CLI=null;try{CLI=CLIENTES[(new URLSearchParams(location.search).get("cliente")||"").toLowerCase()]||null}catch(e){}
-if(CLI){$("#bvk").innerHTML=(CLI==="Developmind"?'<span class="bvh">Hola, Pilar.</span>':"")+"Demo para "+CLI+(CLI==="Developmind"?". Así se personaliza la liga de cada persona.":"");$("#bvs").textContent="Preparamos este recorrido para "+CLI+". Adentro están las tres partes de la plataforma: la encuesta que responde cada colaborador, el avance de la participación y los resultados que ve cada perfil.";}
+if(CLI){$("#bvk").innerHTML=(CLI==="Developmind"?'<span class="bvh">Hola, Pilar.</span>':"")+"Demo para "+CLI+(CLI==="Developmind"?'.<span class="bvx"> Así se personaliza la liga de cada persona.</span>':"");$("#bvs").textContent="Preparamos este recorrido para "+CLI+". Adentro están las tres partes de la plataforma: la encuesta que responde cada colaborador, el avance de la participación y los resultados que ve cada perfil.";}
 const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
 const show=id=>{["gate","home","sv","tb","av"].forEach(s=>{$("#"+s).hidden=s!==id});$("#dbar").hidden=id==="gate"||id==="bv";$("#dbar").classList.toggle("anon",!SES);$("#dvw").hidden=id!=="sv";
   const cdv=id==="sv"?"sv":id==="av"?"av":id==="tb"?((SES&&SES.v)||"admin"):"";document.querySelectorAll("#dbar [data-dv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dv===cdv));window.scrollTo(0,0)};
