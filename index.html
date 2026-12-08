@@ -123,6 +123,20 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
 <body>
 <style>
 .dbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px max(3vw,16px);background:var(--jon);color:var(--jonk);font-size:13.5px}
+:root{--zr:light-dark(#d4ffc2,#244a14);--zs:light-dark(#ffe9ad,#4f3f10);--za:light-dark(#f2d6ff,#40214f);--zn:light-dark(#dbe4ff,#243266)}
+.ezw{display:grid;grid-template-columns:auto 1fr;gap:8px;margin-top:10px}
+.ezy{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:var(--mute);padding-bottom:24px}
+.ezy span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.sq{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:0}
+.ezx{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+.ezg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ez{padding:16px 18px;min-height:128px;color:var(--ink)}
+.ez .v{font:300 44px/1 "STK Serif",Georgia,serif;letter-spacing:-.02em}
+.ez b{display:block;font-size:15px;margin-top:8px;font-weight:600}
+.emg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.emc{border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:10px 14px;min-height:44px;font-size:15px;cursor:pointer}
+.emc.on{background:var(--ink);color:var(--bg)}
+.emc[disabled]{opacity:.35;cursor:not-allowed}
 .avw{max-width:1180px;margin:0 auto;padding:22px max(3vw,16px) 56px;width:100%}
 .avw h1{font-size:clamp(30px,3.6vw,42px);margin:6px 0 4px}
 .avc{display:flex;align-items:flex-end;gap:6px;height:170px;margin:14px 0 6px;padding-top:10px}
@@ -327,7 +341,7 @@ main{padding:18px max(3vw,16px) 48px}
   <div class="tsel" id="tsel" hidden><label for="team" class="fln" style="display:block">Elige el equipo (cada líder ve solo el suyo)</label><select id="team"></select></div>
   <div class="ttl"><h1 id="h"></h1><p id="hs"></p></div>
   <nav class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-t="resumen">Resumen</button><button role="tab" data-t="palancas">Palancas</button><button role="tab" data-t="comparar">Comparar</button><button role="tab" data-t="comentarios">Comentarios</button><button role="tab" data-t="acciones">Acciones</button><button role="tab" data-t="momento">Momento y servicio</button>
+    <button role="tab" data-t="resumen">Resumen</button><button role="tab" data-t="energia">Energía</button><button role="tab" data-t="palancas">Palancas</button><button role="tab" data-t="comparar">Comparar</button><button role="tab" data-t="comentarios">Comentarios</button><button role="tab" data-t="acciones">Acciones</button><button role="tab" data-t="momento">Momento y servicio</button>
   </nav>
 <style>
 .kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
@@ -400,7 +414,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const LOCK='<svg viewBox="0 0 11 12" aria-hidden="true"><path d="M2.5 5V3.5a3 3 0 0 1 6 0V5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1" y="5" width="9" height="7" fill="currentColor"/></svg>';
 const BANCO_Q={"Solidez del negocio":"Confío en la solidez del negocio.","Confianza en la dirección":"Confío en las decisiones que toma la dirección.","Congruencia de la dirección":"La dirección actúa en congruencia con lo que dice.","Cambio al nuevo ERP":"Entiendo por qué cambiamos al nuevo ERP.","Capacitación de producto":"Viví la capacitación de producto de este año y me sirvió.","Energía para la temporada alta":"Llego con energía a la temporada de más trabajo.","Claridad en el proyecto":"Tengo claro qué se espera de mí en mi proyecto."};
 const EJE_Q={"Permanencia":"Me gustaría quedarme en la empresa al menos un año más.","Recomendación":"Recomendaría la empresa a mi familia y amigos como un buen lugar para trabajar.","Contribución":"Me importa que a la empresa le vaya bien, y contribuyo para lograrlo."};
-const TABS=["resumen","palancas","comparar","comentarios","acciones","momento"];
+const TABS=["resumen","energia","palancas","comparar","comentarios","acciones","momento"];
 let D,ST={sel:[],tab:"resumen",mode:"org",team:null,cmp:0,role:"admin",acc:null,how:false};
 try{const s=JSON.parse(localStorage.getItem("op-tablero")||"{}");if(Array.isArray(s.sel))ST.sel=s.sel;if(typeof s.cmp==="number")ST.cmp=s.cmp}catch(e){}
 if(TABS.includes(location.hash.slice(1)))ST.tab=location.hash.slice(1);
@@ -572,7 +586,7 @@ function render(){
   if(ST.mode==="eq"&&ST.team==null){v.innerHTML='<p class="note">Elige un equipo para ver sus resultados.</p>';return}
   if(r===undefined){v.innerHTML='<div class="lock"><h2>Nadie en este grupo</h2><p>No hay personas con esa combinación de etiquetas.</p></div>';return}
   if(!Array.isArray(r)){v.innerHTML=lockView(r);const a=$("#alt");if(a)a.onclick=()=>{ST.sel=ST.sel.filter(y=>y!==ST._alt);save();render()};return}
-  const body={resumen,palancas,comparar,comentarios,momento,acciones}[ST.tab](r);v.innerHTML=how(ST.tab)+body;
+  const body={resumen,energia:energiaTab,palancas,comparar,comentarios,momento,acciones}[ST.tab](r);v.innerHTML=how(ST.tab)+body;
   if(ST.tab==="palancas"){drawMx(r);ST._ro&&ST._ro.disconnect();ST._ro=new ResizeObserver(()=>drawMx(cur()));ST._ro.observe($("#mxs"))}
   save();
 }
@@ -673,6 +687,7 @@ document.addEventListener("click",ev=>{
   const ac=ev.target.closest("[data-acc]");if(ac){ST.acc=ac.dataset.acc===""?null:+ac.dataset.acc;render();return}
   if(ev.target.closest("[data-sv]")){SV.step=1;svSave();svRender();svTop();return}
   const nv=ev.target.closest("[data-svn]");if(nv&&!nv.disabled){const d=+nv.dataset.svn;if(d>0&&SV.step===SECS.length)SV.done=true;else SV.step=Math.max(0,SV.step+d);svSave(d>0&&!SV.done?"Sección guardada":"");svRender();svTop();return}
+  const em=ev.target.closest("[data-emo]");if(em&&!em.disabled){const i=+em.dataset.emo,a=SV.a.emo||[];SV.a.emo=a.includes(i)?a.filter(x=>x!==i):a.length<3?[...a,i]:a;svSave();svRender();return}
   if(ev.target.closest("[data-svr]")){SV.step=0;SV.a={};SV.done=false;svSave();svRender();svTop();return}
   if(ev.target.closest("[data-svb]")){if(SES)go("inicio");else{history.replaceState(null,"",location.pathname+location.search);route()}return}
 });
@@ -687,6 +702,7 @@ comparar0:`<p>El mapa pone lado a lado a un grupo y sus partes. La primera colum
 comparar1:`<p>Cada fila es una pregunta: arriba el índice y las tres preguntas eje, abajo las 12 palancas. Cada celda es el porcentaje favorable, con color por franjas: verde, mejor resultado, y lila, más bajo. El recuadro negro marca una prioridad: una palanca que pesa más que el promedio y que en esa columna sale 8 puntos o más abajo que el grupo completo. Las celdas rayadas están protegidas.</p><p>Al pasar el cursor por una celda se ve el detalle. Al tocar el nombre de una columna, se agrega como filtro y todo el tablero se enfoca en esa parte.</p>`,
 comentarios:`<p>Cada comentario se clasifica en temas. Las barras dicen qué porcentaje de quienes comentaron menciona cada tema: en verde lo que valoran y en lila lo que piden cambiar. Un comentario puede tocar más de un tema.</p><p>«En sus palabras» muestra cuatro frases: una por cada uno de los tres temas de cambio que más se repiten en el grupo y una del tema que más se valora. De cada tema se elige la frase más representativa, y antes de publicarla se revisa que no lleve nombres, lugares ni detalles que identifiquen a alguien. Las frases aparecen para toda la organización y para grupos de una etiqueta con 10 personas o más que comentaron. En la plataforma, la clasificación la hace inteligencia artificial y la revisa Opteamist.</p>`,
 acciones:`<p>Para cada palanca que conviene mover, dos acciones del banco de iniciativas de Opteamist, elegidas para este grupo. Arriba se ve para quién son: cuántas personas, en qué sedes, en qué turnos y con cuántos jefes directos. Con eso se ajustan el formato (presencial, en línea, por turno o en bloques cortos para campo) y quién lleva cada acción. Cada palanca muestra también lo que dicen los comentarios del grupo y una meta para el siguiente pulso.</p><p>Al entrar se ven las tres prioridades del grupo. Con «Ver acciones para» se abre cualquier otra palanca, por ejemplo Reconocimiento. Las acciones son el punto de partida: el plan a la medida se diseña con Opteamist.</p>`,
+energia:`<p>Cada persona elige hasta tres palabras sobre cómo se ha sentido en sus últimas semanas de trabajo. Las 20 palabras se agrupan en cuatro zonas de energía: rendimiento (mucha energía, se siente bien), supervivencia (mucha energía, se siente mal), agotamiento (poca energía, se siente mal) y renovación (poca energía, se siente bien). La persona no ve las zonas.</p><p>El cuadro dice desde dónde opera el grupo. Abajo, el índice de compromiso según la zona y las palancas que más cambian entre quienes operan desde el rendimiento y quienes operan desde la supervivencia o el agotamiento. Es asociación, no causa. En cada pulso trimestral se repite la pregunta, así que se ve cómo se mueve la energía.</p>`,
 momento:`<p>Las preguntas de momento cambian en cada aplicación y se eligen con la dirección: la confianza, un cambio en curso, una iniciativa, la temporada alta. El servicio interno muestra cómo califica cada persona a las áreas con las que trabaja, en el mismo cuestionario.</p>`};
 HOW.comparar=()=>{const g=ST.sel.length?ST.sel.map(x=>nm(x[0],x[1])).join(" · "):"toda la organización";const dm=D.dims[ST.cmp];
   return`<p>El mapa pone lado a lado a un grupo y sus partes. La primera columna es el grupo completo, ahora ${esc(g)}. Las siguientes lo dividen por la etiqueta elegida en «Comparar por», ahora ${esc(dm.label.toLowerCase())}: cada columna es la parte de ${esc(g)} con ese valor. Por ejemplo, con Comercial elegido y comparando por gente a cargo, la primera columna es todo Comercial y las otras dos son quienes en Comercial tienen gente a cargo y quienes no.</p>`+HOW.comparar1};
@@ -699,12 +715,13 @@ const GUIA=()=>`<p>Este demo de Opteamist Engagement for Execution™ usa una or
 <h3>4. Elegir qué ver</h3><p>A la izquierda están las etiquetas, agrupadas en organización, ubicación y jornada, personas, talento y grupos de afinidad. Al tocar una, todo el tablero se enfoca en ese grupo. Se pueden combinar hasta tres, por ejemplo Comercial, Mujer y Millennials. El número junto a cada etiqueta dice cuántas personas respondieron en ese grupo con lo que ya está elegido. Las áreas aparecen al elegir una dirección. En el teléfono, las etiquetas están en el botón «Filtros».</p>
 <h3>5. Los candados</h3><p>Un candado marca un grupo que no se muestra, por una de dos razones: que tenga menos de 5 respuestas, o que, comparado con el grupo de arriba, deje calcular por resta el resultado de menos de 5 personas. Los comentarios piden 10 personas que hayan escrito algo. Un ejemplo de la segunda regla, como superadministrador: elige Dirección General y luego Hombre.</p>
 <h3>6. Resumen</h3>${HOW.resumen}
-<h3>7. Palancas y la matriz</h3>${HOW.palancas}
-<h3>8. Comparar: el Execution Priorities Map™</h3>${HOW.comparar0}${HOW.comparar1}
-<h3>9. Comentarios</h3>${HOW.comentarios}
-<h3>10. Acciones</h3>${HOW.acciones}
-<h3>11. Momento y servicio</h3>${HOW.momento}
-<h3>12. Mi equipo</h3><p>Cada líder con 5 respuestas o más en su equipo tiene su propia vista, con las mismas pestañas salvo la comparación. Los equipos con menos respuestas cuentan en el resultado de su área, pero no tienen vista propia.</p>`;
+<h3>7. Energía</h3>${HOW.energia}
+<h3>8. Palancas y la matriz</h3>${HOW.palancas}
+<h3>9. Comparar: el Execution Priorities Map™</h3>${HOW.comparar0}${HOW.comparar1}
+<h3>10. Comentarios</h3>${HOW.comentarios}
+<h3>11. Acciones</h3>${HOW.acciones}
+<h3>12. Momento y servicio</h3>${HOW.momento}
+<h3>13. Mi equipo</h3><p>Cada líder con 5 respuestas o más en su equipo tiene su propia vista, con las mismas pestañas salvo la comparación. Los equipos con menos respuestas cuentan en el resultado de su área, pero no tienen vista propia.</p>`;
 
 // ===== Acciones =====
 const W0="Líderes del grupo";
@@ -781,6 +798,25 @@ function acciones(r){
   return`${head}${pick}${showing.map(card).join("")}<div class="blk" style="margin-top:30px"><b>De la sugerencia al plan</b><p class="rx" style="max-width:76ch">Estas acciones salen del banco de iniciativas de Opteamist, elegidas y ajustadas con los datos de este grupo: dónde trabaja, en qué turno, cuántos líderes tiene y qué dicen sus comentarios. Son el punto de partida. El plan a la medida, con contenidos, responsables, calendario y metas por equipo, se diseña con Opteamist en una sesión de planeación con cada dirección.</p></div>`;
 }
 
+// ===== Energía =====
+const ZC=["var(--zr)","var(--zs)","var(--za)","var(--zn)"],ZD=["Mucha energía, se siente bien","Mucha energía, se siente mal","Poca energía, se siente mal","Poca energía, se siente bien"];
+function energiaTab(r){
+  const E=D.energia,e=ST.mode==="eq"?(ST.team!=null&&Array.isArray(D.equipos[ST.team][2])?D.equipos[ST.team][2][38]:null):E.cubo[key(ST.sel)],e0=E.cubo[""],base=isBase();
+  if(!e)return`<div class="lock"><h2>Energía protegida</h2><p>Este grupo tiene menos de 5 respuestas.</p></div>`;
+  const cell=k=>`<div class="ez" style="background:${ZC[k]}"><div class="v">${e[k+1]}%</div><b>Zona de ${E.zonas[k].toLowerCase()}</b><div class="rx">${ZD[k]}</div>${base?"":`<div class="rx" style="margin-top:4px">${dl(e[k+1],e0[k+1])}</div>`}</div>`;
+  const ck=ST.mode==="org"?key(ST.sel):null,tp=ck!=null?E.top[ck]:null;
+  const words=tp?E.palabras.flatMap((ws,z)=>ws.map((w,j)=>({w,z,c:tp[z*5+j]}))).sort((a,b)=>b.c-a.c).slice(0,8):null;
+  const wl=words?words.map(x=>`<div class="row"><div><i class="sq" style="background:${ZC[x.z]};outline:1px solid var(--rule)"></i>${esc(x.w)}</div><div class="v" style="font-size:17px">${Math.round(100*x.c/e[0])}%</div></div>`).join("")+'<p class="note">Porcentaje de personas que eligieron cada palabra.</p>':'<p class="note">Las palabras se muestran para toda la organización y para grupos de una sola etiqueta.</p>';
+  const zi=E.indice.slice(0,4).map((v,k)=>`<div class="row"><div><i class="sq" style="background:${ZC[k]};outline:1px solid var(--rule)"></i>Zona de ${E.zonas[k].toLowerCase()}</div><div class="v">${v??"—"}%</div><div class="bar"><i style="width:${v||0}%"></i></div></div>`).join("");
+  const pz=E.palancas.map(x=>`<div class="row"><div>${esc(D.palancas[x[0]].n)}<div class="rx">${x[1]}% favorable en rendimiento · ${x[2]}% en supervivencia y agotamiento</div></div><div class="v" style="font-size:17px">−${x[1]-x[2]}</div></div>`).join("");
+  return`<div class="grid2" style="margin-top:0"><div><div class="blk"><b>Desde dónde opera ${ST.mode==="eq"?"el equipo":isBase()?"la organización":"este grupo"} · ${fmt(e[0])} respuestas</b></div>
+  <div class="ezw"><div class="ezy"><span>Más energía</span><span>Menos energía</span></div><div><div class="ezg">${cell(1)}${cell(0)}${cell(2)}${cell(3)}</div><div class="ezx"><span>Se siente mal</span><span>Se siente bien</span></div></div></div>
+  <p class="note">Cada persona eligió hasta tres palabras sobre cómo se ha sentido en sus últimas semanas de trabajo, y reparte su respuesta entre las zonas de esas palabras.</p></div>
+  <div class="blk"><b>Las palabras más elegidas</b>${wl}</div></div>
+  <div class="grid2"><div class="blk"><b>El vínculo según la zona · toda la organización</b>${zi}<p class="note">Índice de compromiso de las personas según la zona donde cayó la mayoría de sus palabras.</p></div>
+  <div class="blk"><b>Las palancas que más cambian entre zonas · toda la organización</b>${pz}<p class="note">Muestran asociación, no causa: van juntas, pero el dato no dice cuál provoca a cuál. Son buen punto de partida para la conversación con los líderes.</p></div></div>`;
+}
+
 // ===== Avance de participación =====
 function avance(){
   const A=D.avance,inv=A.invitados,hoy=A.hoy,resp=A.serie[hoy-1],inc=A.incompletas,sin=inv-resp-inc,pct=Math.round(100*resp/inv),di=ST.avd||0,dm=A.dims[di];
@@ -804,12 +840,14 @@ const EMP=CLI||"Distribuidora Demo";
 const NOMBRE=()=>(SES&&SES.n)||(CLI==="Biodist"?"Cesar":"");
 const PAL_Q=["Tengo claro qué resultados se esperan de mi trabajo.","Cuento con la información y las herramientas para hacer bien mi trabajo.","Mi puesto aprovecha lo que mejor sé hacer.","En el último mes, alguien reconoció algo que hice bien.","Mi jefe sabe qué me motiva y lo toma en cuenta.","Mi jefe y yo conversamos con regularidad sobre cómo voy y lo que podría seguir para mí.","Cuando propongo algo, en mi equipo lo toman en serio.","Sé cómo mi trabajo contribuye a los resultados de "+EMP+".","En mi equipo todos cuidamos que el trabajo salga bien.","En el trabajo tengo una amistad con quien de verdad puedo contar.","Tengo quien me impulse a crecer aquí.","En el último año aprendí cosas que me hacen mejor en mi trabajo."];
 const AGR=["Totalmente en desacuerdo","En desacuerdo","Ni de acuerdo ni en desacuerdo","De acuerdo","Totalmente de acuerdo"],SRV=["Muy malo","Malo","Regular","Bueno","Muy bueno"];
+const PALABRAS=[["Entusiasmo","Motivación","Orgullo","Alegría","Determinación"],["Estrés","Agobio","Frustración","Preocupación","Enojo"],["Cansancio","Desánimo","Tristeza","Apatía","Soledad"],["Calma","Equilibrio","Satisfacción","Gratitud","Bienestar"]].flat();
 const CAPA={base:"Modelo core",medida:"A la medida de "+EMP,opc:"Módulo opcional"};
 const NOTA={base:"Estas preguntas son iguales para todas las organizaciones, con la redacción de cada una. De ellas salen el índice de compromiso, los pesos, la matriz y el mapa de prioridades.",
   medida:"Preguntas de momento: se eligen con la dirección para lo que vive el negocio, y estas son ejemplos. Se leen aparte, junto con su relación con el compromiso.",
   opc:"Servicio interno: un módulo opcional para unificar la encuesta anual de servicio en la misma aplicación. Se contrata aparte y se ajusta a sus áreas."};
 const SECS=[
- {c:"base",nota:1,t:"Tu vínculo con "+EMP,d:"Tres preguntas sobre cómo te sientes hoy. Después de cada una, cuéntanos por qué.",por:1,
+ {c:"base",nota:1,emo:1,t:"Cómo te has sentido",d:"En tus últimas semanas de trabajo, ¿cómo te has sentido? Elige hasta tres palabras.",notaTxt:"Esta pantalla y las de las preguntas eje y las palancas son iguales para todas las organizaciones. Las 20 palabras se agrupan en cuatro zonas de energía: rendimiento, supervivencia, agotamiento y renovación. La persona no ve las zonas, y el orden de las palabras cambia para cada quien."},
+ {c:"base",t:"Tu vínculo con "+EMP,d:"Tres preguntas sobre cómo te sientes hoy. Después de cada una, cuéntanos por qué.",por:1,
   it:[["e0","Me gustaría quedarme en "+EMP+" al menos un año más."],["e1","Recomendaría "+EMP+" a mi familia y amigos como un buen lugar para trabajar."],["e2","Me importa que a "+EMP+" le vaya bien, y contribuyo para lograrlo."]]},
  {c:"base",t:"Tu día a día",d:"Piensa en tu trabajo de las últimas semanas.",it:PAL_Q.slice(0,6).map((q,i)=>["p"+i,q])},
  {c:"base",t:"Tu equipo y tu crecimiento",d:"Seis preguntas más sobre tu día a día.",it:PAL_Q.slice(6).map((q,i)=>["p"+(i+6),q])},
@@ -822,10 +860,10 @@ function svStart(tok){SV={tok,ok:tok.toUpperCase()===TOKEN,step:0,a:{},done:fals
   if(SV.ok){try{const s=JSON.parse(localStorage.getItem(svKey)||"null");if(s){SV.step=s.step||0;SV.a=s.a||{};SV.done=!!s.done}}catch(e){}}
   const sn=$("#sv .svn");if(sn)sn.textContent="Engagement for Execution™ · "+EMP;svRender()}
 const svSave=msg=>{try{localStorage.setItem(svKey,JSON.stringify({step:SV.step,a:SV.a,done:SV.done}))}catch(e){}if(msg!==undefined)$("#svs").textContent=msg};
-const NQ=sec=>sec.open?sec.open.length:sec.it.length*(sec.por?2:1);
+const NQ=sec=>sec.emo?1:sec.open?sec.open.length:sec.it.length*(sec.por?2:1);
 const TOTQ=()=>SECS.reduce((t,x)=>t+NQ(x),0);
 const svTop=()=>{window.scrollTo(0,0);const f=$(".svf");if(f)f.scrollTop=0};
-const svMissing=()=>{const s=SECS[SV.step-1];if(!s)return 0;const vacio=id=>!(SV.a[id]&&String(SV.a[id]).trim().length>1);if(s.open)return s.open.filter(([id])=>vacio(id)).length;return s.it.filter(([id])=>SV.a[id]==null).length+(s.por?s.it.filter(([id])=>vacio("w_"+id)).length:0)};
+const svMissing=()=>{const s=SECS[SV.step-1];if(!s)return 0;if(s.emo)return (SV.a.emo||[]).length?0:1;const vacio=id=>!(SV.a[id]&&String(SV.a[id]).trim().length>1);if(s.open)return s.open.filter(([id])=>vacio(id)).length;return s.it.filter(([id])=>SV.a[id]==null).length+(s.por?s.it.filter(([id])=>vacio("w_"+id)).length:0)};
 const faltan=m=>m?`Te ${m===1?"falta 1 respuesta":`faltan ${m} respuestas`}`:"";
 const ta=(id,lab,opt)=>`<div class="por"><label for="${id}">${esc(lab)}${opt?' <span>Opcional</span>':""}</label><textarea id="${id}" data-o="${id}" maxlength="1500" rows="${opt?2:4}">${esc(SV.a[id]||"")}</textarea></div>`;
 const lk=(id,q,lab,na,por)=>`<fieldset class="lk5"><legend>${esc(q)}</legend><div class="opts">${lab.map((l,i)=>`<label class="${SV.a[id]===i+1?"on":""}"><input type="radio" name="${id}" value="${i+1}"${SV.a[id]===i+1?" checked":""}><b>${i+1}</b><span class="ol">${l}</span></label>`).join("")}${na?`<label class="na${SV.a[id]===0?" on":""}"><input type="radio" name="${id}" value="0"${SV.a[id]===0?" checked":""}><span>No trabajo con esta área</span></label>`:""}</div><div class="ends"><span>1 · ${lab[0]}</span><span>5 · ${lab[4]}</span></div>${por?ta("w_"+id,"¿Por qué respondiste así?",0):""}</fieldset>`;
@@ -834,10 +872,12 @@ function svRender(){
   const w=$("#svw"),N=SECS.length,n=NOMBRE();
   if(!SV.ok){w.innerHTML=`<h1 class="svt">Esta liga no es válida</h1><p style="font-size:17px">Revisa que la hayas copiado completa o pide una nueva a Recursos Humanos.</p>`;$("#svs").textContent="";return}
   if(SV.done){w.innerHTML=`${dnt()}<p class="sm">Encuesta de engagement 2027</p><h1 class="svt">¡Gracias${n?", "+esc(n):""}!</h1><p style="font-size:17px;max-width:56ch">Tus respuestas quedaron registradas. Esta liga ya se cerró: si la vuelves a abrir, verás este mensaje.</p><div class="cfd">${esc(EMP)} compartirá los resultados con toda la organización, junto con lo que hará a partir de ellos.</div><div class="svdemo"><p class="sm"><b>Solo en el demo:</b> puedes volver a responderla desde el principio.</p><div class="acts"><button class="btn" data-svr>Reiniciar la encuesta</button><button class="btn sec" data-svb>${SES?"Volver al inicio del demo":"Volver a la bienvenida"}</button></div></div>`;$("#svs").textContent="";return}
-  if(SV.step===0){w.innerHTML=`${dnt()}<p class="sm">Liga personal, no la compartas</p><h1 class="svt" style="font-size:clamp(32px,5vw,50px)">${n?`Hola, ${esc(n)}.`:"Encuesta de engagement 2027"}</h1>${n?`<p class="ps2">Esta es tu encuesta de engagement 2027.</p><div class="cnote"><b>Solo en el demo.</b> Así se ve una liga personal: cada colaborador recibe la suya, lo saludamos por su nombre y responde una sola vez.</div>`:""}<p style="font-size:17px;max-width:58ch">Son 28 preguntas para marcar y 4 abiertas. Toma unos 10 minutos. Si algo te interrumpe, tus respuestas se guardan cada vez que pasas de sección, y sigues donde te quedaste con tu misma liga.</p><div class="cfd"><b>Tus respuestas son confidenciales.</b><p>Opteamist recibe y procesa las respuestas. ${esc(EMP)} solo ve resultados de grupos de 5 personas o más, y comentarios de grupos de 10 o más. Nadie en la empresa ve lo que respondiste tú.</p><p>${n?"Usamos tu nombre solo para saludarte y para no mandarte recordatorios cuando ya respondiste. ":""}Tu dirección, tu sede y tu antigüedad ya vienen de Recursos Humanos, así que no te las preguntamos. Sirven para formar los grupos, nunca para identificarte.</p></div><button class="btn" data-sv>Empezar</button>`;$("#svs").textContent="";return}
+  if(SV.step===0){w.innerHTML=`${dnt()}<p class="sm">Liga personal, no la compartas</p><h1 class="svt" style="font-size:clamp(32px,5vw,50px)">${n?`Hola, ${esc(n)}.`:"Encuesta de engagement 2027"}</h1>${n?`<p class="ps2">Esta es tu encuesta de engagement 2027.</p><div class="cnote"><b>Solo en el demo.</b> Así se ve una liga personal: cada colaborador recibe la suya, lo saludamos por su nombre y responde una sola vez.</div>`:""}<p style="font-size:17px;max-width:58ch">Son 33 preguntas: 28 para marcar, una para elegir palabras y 4 abiertas. Toma unos 10 minutos. Si algo te interrumpe, tus respuestas se guardan cada vez que pasas de sección, y sigues donde te quedaste con tu misma liga.</p><div class="cfd"><b>Tus respuestas son confidenciales.</b><p>Opteamist recibe y procesa las respuestas. ${esc(EMP)} solo ve resultados de grupos de 5 personas o más, y comentarios de grupos de 10 o más. Nadie en la empresa ve lo que respondiste tú.</p><p>${n?"Usamos tu nombre solo para saludarte y para no mandarte recordatorios cuando ya respondiste. ":""}Tu dirección, tu sede y tu antigüedad ya vienen de Recursos Humanos, así que no te las preguntamos. Sirven para formar los grupos, nunca para identificarte.</p></div><button class="btn" data-sv>Empezar</button>`;$("#svs").textContent="";return}
   const s=SECS[SV.step-1],m=svMissing();
-  const body=s.open?s.open.map(([id,q])=>`<div class="lk5"><label for="${id}" style="display:block;font-size:17px;margin-bottom:8px">${esc(q)}</label><textarea id="${id}" data-o="${id}" maxlength="1500">${esc(SV.a[id]||"")}</textarea></div>`).join(""):s.it.map(([id,q])=>lk(id,q,s.na?SRV:AGR,s.na,s.por)).join("");
-  w.innerHTML=`${dnt()}<div class="prog" aria-hidden="true"><i style="width:${Math.round(100*(SV.step-1)/N)}%"></i></div><p class="sm">Sección ${SV.step} de ${N} <span class="capa ${s.c}">${esc(CAPA[s.c])}</span></p><p class="sm" style="margin:2px 0 0">${(()=>{const T=TOTQ(),L=SECS.slice(0,SV.step-1).reduce((t,x)=>t+NQ(x),0);return L?`Llevas ${L} de ${T} preguntas, te faltan ${T-L}.`:`Son ${T} preguntas en total.`})()}</p><h1 class="svt">${esc(s.t)}</h1><p class="rx" style="font-size:15px;margin:0 0 8px">${esc(s.d)}</p>${s.nota?`<div class="cnote"><b>Solo en el demo · ${esc(CAPA[s.c])}.</b> ${esc(NOTA[s.c])}</div>`:""}${body}<div class="svnav"><button class="btn sec" data-svn="-1">Anterior</button><span class="sm" id="svm">${faltan(m)}</span><button class="btn" data-svn="1"${m?" disabled":""}>${SV.step===N?"Enviar respuestas":"Siguiente"}</button></div><p class="sm" style="text-align:right;margin-top:6px">${SV.step===N?"Al enviar, tus respuestas quedan registradas.":"Al continuar, esta sección queda guardada."}</p>`;
+  if(s.emo&&!Array.isArray(SV.a.emo_ord)){const o=[...Array(20).keys()];for(let i=19;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}SV.a.emo_ord=o;svSave()}
+  const sel=SV.a.emo||[];
+  const body=s.emo?`<div class="cfd" style="margin:12px 0 4px">Aquí no hay respuestas buenas ni malas. Mientras más honesta sea tu respuesta, mejores decisiones podrá tomar ${esc(EMP)}. Es confidencial: nadie en la empresa ve lo que elegiste tú.</div><div class="emg" role="group" aria-label="Palabras">${SV.a.emo_ord.map(i=>`<button class="emc${sel.includes(i)?" on":""}" data-emo="${i}" aria-pressed="${sel.includes(i)}"${!sel.includes(i)&&sel.length>=3?" disabled":""}>${PALABRAS[i]}</button>`).join("")}</div><p class="sm" id="emn">Elegiste ${sel.length} de 3.</p>`:s.open?s.open.map(([id,q])=>`<div class="lk5"><label for="${id}" style="display:block;font-size:17px;margin-bottom:8px">${esc(q)}</label><textarea id="${id}" data-o="${id}" maxlength="1500">${esc(SV.a[id]||"")}</textarea></div>`).join(""):s.it.map(([id,q])=>lk(id,q,s.na?SRV:AGR,s.na,s.por)).join("");
+  w.innerHTML=`${dnt()}<div class="prog" aria-hidden="true"><i style="width:${Math.round(100*(SV.step-1)/N)}%"></i></div><p class="sm">Sección ${SV.step} de ${N} <span class="capa ${s.c}">${esc(CAPA[s.c])}</span></p><p class="sm" style="margin:2px 0 0">${(()=>{const T=TOTQ(),L=SECS.slice(0,SV.step-1).reduce((t,x)=>t+NQ(x),0);return L?`Llevas ${L} de ${T} preguntas, te faltan ${T-L}.`:`Son ${T} preguntas en total.`})()}</p><h1 class="svt">${esc(s.t)}</h1><p class="rx" style="font-size:15px;margin:0 0 8px">${esc(s.d)}</p>${s.nota?`<div class="cnote"><b>Solo en el demo · ${esc(CAPA[s.c])}.</b> ${esc(s.notaTxt||NOTA[s.c])}</div>`:""}${body}<div class="svnav"><button class="btn sec" data-svn="-1">Anterior</button><span class="sm" id="svm">${faltan(m)}</span><button class="btn" data-svn="1"${m?" disabled":""}>${SV.step===N?"Enviar respuestas":"Siguiente"}</button></div><p class="sm" style="text-align:right;margin-top:6px">${SV.step===N?"Al enviar, tus respuestas quedan registradas.":"Al continuar, esta sección queda guardada."}</p>`;
 }
 document.addEventListener("change",e=>{const t=e.target;if(t.type!=="radio"||!t.closest("#svw"))return;SV.a[t.name]=+t.value;t.closest(".opts").querySelectorAll("label").forEach(l=>l.classList.toggle("on",l.contains(t)));svSave();
   const m=svMissing(),b=$('#svw [data-svn="1"]');if(b)b.disabled=!!m;const sm=$("#svm");if(sm)sm.textContent=faltan(m)});
