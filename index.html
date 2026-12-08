@@ -259,13 +259,13 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
 </div>
 
 <div id="av" class="scr" hidden>
-  <header class="hd"><img src="logo.png" alt="Opteamist" width="86" height="22"><div class="hdt"><b>Engagement for Execution™</b><span>Avance de participación · Encuesta de engagement 2027 · Distribuidora Demo</span><span class="tag">Datos ficticios</span></div></header>
+  <header class="hd"><img src="logo.png" alt="Opteamist" width="86" height="22"><div class="hdt"><b>Engagement for Execution™</b><span>Avance de participación · Encuesta de engagement 2027 · Empresa Demo</span><span class="tag">Datos ficticios</span></div></header>
   <main class="avw" id="avw"><p class="note">Cargando el avance…</p></main>
 </div>
 
 <div id="sv" class="scr" hidden>
   <div class="svf">
-    <header class="hd svh"><img src="logo.png" alt="Opteamist" width="86" height="22"><span class="sm svn">Engagement for Execution™ · Distribuidora Demo</span><span class="sm" id="svs" style="margin-left:auto"></span></header>
+    <header class="hd svh"><img src="logo.png" alt="Opteamist" width="86" height="22"><span class="sm svn">Engagement for Execution™ · Empresa Demo</span><span class="sm" id="svs" style="margin-left:auto"></span></header>
     <div class="svw" id="svw"></div>
     
   </div>
@@ -290,7 +290,7 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
 </style>
 <header class="hd">
   <img src="logo.png" alt="Opteamist" width="86" height="22">
-  <div class="hdt"><b>Engagement for Execution™</b><span>Resultados de engagement 2027 · Distribuidora Demo · aplicación de marzo</span><span class="tag">Datos ficticios</span></div>
+  <div class="hdt"><b>Engagement for Execution™</b><span>Resultados de engagement 2027 · Empresa Demo · aplicación de marzo</span><span class="tag">Datos ficticios</span></div>
   <div class="seg" role="group" aria-label="Vista"><button id="m-org" aria-pressed="true">Organización</button><button id="m-eq" aria-pressed="false">Mi equipo</button></div>
 </header>
 
@@ -812,7 +812,7 @@ function energiaTab(r){
   const cell=k=>`<div class="ez" style="background:${ZC[k]}"><div class="v">${e[k+1]}%</div><b>Zona de ${E.zonas[k].toLowerCase()}</b><div class="rx">${ZD[k]}</div>${base?"":`<div class="rx" style="margin-top:4px">${dl(e[k+1],e0[k+1])}</div>`}</div>`;
   const ck=ST.mode==="org"?key(ST.sel):null,tp=ck!=null?E.top[ck]:null;
   const words=tp?E.palabras.flatMap((ws,z)=>ws.map((w,j)=>({w,z,c:tp[z*5+j]}))).sort((a,b)=>b.c-a.c).slice(0,8):null;
-  const wl=words?words.map(x=>`<div class="row"><div><i class="sq" style="background:${ZC[x.z]};outline:1px solid var(--rule)"></i>${esc(x.w)}</div><div class="v" style="font-size:17px">${Math.round(100*x.c/e[0])}%</div></div>`).join("")+'<p class="note">Porcentaje de personas que eligió cada palabra. Tampoco suma 100%: cada quien eligió hasta tres.</p>':'<p class="note">Las palabras se muestran para toda la organización y para grupos de una sola etiqueta.</p>';
+  const wl=words?words.map(x=>`<div class="row"><div><i class="sq" style="background:${ZC[x.z]};outline:1px solid var(--rule)"></i>${esc(x.w)}</div><div class="v" style="font-size:17px">${Math.round(100*x.c/e[0])}%</div></div>`).join("")+'<p class="note">Porcentaje de personas que eligió cada palabra. No suma 100% porque cada quien eligió hasta tres.</p>':'<p class="note">Las palabras se muestran para toda la organización y para grupos de una sola etiqueta.</p>';
   const zi=E.indice.slice(0,4).map((v,k)=>`<div class="row"><div><i class="sq" style="background:${ZC[k]};outline:1px solid var(--rule)"></i>Zona de ${E.zonas[k].toLowerCase()}</div><div class="v">${v??"—"}%</div><div class="bar"><i style="width:${v||0}%"></i></div></div>`).join("");
   const pz=E.palancas.map(x=>`<div class="row"><div>${esc(D.palancas[x[0]].n)}<div class="rx">${x[1]}% favorable sin supervivencia ni agotamiento · ${x[2]}% con alguna de las dos</div></div><div class="v" style="font-size:17px">−${x[1]-x[2]}</div></div>`).join("");
   const vz=ck!=null?(E.voz||{})[ck]:null;
@@ -845,7 +845,7 @@ function avance(){
 }
 
 // ===== Encuesta del colaborador =====
-const EMP=CLI||"Distribuidora Demo";
+const EMP=CLI||"Empresa Demo";
 const NOMBRE=()=>(SES&&SES.n)||(CLI==="Biodist"?"Cesar":"");
 const PAL_Q=["Tengo claro qué resultados se esperan de mi trabajo.","Cuento con la información y las herramientas para hacer bien mi trabajo.","Mi puesto aprovecha lo que mejor sé hacer.","En el último mes, alguien reconoció algo que hice bien.","Mi jefe sabe qué me motiva y lo toma en cuenta.","Mi jefe y yo conversamos con regularidad sobre cómo voy y lo que podría seguir para mí.","Cuando propongo algo, en mi equipo lo toman en serio.","Sé cómo mi trabajo contribuye a los resultados de "+EMP+".","En mi equipo todos cuidamos que el trabajo salga bien.","En el trabajo tengo una amistad con quien de verdad puedo contar.","Tengo quien me impulse a crecer aquí.","En el último año aprendí cosas que me hacen mejor en mi trabajo."];
 const AGR=["Totalmente en desacuerdo","En desacuerdo","Ni de acuerdo ni en desacuerdo","De acuerdo","Totalmente de acuerdo"],SRV=["Muy malo","Malo","Regular","Bueno","Muy bueno"];
