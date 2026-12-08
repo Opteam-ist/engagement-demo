@@ -267,13 +267,13 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
 </div>
 
 <div id="av" class="scr" hidden>
-  <header class="hd"><img src="logo.png" alt="Opteamist" width="86" height="22"><div class="hdt"><b>Engagement for Execution™</b><span>Avance de participación · Encuesta de engagement 2027 · Empresa Demo</span><span class="tag">Datos ficticios</span></div></header>
+  <header class="hd"><img src="logo.png" alt="Opteamist" width="86" height="22"><div class="hdt"><b>Engagement for Execution™</b><span>Avance de participación · Encuesta de engagement 2027 · Coca-Cola FEMSA</span><span class="tag">Datos ficticios</span></div></header>
   <main class="avw" id="avw"><p class="note">Cargando el avance…</p></main>
 </div>
 
 <div id="sv" class="scr" hidden>
   <div class="svf">
-    <header class="hd svh"><img src="logo.png" alt="Opteamist" width="86" height="22"><span class="sm svn">Engagement for Execution™ · Empresa Demo</span><span class="sm" id="svs" style="margin-left:auto"></span></header>
+    <header class="hd svh"><img src="logo.png" alt="Opteamist" width="86" height="22"><span class="sm svn">Engagement for Execution™ · Coca-Cola FEMSA</span><span class="sm" id="svs" style="margin-left:auto"></span></header>
     <div class="svw" id="svw"></div>
     
   </div>
@@ -298,7 +298,7 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
 </style>
 <header class="hd">
   <img src="logo.png" alt="Opteamist" width="86" height="22">
-  <div class="hdt"><b>Engagement for Execution™</b><span>Resultados de engagement 2027 · Empresa Demo · aplicación de marzo</span><span class="tag">Datos ficticios</span></div>
+  <div class="hdt"><b>Engagement for Execution™</b><span>Resultados de engagement 2027 · Coca-Cola FEMSA · aplicación de marzo</span><span class="tag">Datos ficticios</span></div>
   <div class="seg" role="group" aria-label="Vista"><button id="m-org" aria-pressed="true">Organización</button><button id="m-eq" aria-pressed="false">Mi equipo</button></div>
 </header>
 
@@ -662,8 +662,8 @@ const sha=async s=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder
 let SES=null;try{SES=JSON.parse(sessionStorage.getItem("op-ses")||"null")}catch(e){}
 const setSes=s=>{SES=s;try{s?sessionStorage.setItem("op-ses",JSON.stringify(s)):sessionStorage.removeItem("op-ses")}catch(e){}};
 const TOKEN="K7QM-2XP9";
-const CLIENTES={developmind:"Developmind"};let CLI=null;try{CLI=CLIENTES[(new URLSearchParams(location.search).get("cliente")||"").toLowerCase()]||null}catch(e){}
-if(CLI){$("#bvk").innerHTML=(CLI==="Developmind"?'<span class="bvh">Hola, Pilar.</span>':"")+"Demo para un cliente de "+CLI+(CLI==="Developmind"?'.<span class="bvx"> Así se personaliza la liga de cada persona.</span>':"");$("#bvs").textContent="Preparamos este recorrido para un cliente de "+CLI+". Adentro están las tres partes de la plataforma: la encuesta que responde cada colaborador, el avance de la participación y los resultados que ve cada perfil.";}
+const CLIENTES={developmind:"Coca-Cola FEMSA"};let CLI=null;try{CLI=CLIENTES[(new URLSearchParams(location.search).get("cliente")||"").toLowerCase()]||null}catch(e){}
+if(CLI){$("#bvk").innerHTML=(CLI==="Coca-Cola FEMSA"?'<span class="bvh">Hola, Pilar.</span>':"")+"Demo para "+CLI+(CLI==="Coca-Cola FEMSA"?'.<span class="bvx"> Así se personaliza la liga de cada persona.</span>':"");$("#bvs").textContent="Preparamos este recorrido para "+CLI+". Adentro están las tres partes de la plataforma: la encuesta que responde cada colaborador, el avance de la participación y los resultados que ve cada perfil.";}
 const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
 const show=id=>{["gate","home","sv","tb","av"].forEach(s=>{$("#"+s).hidden=s!==id});$("#dbar").hidden=id==="gate"||id==="bv";$("#dbar").classList.toggle("anon",!SES);$("#dvw").hidden=id!=="sv";
   const cdv=id==="sv"?"sv":id==="av"?"av":id==="tb"?((SES&&SES.v)||"admin"):"";document.querySelectorAll("#dbar [data-dv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dv===cdv));window.scrollTo(0,0)};
@@ -797,8 +797,8 @@ const ACC=[
 [{t:"Ideas con respuesta",q:"Una vez al mes el equipo propone mejoras, y en la siguiente reunión el líder cuenta qué pasó con cada idea, incluidas las que no se harán y por qué.",w:W0,pl:"30 días"},
  {t:"Mesas con la dirección",q:"Grupos de diez personas de distintos turnos y sedes con un director, cada mes. Lo que se acuerda se publica.",w:"La dirección",pl:"90 días",s:1,tags:["turno","grande","disperso"]},
  {t:"Buzón con respuesta pública",q:"Ideas por WhatsApp o con un QR en la sede. Cada mes se publica qué se adopta y qué no, con el porqué.",w:"Comunicación interna",pl:"90 días",tags:["campo","disperso"]}],
-[{t:"Historias del cliente",q:"Cada mes, un caso real de cómo el trabajo del equipo ayudó a un cliente o a un paciente, contado por quien lo vivió.",w:"Comunicación interna",pl:"30 días"},
- {t:"Visitas al cliente",q:"Personas de almacén, soporte o administración visitan un laboratorio u hospital cliente para ver el efecto de su trabajo.",w:"La dirección",pl:"90 días",s:1,tags:["chico","turno"]},
+[{t:"Historias del cliente",q:"Cada mes, un caso real de cómo el trabajo del equipo ayudó a un cliente o a un consumidor, contado por quien lo vivió.",w:"Comunicación interna",pl:"30 días"},
+ {t:"Visitas al cliente",q:"Personas de almacén, soporte o administración visitan una tienda o un cliente para ver el efecto de su trabajo.",w:"La dirección",pl:"90 días",s:1,tags:["chico","turno"]},
  {t:"El porqué de cada meta",q:"Cada meta del área se presenta con a quién sirve y qué pasa si no se cumple.",w:W0,pl:"30 días",tags:["lideres"]}],
 [{t:"Estándar visible del equipo",q:"El equipo acuerda su estándar de calidad, lo mide y lo pone a la vista. Se revisa cada semana.",w:W0,pl:"30 días"},
  {t:"Atender a tiempo lo que no se cumple",q:"Cuando alguien no cumple el estándar, el líder lo atiende en la misma semana. El equipo ve que se actúa.",w:W0,pl:"30 días",tags:["lideres","chico"]},
@@ -912,7 +912,7 @@ function avance(){
   const bars=Array.from({length:A.dias},(_,i)=>{const d=i+1,f=d>hoy,v=f?0:A.serie[i];return`<div class="d${f?" f":""}${d===hoy?" hoy":""}" title="${f?`Día ${d}`:`Día ${d}: ${Math.round(100*v/inv)}% completas`}">${rec.has(d)?`<em>${d===1?"Inicio":"Rec."}</em>`:""}<i style="height:${f?100:Math.max(2,100*v/inv)}%"></i><span>${d}</span></div>`}).join("");
   const g=dm.grupos.map(x=>({n:x[0],i:x[1],r:x[2],c:x[3],p:Math.round(100*x[2]/x[1]),q:Math.round(100*x[3]/x[1])})).sort((a,b)=>a.p-b.p);
   const rows=g.map(x=>`<div class="avr"><span>${esc(x.n)}</span><span class="rx" style="grid-column:auto;text-align:right">${fmt(x.r)} completas · ${fmt(x.c)} incompletas · ${fmt(x.i-x.r-x.c)} sin iniciar, de ${fmt(x.i)}</span><b style="font-weight:600">${x.p}%</b><div class="stk" style="height:9px;background:var(--h3)"><i style="width:${x.p}%;background:var(--acc)"></i><i style="width:${x.q}%;background:var(--h5)"></i></div></div>`).join("");
-  $("#avw").innerHTML=`<div class="dnt" style="margin-top:4px"><span><b>Solo en el demo.</b> Así sigue la aplicación Recursos Humanos. La empresa ve porcentajes y cuántas personas hay en cada estado. La lista exacta de quién falta solo la tiene Opteamist, y la usa para mandar a cada persona el recordatorio que le toca. Los grupos con menos de 5 invitados no se muestran por separado. La fecha es simulada.</span></div>
+  $("#avw").innerHTML=`<div class="dnt" style="margin-top:4px"><span><b>Solo en el demo.</b> Así sigue la aplicación Recursos Humanos. ${esc(EMP)} ve porcentajes y cuántas personas hay en cada estado. La lista exacta de quién falta solo la tiene Opteamist, y la usa para mandar a cada persona el recordatorio que le toca. Los grupos con menos de 5 invitados no se muestran por separado. La fecha es simulada.</span></div>
   <p class="sm">Día ${hoy} de ${A.dias} de la aplicación · faltan ${A.dias-hoy} días para el cierre</p><h1>Avance de participación</h1>
   <div class="kps" style="margin-top:14px"><div class="kp"><div class="kpv">${pct}%</div><div class="kpl">Participación</div><div class="kpd">Respuestas completas. Meta sugerida: 80% o más</div></div><div class="kp"><div class="kpv">${fmt(resp)}</div><div class="kpl">Completas</div><div class="kpd">Terminaron todas las secciones</div></div><div class="kp"><div class="kpv">${fmt(inc)}</div><div class="kpl">Incompletas</div><div class="kpd">Guardaron al menos una sección, pero no todas</div></div><div class="kp"><div class="kpv">${fmt(sin)}</div><div class="kpl">Sin iniciar</div><div class="kpd">No han guardado ninguna sección</div></div></div>
   <div class="grid2"><div class="blk"><b>Respuestas completas, día por día</b><div class="avc">${bars}</div><p class="note" style="margin-top:4px">Los días marcados son el inicio y los recordatorios. Cada recordatorio sube la participación.</p></div>
@@ -924,8 +924,8 @@ function avance(){
 }
 
 // ===== Encuesta del colaborador =====
-const EMP="Empresa Demo";
-const NOMBRE=()=>(SES&&SES.n)||(CLI==="Developmind"?"Pilar":"");
+const EMP="Coca-Cola FEMSA";
+const NOMBRE=()=>(SES&&SES.n)||(CLI==="Coca-Cola FEMSA"?"Pilar":"");
 const PAL_Q=["Tengo claro qué resultados se esperan de mi trabajo.","Cuento con la información y las herramientas para hacer bien mi trabajo.","Mi puesto aprovecha lo que mejor sé hacer.","En el último mes, alguien reconoció algo que hice bien.","Mi jefe sabe qué me motiva y lo toma en cuenta.","Mi jefe y yo conversamos con regularidad sobre cómo voy y lo que podría seguir para mí.","Cuando propongo algo, en mi equipo lo toman en serio.","Sé cómo mi trabajo contribuye a los resultados de "+EMP+".","En mi equipo todos cuidamos que el trabajo salga bien.","En el trabajo tengo una amistad con quien de verdad puedo contar.","Tengo quien me impulse a crecer aquí.","En el último año aprendí cosas que me hacen mejor en mi trabajo."];
 const AGR=["Totalmente en desacuerdo","En desacuerdo","Ni de acuerdo ni en desacuerdo","De acuerdo","Totalmente de acuerdo"],SRV=["Muy malo","Malo","Regular","Bueno","Muy bueno"];
 const PALABRAS=[["Entusiasmo","Motivación","Orgullo","Alegría","Determinación"],["Estrés","Agobio","Frustración","Preocupación","Enojo"],["Cansancio","Desánimo","Tristeza","Apatía","Soledad"],["Calma","Equilibrio","Satisfacción","Gratitud","Bienestar"]].flat();
