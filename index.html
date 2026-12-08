@@ -900,9 +900,9 @@ const PZ=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
 const SOST_CORTE=45;
 const enRow=()=>ST.mode==="eq"?(ST.team!=null&&Array.isArray(D.equipos[ST.team][2])?D.equipos[ST.team][2][38]:null):D.energia.cubo[key(ST.sel)];
 function sost(e){if(!e)return null;
-  if(e[3]>=SOST_CORTE)return{k:"riesgo",t:"En riesgo",c:"var(--za)",d:`El ${e[3]}% eligió palabras de agotamiento: el compromiso puede caer pronto.`};
-  if(e[2]>=SOST_CORTE)return{k:"presion",t:"Bajo presión",c:"var(--zs)",d:`El ${e[2]}% eligió palabras de supervivencia: el compromiso se sostiene a base de esfuerzo.`};
-  return{k:"sost",t:"Sostenible",c:"var(--zr)",d:`Menos del ${SOST_CORTE}% eligió palabras de supervivencia o de agotamiento: la energía sostiene el compromiso.`}}
+  if(e[3]>=SOST_CORTE)return{k:"riesgo",t:"En riesgo",c:"var(--za)",d:`El ${e[3]}% dijo haber sentido cansancio o desánimo en sus últimas semanas de trabajo: el compromiso puede caer pronto.`};
+  if(e[2]>=SOST_CORTE)return{k:"presion",t:"Bajo presión",c:"var(--zs)",d:`El ${e[2]}% dijo haber sentido estrés o agobio en sus últimas semanas de trabajo: el compromiso se sostiene a base de esfuerzo.`};
+  return{k:"sost",t:"Sostenible",c:"var(--zr)",d:`Menos del ${SOST_CORTE}% dijo haber sentido estrés o cansancio en sus últimas semanas de trabajo: la energía sostiene el compromiso.`}}
 const BATN={sost:3,presion:2,riesgo:1},BATC={sost:"#439B00",presion:"#B07800",riesgo:"#A700D3"};
 const bat=(n,c,st)=>`<svg class="bat" viewBox="0 0 26 13" width="26" height="13" aria-hidden="true"><rect x="0.75" y="0.75" width="21.5" height="11.5" rx="2.5" fill="none" stroke="${st}" stroke-width="1.5"/><rect x="23" y="4" width="2.25" height="5" rx="1" fill="${st}"/>${[0,1,2].map(i=>`<rect x="${2.75+i*6.4}" y="2.75" width="5.3" height="7.5" rx="1" fill="${i<n?c:"none"}"/>`).join("")}</svg>`;
 const sstTag=x=>x?`<span class="sst" style="background:${x.c}" title="Energía del grupo: ${x.t.toLowerCase()}">${bat(BATN[x.k],BATC[x.k],"#111827")}${x.t}</span>`:"";
