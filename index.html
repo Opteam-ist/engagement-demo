@@ -49,7 +49,11 @@ button{font:inherit;color:inherit}
 .hm0{max-width:1100px;margin:0 auto;padding:clamp(24px,5vw,56px) max(3vw,16px) 56px;width:100%}
 .hm0 h1{font-size:clamp(36px,4.8vw,58px);margin:0 0 10px}
 .crd{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:28px}
-.crd>div{background:var(--paper);padding:22px;display:flex;flex-direction:column;gap:8px}
+.crd>div{background:var(--paper);padding:22px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--rule)}
+.crd>div:nth-child(1){background:#f1fbea;border-top-color:#8fdc6a}
+.crd>div:nth-child(2){background:#fff8e1;border-top-color:#f3cf5a}
+.crd>div:nth-child(3){background:#eef2ff;border-top-color:#8ea2f8}
+.crd>div:nth-child(4){background:#faefff;border-top-color:#d59bf2}
 .crd h2{font-size:28px;margin:0}
 .crd p{margin:0;color:var(--ink2)}
 .crd .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
@@ -337,7 +341,7 @@ main{padding:18px max(3vw,16px) 48px}
   </nav>
 <style>
 .kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.kp{background:var(--paper);padding:14px 16px}
+.kp{background:var(--paper);padding:14px 16px;border-top:3px solid #8ea2f8}.kps .kp:nth-child(4n+2){border-top-color:#8fdc6a}.kps .kp:nth-child(4n+3){border-top-color:#f3cf5a}.kps .kp:nth-child(4n+4){border-top-color:#d59bf2}
 .kpv{font:300 clamp(34px,4vw,44px)/1 "STK Serif",Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
 .kpl{font-size:14px;font-weight:600;margin-top:6px}
 .kpd{font-size:13px;color:var(--ink2)}
@@ -381,7 +385,9 @@ svg text{font:12.5px "STK Sans",system-ui,sans-serif;fill:var(--ink);paint-order
 .srd>summary{list-style:none;cursor:pointer;display:block}.srd>summary::-webkit-details-marker{display:none}
 .srd .srx{color:var(--acc);font-size:12.5px}.srd[open] .srx{color:var(--mute)}
 .srin{background:var(--paper);padding:4px 14px 8px;margin:0 0 10px}
-.srt{padding:10px 0;border-bottom:1px solid var(--rule)}.srt:last-child{border-bottom:0}
+.srt{padding:10px 0;border-bottom:1px solid var(--rule)}
+.rpa{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14.5px}.rpa:last-child{border-bottom:0}
+.rpe{font-size:12.5px;padding:2px 8px;white-space:nowrap}.rpe.e0{background:var(--h3)}.rpe.e1{background:#fff3c4}.rpe.e2{background:var(--h1)}.srt:last-child{border-bottom:0}
 .srh{display:flex;justify-content:space-between;gap:10px;font-size:15px}.srh b{font-weight:600}
 .srt .bar{margin:5px 0 4px}.srp{font-size:13.5px;margin-top:4px;padding-left:10px;border-left:3px solid}.srv1{border-color:var(--reef)}.srv0{border-color:var(--mau)}
 .q small{display:block;font-size:12.5px;color:var(--mute)}
@@ -712,6 +718,7 @@ document.addEventListener("click",ev=>{
   const pa=ev.target.closest("[data-padd]");if(pa){const[pi,k]=pa.dataset.padd.split(":").map(Number),a=ACC[pi][k],P=planGet(),g=grp();if(!enPlan(a.t,g)){P.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),p:D.palancas[pi].n,t:a.t,q:a.q,w:ST.mode==="eq"&&a.w===W0?"Líder del equipo":a.w,f:fdia(parseInt(a.pl)||30),e:"Por empezar",g,o:0});planSet(P)}render();return}
   const pd=ev.target.closest("[data-pdel]");if(pd){planSet(planGet().filter(x=>x.id!==pd.dataset.pdel));render();return}
   if(ev.target.closest("[data-pprint]")){planPrint();return}
+  const gt=ev.target.closest("[data-gotab]");if(gt){ST.tab=gt.dataset.gotab;history.replaceState(null,"","#"+ST.tab);render();window.scrollTo(0,0);setTimeout(()=>{const i=$("#plo_t");if(i){i.scrollIntoView({block:"center"});i.focus()}},60);return}
   if(ev.target.closest("[data-svr]")){SV.step=0;SV.a={};SV.done=false;svSave();svRender();svTop();return}
   if(ev.target.closest("[data-svb]")){if(SES)go("inicio");else{history.replaceState(null,"",location.pathname+location.search);route()}return}
 });
@@ -821,7 +828,7 @@ function acciones(r){
     const act=(a,k)=>{const why=pf?(a.tags||[]).filter(x=>fl[x]).map(x=>porque(x,pf)):[];const who=ST.mode==="eq"&&a.w===W0?"Tú, como líder del equipo":a.w;
       return`<div><h4>${esc(a.t)}</h4><p>${esc(a.q)}</p><dl><dt>Quién</dt><dd>${esc(who)}</dd><dt>Plazo</dt><dd>${a.pl}</dd>${a.s&&pf?`<dt>Formato</dt><dd>${esc(formato(pf))}</dd>`:""}</dl>${why.length?`<div class="why">Elegida para este grupo porque ${why.join(" y ")}.</div>`:""}${enPlan(a.t,grp())?'<div class="inpl">✓ En tu plan</div>':`<button class="btn sec padd" data-padd="${p.i}:${k}">Agregar a mi plan</button>`}</div>`};
     return`<div class="acard"><div style="display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;align-items:baseline"><h3>${esc(p.n)}</h3>${ps.has(p.i)?'<span class="chip2 a">Prioridad en este grupo</span>':'<span class="chip2">Elegida por ti</span>'}</div><div class="ev">${ev}</div><div class="ac">${act(A[0],0)}${act(second,A.indexOf(second))}</div><p class="note" style="margin-top:10px">Cómo sabremos si funcionó: que ${esc(p.n.toLowerCase())} llegue a ${goal}% favorable en el siguiente pulso.</p></div>`};
-  return`${head}${pick}${showing.map(card).join("")}<div class="blk" style="margin-top:30px"><b>De la sugerencia al plan</b><p class="rx" style="max-width:76ch">Agrega a tu plan las acciones que vas a hacer, o escribe las tuyas en la pestaña Mi plan. Estas acciones salen del banco de iniciativas de Opteamist, elegidas y ajustadas con los datos de este grupo: dónde trabaja, en qué turno, cuántos líderes tiene y qué dicen sus comentarios. Son el punto de partida. El plan a la medida, con contenidos, responsables, calendario y metas por equipo, se diseña con Opteamist en una sesión de planeación con cada dirección.</p></div>`;
+  return`${head}${pick}${showing.map(card).join("")}<div class="blk" style="margin-top:30px"><b>De la sugerencia al plan</b><div class="acts" style="margin:8px 0 6px"><button class="btn sec" data-gotab="plan">Escribir una acción propia</button></div><p class="rx" style="max-width:76ch">Agrega a tu plan las acciones que vas a hacer, o escribe las tuyas en la pestaña Mi plan. Estas acciones salen del banco de iniciativas de Opteamist, elegidas y ajustadas con los datos de este grupo: dónde trabaja, en qué turno, cuántos líderes tiene y qué dicen sus comentarios. Son el punto de partida. El plan a la medida, con contenidos, responsables, calendario y metas por equipo, se diseña con Opteamist en una sesión de planeación con cada dirección.</p></div>`;
 }
 
 // ===== Mi plan =====
@@ -843,9 +850,12 @@ function plan(){
   ${rows}${own}${(SES&&SES.v)==="admin"?rhPlanes():""}`;
 }
 function rhPlanes(){
-  const h=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),dirs=D.dims[0].values;
-  const rows=dirs.map(d=>{const x=h(d),pc=45+x%50,ac=4+x%17,cu=Math.round(ac*(.3+(x%30)/100)),he=Math.round(ac*(.15+(x%20)/100));return`<div class="row"><div>${esc(d)}<div class="rx">${ac} acciones · ${cu} en curso · ${estN(he,"Hecha")}</div></div><div class="v" style="font-size:17px">${pc}%</div><div class="bar"><i style="width:${pc}%"></i></div></div>`}).join("");
-  return`<div class="blk" style="margin-top:30px"><b>Avance de los planes por dirección · datos ficticios</b>${rows}<p class="note">Porcentaje de líderes que ya tienen plan, y cuántas acciones llevan. Así Recursos Humanos ve dónde hace falta acompañar, y en el siguiente pulso se ve si las palancas se movieron.</p></div>`;
+  const h=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),dirs=D.dims[0].values,MES=["feb","mar","abr","may","jun","jul","ago","sep"];
+  const rows=dirs.map(d=>{const x=h(d),pc=45+x%50,ac=4+x%17,cu=Math.round(ac*(.3+(x%30)/100)),he=Math.round(ac*(.15+(x%20)/100));
+    const lst=Array.from({length:Math.min(ac,5)},(_,k)=>{const y=h(d+k),pi=y%12,A=ACC[pi],a=A[y%A.length],e=k<he?"Hecha":k<he+cu?"En curso":"Por empezar";
+      return`<div class="rpa"><div><span class="chip2">${esc(D.palancas[pi].n)}</span> ${esc(a.t)}<div class="rx">${esc(a.w===W0?"Líderes de "+d:a.w)} · ${(y%27)+1} ${MES[Math.floor(y/8)%8]} 2027</div></div><span class="rpe e${EST.indexOf(e)}">${e}</span></div>`}).join("");
+    return`<details class="srd"><summary><div class="row"><div>${esc(d)}<div class="rx">${ac} acciones · ${cu} en curso · ${estN(he,"Hecha")}</div><div class="rx srx">Ver sus acciones</div></div><div class="v" style="font-size:17px">${pc}%</div><div class="bar"><i style="width:${pc}%"></i></div></div></summary><div class="srin">${lst}${ac>5?`<div class="rx" style="padding:8px 0">Y ${ac-5} acciones más.</div>`:""}</div></details>`}).join("");
+  return`<div class="blk" style="margin-top:30px"><b>Avance de los planes por dirección · datos ficticios</b>${rows}<p class="note">Porcentaje de líderes que ya tienen plan, y cuántas acciones llevan. Toca una dirección para ver sus acciones y en qué van. Así Recursos Humanos ve dónde hace falta acompañar, y en el siguiente pulso se ve si las palancas se movieron.</p></div>`;
 }
 function planPrint(){
   const P=planGet();let pp=$("#pp");if(!pp){pp=document.createElement("div");pp.id="pp";document.body.appendChild(pp)}
@@ -868,14 +878,14 @@ function energiaTab(r){
   const zi=E.indice.slice(0,4).map((v,k)=>`<div class="row"><div><i class="sq" style="background:${ZC[k]};outline:1px solid var(--rule)"></i>Zona de ${E.zonas[k].toLowerCase()}</div><div class="v">${v??"—"}%</div><div class="bar"><i style="width:${v||0}%"></i></div></div>`).join("");
   const pz=E.palancas.map(x=>`<div class="row"><div>${esc(D.palancas[x[0]].n)}<div class="rx">${x[1]}% favorable sin supervivencia ni agotamiento · ${x[2]}% con alguna de las dos</div></div><div class="v" style="font-size:17px">−${x[1]-x[2]}</div></div>`).join("");
   const vz=ck!=null?(E.voz||{})[ck]:null;
-  const vh=vz?`<div class="vzg">${[0,1,2,3].map(z=>{const x=vz.find(v=>v[0]===z);return`<div class="vz" style="border-top:3px solid ${ZC[z]}"><b>Zona de ${E.zonas[z].toLowerCase()}</b>${x?`<div class="rx">${fmt(x[1])} personas</div>${x[2].map(t=>`<div class="vzt"><span>${esc(t[0])}</span><span>${t[1]}%</span></div>`).join("")}${x[3]?`<div class="vzq"><small>En resumen</small>${esc(x[3])}</div>`:""}`:'<div class="rx">Menos de 10 personas en esta zona: no se muestra.</div>'}</div>`}).join("")}</div>`:'<p class="note">Se muestra para toda la organización y para grupos de una sola etiqueta.</p>';
+  const vh=vz?`<div class="vzg">${[0,1,2,3].map(z=>{const x=vz.find(v=>v[0]===z);return`<div class="vz" style="border-top:3px solid ${ZC[z]}"><b>Zona de ${E.zonas[z].toLowerCase()}</b>${x?`<div class="rx">${fmt(x[1])} personas · cuántas mencionan cada tema</div>${x[2].map(t=>`<div class="vzt"><span>${esc(t[0])}</span><span>${t[1]}%</span></div>`).join("")}${x[3]?`<div class="vzq"><small>En resumen</small>${esc(x[3])}</div>`:""}`:'<div class="rx">Menos de 10 personas en esta zona: no se muestra.</div>'}</div>`}).join("")}</div>`:'<p class="note">Se muestra para toda la organización y para grupos de una sola etiqueta.</p>';
   return`<div class="grid2" style="margin-top:0"><div><div class="blk"><b>Desde dónde opera ${ST.mode==="eq"?"el equipo":isBase()?"la organización":"este grupo"} · ${fmt(e[0])} respuestas</b></div>
   <div class="ezw"><div class="ezy"><span>Más energía</span><span>Menos energía</span></div><div><div class="ezg">${cell(1)}${cell(0)}${cell(2)}${cell(3)}</div><div class="ezx"><span>Se siente mal</span><span>Se siente bien</span></div></div></div>
   <p class="note">Porcentaje de personas que eligió al menos una palabra de cada zona. Cada quien eligió hasta tres palabras, así que una persona puede estar en varias zonas y la suma no da 100%.</p>${e[6]!=null?`<p class="note" style="margin-top:4px"><b>La combinación más frecuente:</b> ${E.zonas[PZ[e[5]][0]].toLowerCase()} con ${E.zonas[PZ[e[5]][1]].toLowerCase()}. El ${e[6]}% eligió palabras de las dos zonas.</p>`:""}</div>
   <div class="blk"><b>Las palabras más elegidas</b>${wl}</div></div>
   <div class="grid2"><div class="blk"><b>El vínculo según la zona · toda la organización</b>${zi}<p class="note">Índice de compromiso de quienes eligieron al menos una palabra de cada zona.</p></div>
   <div class="blk"><b>Las palancas que más cambian con la supervivencia y el agotamiento · toda la organización</b>${pz}<p class="note">Comparamos a quienes eligieron alguna palabra de supervivencia o agotamiento con quienes no eligieron ninguna. Muestran asociación, no causa: van juntas, pero el dato no dice cuál provoca a cuál. Son buen punto de partida para la conversación con los líderes.</p></div></div>
-  <div class="blk" style="margin-top:26px"><b>Lo que hay detrás de cada zona</b>${vh}<p class="note">Temas que más se repiten cuando las personas explican las palabras de cada zona, y una frase que resume el tema principal: no es la respuesta de nadie en particular. Quien eligió palabras de dos zonas cuenta en las dos. Aparecen zonas con 10 personas o más y temas de los que hablan 5 o más. En la plataforma, la clasificación y el resumen los hace inteligencia artificial y los revisa Opteamist.</p></div>`;
+  <div class="blk" style="margin-top:26px"><b>Lo que hay detrás de cada zona</b>${vh}<p class="note">Temas que más se repiten cuando las personas explican las palabras de cada zona, y una frase que resume el tema principal: no es la respuesta de nadie en particular. El porcentaje es de las personas de esa zona que mencionan el tema: no dice si es bueno o malo, dice qué tanto pesa en lo que viven. Quien eligió palabras de dos zonas cuenta en las dos. Aparecen zonas con 10 personas o más y temas de los que hablan 5 o más. En la plataforma, la clasificación y el resumen los hace inteligencia artificial y los revisa Opteamist.</p></div>`;
 }
 
 // ===== Avance de participación =====
