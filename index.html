@@ -364,6 +364,14 @@ main{padding:18px max(3vw,16px) 48px}
 .sst{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#111827;padding:4px 10px 4px 8px;margin-top:8px;letter-spacing:.01em}
 .sst .bat{flex:none;display:block}
 .tbat{display:inline-block;vertical-align:-2px;margin-right:6px}
+.mxv{display:flex;border:1px solid var(--ink);margin:12px 0 2px}
+.mxv button{flex:1;border:0;background:none;color:var(--ink);padding:8px 10px;min-height:42px;cursor:pointer;font-size:14px;line-height:1.2}
+.mxv button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mxk{font-size:13.5px;line-height:1.45;margin-top:12px}
+.mxk div+div{margin-top:6px}
+.ebt{display:inline-block;vertical-align:-1px;margin-left:6px}
+.ebt .tbat,.mxk .tbat,.lg .tbat{margin-right:4px}
+.lg svg.dia,.mxk svg.dia{vertical-align:-2px;margin-right:5px}
 .sstd{font-size:15px;line-height:1.5;margin:14px 0 4px;color:var(--ink2)}.sstd .sst{margin:0 4px 0 0;vertical-align:1px}.sstd b{color:var(--ink);font-weight:600}
 .kpd{font-size:13px;color:var(--ink2)}
 .dl{font-size:13px;color:var(--mute);white-space:nowrap}
@@ -460,7 +468,7 @@ const LOCK='<svg viewBox="0 0 11 12" aria-hidden="true"><path d="M2.5 5V3.5a3 3 
 const BANCO_Q={"Solidez del negocio":"Confío en la solidez del negocio.","Confianza en la dirección":"Confío en las decisiones que toma la dirección.","Congruencia de la dirección":"La dirección actúa en congruencia con lo que dice.","Cambio al nuevo ERP":"Entiendo por qué cambiamos al nuevo ERP.","Capacitación de producto":"Viví la capacitación de producto de este año y me sirvió.","Energía para la temporada alta":"Llego con energía a la temporada de más trabajo.","Claridad en el proyecto":"Tengo claro qué se espera de mí en mi proyecto."};
 const EJE_Q={"Permanencia":"Me gustaría quedarme en la empresa al menos un año más.","Recomendación":"Recomendaría la empresa a mi familia y amigos como un buen lugar para trabajar.","Contribución":"Me importa que a la empresa le vaya bien, y contribuyo para lograrlo."};
 const TABS=["resumen","energia","palancas","comparar","comentarios","acciones","plan","momento"];
-let D,ST={sel:[],tab:"resumen",mode:"org",team:null,cmp:0,role:"admin",acc:null,how:false};
+let D,ST={sel:[],tab:"resumen",mode:"org",team:null,cmp:0,role:"admin",acc:null,how:false,mxv:"c"};
 try{const s=JSON.parse(localStorage.getItem(NSP+"op-tablero")||"{}");if(Array.isArray(s.sel))ST.sel=s.sel;if(typeof s.cmp==="number")ST.cmp=s.cmp}catch(e){}
 if(TABS.includes(location.hash.slice(1)))ST.tab=location.hash.slice(1);
 const save=()=>{try{localStorage.setItem(NSP+"op-tablero",JSON.stringify({sel:ST.sel,cmp:ST.cmp}))}catch(e){}};
@@ -471,6 +479,11 @@ const nm=(d,v)=>{const x=D.dims[d];return x.values.length===1?x.label:vl(d,v)};
 const fmt=n=>n.toLocaleString("es-MX");
 const band=v=>v==null?"":v>=75?"var(--h1)":v>=65?"var(--h2)":v>=55?"var(--h3)":v>=45?"var(--h4)":"var(--h5)";
 const AVG=100/12;
+const TB=(w=18)=>`<svg class="tbat" viewBox="0 0 26 13" width="${w}" height="${Math.round(w/2)}" aria-hidden="true"><rect x="0.75" y="0.75" width="21.5" height="11.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="23" y="4" width="2.25" height="5" rx="1" fill="currentColor"/><rect x="2.75" y="2.75" width="5.3" height="7.5" rx="1" fill="currentColor"/><rect x="9.15" y="2.75" width="5.3" height="7.5" rx="1" fill="currentColor"/><rect x="15.55" y="2.75" width="5.3" height="7.5" rx="1" fill="currentColor"/></svg>`;
+const FILO_C="#B07800",DIA=`<svg class="dia" viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M7 1.5L12.5 7L7 12.5L1.5 7Z" fill="none" stroke="${FILO_C}" stroke-width="2"/></svg>`;
+const mxW=p=>ST.mxv==="e"?Math.max(p.pe??0,0):p.peso;
+function mxSets(r){const pts=D.palancas.map((p,i)=>({...p,i,x:r[PI(i)]})).filter(p=>p.x!=null);const xs=pts.map(p=>p.x).sort((a,b)=>a-b),med=xs[Math.floor(xs.length/2)];
+  return{med,dbl:pts.filter(p=>p.peso>=AVG&&(p.pe??0)>=AVG&&p.x<med),filo:pts.filter(p=>(p.pe??0)<0)}}
 // Registro: 0 n, 1 invitados, 2 índice, 3..8 ejes (fav, desf), 9 comprometidos, 10 desconectados, 11..22 palancas, 23..29 banco, 30..35 servicio, 36 temas
 const EJ=i=>({fav:3+2*i,des:4+2*i});const PI=i=>11+i,BI=i=>23+i,SI=i=>30+i;
 const E=()=>D.cubo[""];
@@ -533,52 +546,59 @@ function resumen(r){
   const pal=D.palancas.map((p,i)=>({...p,i,v:r[PI(i)],b:e[PI(i)]})).filter(p=>p.v!=null);
   const mover=pal.filter(p=>p.peso>=AVG).sort((a,b)=>a.v-b.v).slice(0,3);
   const cuida=pal.slice().sort((a,b)=>b.v-a.v).slice(0,3);
-  const li=p=>`<div class="row"><div>${esc(p.n)}<div>${base?`<span class="chip2${p.nivel==="Alto"?" a":""}">Peso ${p.nivel.toLowerCase()}</span>`:dl(p.v,p.b)}</div></div><div class="v">${p.v}%</div></div>`;
+  const li=p=>`<div class="row"><div>${esc(p.n)}${(p.pe??0)>=AVG?`<span class="ebt" title="También pesa en la energía">${TB(18)}</span>`:""}<div>${base?`<span class="chip2${p.nivel==="Alto"?" a":""}">Peso ${p.nivel.toLowerCase()}</span>`:dl(p.v,p.b)}</div></div><div class="v">${p.v}%</div></div>`;
   const so=sost(enRow());
   return`<div class="kps">${k.map((x,i)=>`<div class="kp"><div class="kpv">${x[0]}</div>${i===1&&so?sstTag(so):""}<div class="kpl">${x[1]}</div><div class="kpd">${x[2]}</div></div>`).join("")}</div>${so?`<p class="sstd"><b>${so.t}.</b> ${so.d} <span class="sm">La escala está en «Cómo se lee».</span></p>`:""}
   <div class="grid2"><div class="blk"><b>El vínculo, en tres preguntas</b>${ejes}</div>
-  <div><div class="blk"><b>Qué mover primero en este grupo</b>${mover.map(li).join("")}<p class="note">Las palancas que más pesan en el compromiso, ordenadas de peor a mejor resultado.</p></div>
+  <div><div class="blk"><b>Qué mover primero en este grupo</b>${mover.map(li).join("")}<p class="note">Las palancas que más pesan en el compromiso, ordenadas de peor a mejor resultado. La batería marca las que también pesan en la energía.</p></div>
   <div class="blk" style="margin-top:16px"><b>Lo que se cuida</b>${cuida.map(li).join("")}</div></div></div>`;
 }
 function palancas(r){
-  const e=E(),base=isBase();
+  const e=E(),base=isBase(),ve=ST.mxv==="e",ms=mxSets(r);
   const gs=[...new Set(D.palancas.map(p=>p.grupo))];
   const rows=gs.map(g=>`<div class="blk"><b>${esc(g)}</b>${D.palancas.map((p,i)=>p.grupo!==g?"":`<div class="row"><div>${esc(p.n)} <span class="chip2${p.nivel==="Alto"?" a":""}">Peso ${p.nivel.toLowerCase()}</span></div><div class="v">${r[PI(i)]??"—"}%</div><div class="bar"><i style="width:${r[PI(i)]||0}%"></i>${base?"":`<u style="left:${e[PI(i)]}%" title="Empresa ${e[PI(i)]}%"></u>`}</div>${base?"":`<div>${dl(r[PI(i)],e[PI(i)])}</div>`}</div>`).join("")}</div>`).join("");
   return`<div class="grid2" style="margin-top:0"><div>${rows}${base?"":'<p class="note">La raya negra marca el resultado de toda la empresa.</p>'}</div>
-  <div><div class="blk"><b>Execution Priorities Map™ · qué mover primero</b></div><div class="fig" id="mx"><svg id="mxs" role="img" aria-label="Matriz de palancas: peso contra resultado"></svg></div>
-  <div class="lg"><span><i style="background:var(--mau)"></i>Priorizar</span><span><i style="background:var(--acc)"></i>Las demás palancas</span></div>
-  <p class="note">Eje horizontal: el resultado de cada palanca en este grupo. Eje vertical: su peso, es decir, cuánto explica del compromiso, calculado con las respuestas de toda la organización (entre las 12 explican el ${Math.round(D.r2*100)}% de lo que varía). La línea vertical es la mediana de las 12 palancas en este grupo y la horizontal, el peso promedio.</p></div></div>`;
+  <div><div class="blk"><b>Execution Priorities Map™ · qué mover primero</b></div>
+  <div class="mxv" role="group" aria-label="Peso del mapa"><button data-mxv="c" aria-pressed="${!ve}">Qué mueve el compromiso</button><button data-mxv="e" aria-pressed="${ve}">${TB(18)}Qué cuida la energía</button></div>
+  <div class="fig" id="mx"><svg id="mxs" role="img" aria-label="Matriz de palancas: ${ve?"peso en la energía":"peso en el compromiso"} contra resultado"></svg></div>
+  <div class="lg"><span><i style="background:var(--mau)"></i>Priorizar</span><span><i style="background:var(--acc)"></i>Las demás palancas</span><span>${TB(18)}Doble prioridad</span><span>${DIA}Doble filo</span></div>
+  ${ms.dbl.length||ms.filo.length?`<div class="mxk">${ms.dbl.length?`<div>${TB(18)}<b>Doble prioridad:</b> ${ms.dbl.map(p=>esc(p.n)).join(", ")}. Pesan mucho en el compromiso y en la energía, y en este grupo salen bajo.</div>`:""}${ms.filo.length?`<div>${DIA}<b>Doble filo:</b> ${ms.filo.map(p=>esc(p.n)).join(", ")}. ${ms.filo.length>1?"Suben":"Sube"} el compromiso, pero quienes la califican mejor sintieron igual o más estrés o cansancio. Conviene revisar cómo se vive antes de empujarla.</div>`:""}</div>`:""}
+  <p class="note">${ve?`Eje horizontal: el resultado de cada palanca en este grupo. Eje vertical: su peso en la energía, es decir, cuánto se asocia con que las personas no hayan sentido estrés, agobio, cansancio o desánimo en sus últimas semanas de trabajo, calculado con las respuestas de toda la organización (entre las 12 explican el ${Math.round(D.r2e*100)}% de lo que varía). Las de doble filo van en la franja de abajo, porque su relación con la energía va al revés. Igual que en el compromiso, es asociación y no causa.`:`Eje horizontal: el resultado de cada palanca en este grupo. Eje vertical: su peso, es decir, cuánto explica del compromiso, calculado con las respuestas de toda la organización (entre las 12 explican el ${Math.round(D.r2*100)}% de lo que varía).`} La línea vertical es la mediana de las 12 palancas en este grupo y la horizontal, el peso promedio.</p></div></div>`;
 }
 function drawMx(r){
   const s=$("#mxs");if(!s)return;
-  const W=s.clientWidth,H=s.clientHeight,L=32,R=12,T=12,B=42;
-  const pts=D.palancas.map((p,i)=>({n:p.n,x:r[PI(i)],y:p.peso})).filter(p=>p.x!=null);
+  const ve=ST.mxv==="e",ms=mxSets(r),dbs=new Set(ms.dbl.map(p=>p.n)),band=ve&&ms.filo.length?28:0;
+  const W=s.clientWidth,H=s.clientHeight,L=32,R=12,T=12,B=42+band;
+  const pts=D.palancas.map((p,i)=>({n:p.n,x:r[PI(i)],y:mxW(p),filo:(p.pe??0)<0,dbl:dbs.has(p.n)})).filter(p=>p.x!=null);
   const xs=pts.map(p=>p.x),x0=Math.max(0,Math.floor((Math.min(...xs)-5)/10)*10),x1=Math.min(100,Math.ceil((Math.max(...xs)+5)/10)*10),y1=24;
   const sx=v=>L+(v-x0)/(x1-x0)*(W-L-R),sy=v=>T+(1-Math.sqrt(Math.max(v,0)/y1))*(H-T-B);
   const med=xs.slice().sort((a,b)=>a-b)[Math.floor(xs.length/2)];
   let o=`<rect x="${sx(x0)}" y="${sy(y1)}" width="${sx(med)-sx(x0)}" height="${sy(AVG)-sy(y1)}" fill="var(--h4)" opacity=".55"/>`;
   o+=`<line x1="${sx(med)}" y1="${sy(y1)}" x2="${sx(med)}" y2="${sy(0)}" stroke="var(--mute)" stroke-dasharray="3 3"/><line x1="${sx(x0)}" y1="${sy(AVG)}" x2="${sx(x1)}" y2="${sy(AVG)}" stroke="var(--mute)" stroke-dasharray="3 3"/>`;
   o+=`<line x1="${sx(x0)}" y1="${sy(0)}" x2="${sx(x1)}" y2="${sy(0)}" stroke="var(--ink2)"/><line x1="${sx(x0)}" y1="${sy(0)}" x2="${sx(x0)}" y2="${sy(y1)}" stroke="var(--ink2)"/>`;
-  const step=W<520?20:10;for(let v=x0;v<=x1;v+=step)o+=`<text x="${sx(v)}" y="${sy(0)+18}" text-anchor="middle" style="fill:var(--mute)">${v}%</text>`;
+  if(band){o+=`<rect x="${sx(x0)}" y="${sy(0)+1}" width="${sx(x1)-sx(x0)}" height="${band-2}" fill="var(--h3)" opacity=".6"/>`;o+=`<text x="${sx(x0)+6}" y="${sy(0)+band/2+4}" style="font-size:11.5px;fill:var(--mute)">Va al revés</text>`}
+  const step=W<520?20:10;for(let v=x0;v<=x1;v+=step)o+=`<text x="${sx(v)}" y="${sy(0)+18+band}" text-anchor="middle" style="fill:var(--mute)">${v}%</text>`;
   o+=`<text x="${(sx(x0)+sx(x1))/2}" y="${H-4}" text-anchor="middle" style="fill:var(--ink2)">Resultado en este grupo · % favorable →</text>`;
-  o+=`<text transform="translate(13 ${(sy(y1)+sy(0))/2}) rotate(-90)" text-anchor="middle" style="fill:var(--ink2)">Peso en el compromiso →</text>`;
+  o+=`<text transform="translate(13 ${(sy(y1)+sy(0))/2}) rotate(-90)" text-anchor="middle" style="fill:var(--ink2)">${ve?"Peso en la energía":"Peso en el compromiso"} →</text>`;
   const placed=[];const cv=(drawMx.c||(drawMx.c=document.createElement('canvas'))).getContext('2d');
   const quad=(x,y,an,t,sub,col)=>{cv.font='600 12.5px "STK Sans", system-ui, sans-serif';const w1=cv.measureText(t).width;cv.font='11.5px "STK Sans", system-ui, sans-serif';const w=Math.max(w1,cv.measureText(sub).width)+6;const lx=an==="end"?x-w:x;placed.push([lx,y-12,lx+w,y+17]);
     return`<text x="${x}" y="${y}" text-anchor="${an}" style="font-weight:600;fill:${col}">${t}</text><text x="${x}" y="${y+14}" text-anchor="${an}" style="font-size:11.5px;fill:var(--mute)">${sub}</text>`};
   o+=quad(sx(x0)+6,sy(y1)+15,"start","Priorizar","pesa mucho, sale bajo","var(--mau)")+quad(sx(x1)-4,sy(y1)+15,"end","Cuidar","pesa mucho, sale bien","var(--ink)")+quad(sx(x0)+6,sy(0)-22,"start","Vigilar","pesa poco, sale bajo","var(--ink)")+quad(sx(x1)-4,sy(0)-22,"end","Mantener","pesa poco, sale bien","var(--ink)");
   cv.font='12.5px "STK Sans", system-ui, sans-serif';
-  pts.sort((a,b)=>b.y-a.y).forEach(p=>{const x=sx(p.x),y=sy(p.y),pri=p.y>=AVG&&p.x<med;
-    o+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="${pri?"var(--mau)":"var(--acc)"}"/>`;
-    const w=cv.measureText(p.n).width+4;let best=null,bs=1e9;
+  pts.sort((a,b)=>b.y-a.y).forEach(p=>{const x=sx(p.x),pri=p.y>=AVG&&p.x<med;
+    if(band&&p.filo){const y=sy(0)+band/2;o+=`<path d="M${x} ${y-7}L${x+7} ${y}L${x} ${y+7}L${x-7} ${y}Z" fill="var(--bg)" stroke="${FILO_C}" stroke-width="2.2"/><text x="${x-12}" y="${y+4}" text-anchor="end">${esc(p.n)}</text>`;return}
+    const y=sy(p.y);
+    o+=p.filo?`<path d="M${x} ${y-7}L${x+7} ${y}L${x} ${y+7}L${x-7} ${y}Z" fill="${pri?"var(--mau)":"var(--bg)"}" stroke="${FILO_C}" stroke-width="2.2"/>`:`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="${pri?"var(--mau)":"var(--acc)"}"/>`;
+    const tw=cv.measureText(p.n).width,w=tw+4+(p.dbl?22:0);let best=null,bs=1e9;
     for(const [dx,dy,an] of [[9,4,"s"],[-9,4,"e"],[9,-10,"s"],[-9,-10,"e"],[9,17,"s"],[-9,17,"e"],[9,-23,"s"],[-9,-23,"e"],[9,30,"s"],[-9,30,"e"],[-5,-14,"m"],[-5,24,"m"]]){
       const lx=an==="s"?x+dx:an==="e"?x+dx-w:x-w/2,ly=y+dy;if(lx<L+2||lx+w>W-2||ly<T+12||ly>sy(0)-4)continue;
       const bb=[lx,ly-11,lx+w,ly+3];let sc=Math.abs(dy)*.4+(an==="s"?0:2);
-      for(const q of placed){const ox=Math.min(bb[2],q[2])-Math.max(bb[0],q[0]),oy=Math.min(bb[3],q[3])-Math.max(bb[1],q[1]);if(ox>0&&oy>0)sc+=ox*oy}
+      for(const q of placed){const ox=Math.min(bb[2],q[2])-Math.max(bb[0],q[0]),oy=Math.min(bb[3],q[3])-Math.max(bb[1],q[1]);if(ox>2&&oy>2)sc+=ox*oy}
       for(const q of pts){if(q===p)continue;const qx=sx(q.x),qy=sy(q.y);if(qx>bb[0]-6&&qx<bb[2]+6&&qy>bb[1]-6&&qy<bb[3]+6)sc+=400}
       if(sc<bs){bs=sc;best=[lx,ly,bb]}}
     if(!best){const lx=x+9+w>W-2?x-9-w:x+9;best=[lx,y+4,[lx,y-7,lx+w,y+7]]}
     placed.push(best[2]);
-    o+=`<text x="${best[0]}" y="${best[1]}">${esc(p.n)}</text>`});
+    o+=`<text x="${best[0]}" y="${best[1]}">${esc(p.n)}</text>`+(p.dbl?`<svg x="${best[0]+tw+5}" y="${best[1]-9.5}" width="18" height="9" viewBox="0 0 26 13" aria-label="Doble prioridad"><rect x="0.75" y="0.75" width="21.5" height="11.5" rx="2.5" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/><rect x="23" y="4" width="2.25" height="5" rx="1" fill="currentColor"/><rect x="2.75" y="2.75" width="5.3" height="7.5" rx="1" fill="currentColor"/><rect x="9.15" y="2.75" width="5.3" height="7.5" rx="1" fill="currentColor"/><rect x="15.55" y="2.75" width="5.3" height="7.5" rx="1" fill="currentColor"/></svg>`:"")});
   s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.innerHTML=o;
 }
 function comparar(r){
@@ -737,6 +757,7 @@ document.addEventListener("click",ev=>{
   if(ev.target.closest("[data-bvl]")){history.replaceState(null,"",location.pathname+location.search);route();return}
   const fr=ev.target.closest("[data-fr]");if(fr){$("#sv").classList.toggle("tel",fr.dataset.fr==="tel");document.querySelectorAll("[data-fr]").forEach(b=>b.setAttribute("aria-pressed",b===fr));return}
   const avd=ev.target.closest("[data-avd]");if(avd){ST.avd=+avd.dataset.avd;avance();return}
+  const mv=ev.target.closest("[data-mxv]");if(mv){ST.mxv=mv.dataset.mxv;render();return}
   const ac=ev.target.closest("[data-acc]");if(ac){ST.acc=ac.dataset.acc===""?null:+ac.dataset.acc;render();return}
   if(ev.target.closest("[data-sv]")){SV.step=1;svSave();svRender();svTop();return}
   const nv=ev.target.closest("[data-svn]");if(nv&&!nv.disabled){const d=+nv.dataset.svn;if(d>0&&SV.step===SECS.length)SV.done=true;else SV.step=Math.max(0,SV.step+d);svSave(d>0&&!SV.done?"Sección guardada":"");svRender();svTop();return}
@@ -754,7 +775,7 @@ $("#gdx").onclick=()=>{const d=$("#guia");if(d.close)d.close();else d.removeAttr
 // ===== Cómo se lee =====
 const HOW={
 resumen:`<p>Arriba, cuatro cifras: cuántas personas respondieron, el índice de compromiso, el porcentaje de comprometidos y el de desconectados. El índice es el promedio de respuestas favorables en las tres preguntas eje: quedarse, recomendar y contribuir. Favorable es responder de acuerdo o totalmente de acuerdo.</p><p>Debajo, cada pregunta eje con su reparto completo. A la derecha, las tres palancas que conviene mover primero en este grupo: las que más pesan en el compromiso y peor salen. Con un filtro puesto, cada cifra se compara con toda la empresa.</p><p><b>Qué tan sostenible es el compromiso.</b> Junto al índice aparece una etiqueta que sale de la energía del grupo: <b>en riesgo</b> si 45% o más eligió alguna palabra de agotamiento, <b>bajo presión</b> si 45% o más eligió alguna de supervivencia y <b>sostenible</b> si no pasa ninguna. Si pasan las dos, cuenta la más grave. La batería habla de la energía, no del resultado de compromiso: un grupo puede tener el compromiso alto y la energía baja. Los cortes son criterio de Opteamist y se revisan con cada aplicación.</p>`,
-palancas:`<p>Las 12 palancas de ejecución son las condiciones del día a día que mueven el compromiso, como saber qué se espera de uno o recibir reconocimiento. A la izquierda, el porcentaje favorable de cada una.</p><p>El Execution Priorities Map™, a la derecha, cruza dos cosas. El eje horizontal es el resultado de cada palanca en este grupo: más a la derecha, mejor sale. El eje vertical es su peso, es decir, cuánto explica del compromiso, calculado con las respuestas de toda la organización: más arriba, más pesa.</p><p>La línea vertical es la mediana de las 12 palancas en este grupo y la horizontal es el peso promedio. Eso deja cuatro cuadrantes: <b>Priorizar</b> (pesa mucho y sale bajo), <b>Cuidar</b> (pesa mucho y sale bien), <b>Vigilar</b> (pesa poco y sale bajo) y <b>Mantener</b> (pesa poco y sale bien).</p>`,
+palancas:`<p>Las 12 palancas de ejecución son las condiciones del día a día que mueven el compromiso, como saber qué se espera de uno o recibir reconocimiento. A la izquierda, el porcentaje favorable de cada una.</p><p>El Execution Priorities Map™, a la derecha, cruza dos cosas. El eje horizontal es el resultado de cada palanca en este grupo: más a la derecha, mejor sale. El eje vertical es su peso, es decir, cuánto explica del compromiso, calculado con las respuestas de toda la organización: más arriba, más pesa.</p><p>La línea vertical es la mediana de las 12 palancas en este grupo y la horizontal es el peso promedio. Eso deja cuatro cuadrantes: <b>Priorizar</b> (pesa mucho y sale bajo), <b>Cuidar</b> (pesa mucho y sale bien), <b>Vigilar</b> (pesa poco y sale bajo) y <b>Mantener</b> (pesa poco y sale bien).</p><p><b>Dos pesos en el mismo mapa.</b> Con el botón de arriba, el eje vertical cambia entre «Qué mueve el compromiso» y «Qué cuida la energía»: cuánto se asocia cada palanca con que la gente no haya sentido estrés ni cansancio en sus últimas semanas. El eje del resultado no cambia. La batería marca la <b>doble prioridad</b>: palancas que pesan mucho en los dos y salen bajo. El rombo marca las de <b>doble filo</b>: suben el compromiso, pero quienes las califican mejor sintieron igual o más estrés o cansancio, así que conviene revisar cómo se viven antes de empujarlas. No combinamos los dos pesos en uno, porque el promedio escondería justo esos casos. Los dos son asociación, no causa.</p>`,
 comparar0:`<p>El mapa de calor pone lado a lado a un grupo y sus partes, para ver dónde se concentra cada prioridad. La primera columna es el grupo completo que estás viendo. Las siguientes lo dividen por la etiqueta que elijas en «Comparar por». Por ejemplo, con Comercial elegido y comparando por gente a cargo, la primera columna es todo Comercial y las otras dos son quienes en Comercial tienen gente a cargo y quienes no.</p>`,
 comparar1:`<p>Cada fila es una pregunta: arriba el índice y las tres preguntas eje, abajo las 12 palancas. Cada celda es el porcentaje favorable, con color por franjas: verde, mejor resultado, y lila, más bajo. El recuadro negro marca una prioridad: una palanca que pesa más que el promedio y que en esa columna sale 8 puntos o más abajo que el grupo completo. Las celdas rayadas están protegidas.</p><p>Al pasar el cursor por una celda se ve el detalle. Al tocar el nombre de una columna, se agrega como filtro y todo el tablero se enfoca en esa parte.</p>`,
 comentarios:`<p>Cada comentario se clasifica en temas. Las barras dicen qué porcentaje de quienes comentaron menciona cada tema: en verde lo que valoran y en lila lo que piden cambiar. Un comentario puede tocar más de un tema, y solo aparecen los temas de los que hablan 5 personas o más.</p><p>«Lo que dicen, en resumen» trae una frase por cada uno de los tres temas de cambio que más se repiten y otra por el tema que más se valora. Cada frase resume lo que la gente dijo del tema: no es la respuesta de nadie en particular. Nunca se muestran respuestas individuales, y así se le dice a cada persona antes de que escriba, para que hable con libertad. Los resúmenes aparecen para toda la organización y para grupos de una etiqueta con 10 personas o más que comentaron. En la plataforma, la clasificación y los resúmenes los hace inteligencia artificial y los revisa Opteamist.</p>`,
@@ -846,7 +867,7 @@ function acciones(r){
   const pick=`<div class="dm">Ver acciones para</div><div class="chips">${`<button class="ch${ST.acc==null?" on":""}" data-acc="">Las prioridades de este grupo</button>`}${pal.map(p=>`<button class="ch${ST.acc===p.i?" on":""}" data-acc="${p.i}">${esc(p.n)}${ps.has(p.i)?'<i class="pr">prioridad</i>':""}</button>`).join("")}</div>`;
   const card=p=>{
     const goal=base?Math.min(95,p.v+8):p.v<p.b?Math.min(p.b,p.v+Math.max(10,Math.round((p.b-p.v)/2))):Math.min(95,p.v+5);
-    let ev=`<div>${p.v}% favorable${base?"":` · ${vs(p.v,p.b)}`} · peso ${p.nivel.toLowerCase()} en el compromiso</div>`;
+    let ev=`<div>${p.v}% favorable${base?"":` · ${vs(p.v,p.b)}`} · peso ${p.nivel.toLowerCase()} en el compromiso${(p.pe??0)>=AVG?" · también pesa en la energía":(p.pe??0)<0?" · doble filo: quienes la califican mejor sintieron igual o más estrés o cansancio":""}</div>`;
     if(t){const th=PT[p.i].map(n=>{const k=D.temas.indexOf(n);return{n,v:t[k+1],b:te[k+1]}}).sort((a,b)=>(b.v??-1)-(a.v??-1))[0];
       ev+=th&&th.v!=null&&th.v>=8?`<div>En los comentarios, el ${th.v}% de quienes comentaron habla de ${esc(th.n.toLowerCase())}${base||th.b==null?"":` (${vs(th.v,th.b)})`}.</div>`:`<div>En los comentarios de este grupo el tema casi no aparece.</div>`}
     else ev+=`<div>No hay comentarios suficientes en este grupo para leer el tema: se necesitan 10 personas que comenten.</div>`;
@@ -923,7 +944,7 @@ function energiaTab(r){
   <p class="note">Porcentaje de personas que eligió al menos una palabra de cada zona. Cada quien eligió hasta tres palabras, así que una persona puede estar en varias zonas y la suma no da 100%.</p>${e[6]!=null?`<p class="note" style="margin-top:4px"><b>La combinación más frecuente:</b> ${E.zonas[PZ[e[5]][0]].toLowerCase()} con ${E.zonas[PZ[e[5]][1]].toLowerCase()}. El ${e[6]}% eligió palabras de las dos zonas.</p>`:""}</div>
   <div class="blk"><b>Las palabras más elegidas</b>${wl}</div></div>
   <div class="grid2"><div class="blk"><b>El vínculo según la zona · toda la organización</b>${zi}<p class="note">Índice de compromiso de quienes eligieron al menos una palabra de cada zona.</p></div>
-  <div class="blk"><b>Las palancas que más cambian con la supervivencia y el agotamiento · toda la organización</b>${pz}<p class="note">Comparamos a quienes eligieron alguna palabra de supervivencia o agotamiento con quienes no eligieron ninguna. Muestran asociación, no causa: van juntas, pero el dato no dice cuál provoca a cuál. Son buen punto de partida para la conversación con los líderes.</p></div></div>
+  <div class="blk"><b>Las palancas que más cambian con la supervivencia y el agotamiento · toda la organización</b>${pz}${(E.filo||[]).map(x=>`<p class="mxk">${DIA}<b>${esc(D.palancas[x[0]].n)} va al revés:</b> ${x[2]}% favorable entre quienes sí eligieron alguna de las dos y ${x[1]}% entre quienes no. Es una palanca de doble filo: está en el mapa de palancas.</p>`).join("")}<p class="note">Comparamos a quienes eligieron alguna palabra de supervivencia o agotamiento con quienes no eligieron ninguna. Muestran asociación, no causa: van juntas, pero el dato no dice cuál provoca a cuál. Son buen punto de partida para la conversación con los líderes.</p></div></div>
   <div class="blk" style="margin-top:26px"><b>Lo que hay detrás de cada zona</b>${vh}<p class="note">Temas que más se repiten cuando las personas explican las palabras de cada zona, y una frase que resume el tema principal: no es la respuesta de nadie en particular. Cómo leerlo: el porcentaje es de las personas de esa zona que mencionan el tema, y el primer tema es la razón que más se repite. No dice si es bueno o malo. El contexto lo da la comparación: al filtrar un grupo, cada tema se compara con la misma zona en toda la organización, y lo que sale muy arriba es propio de ese grupo. Quien eligió palabras de dos zonas cuenta en las dos. Aparecen zonas con 10 personas o más y temas de los que hablan 5 o más. En la plataforma, la clasificación y el resumen los hace inteligencia artificial y los revisa Opteamist.</p></div>`;
 }
 
