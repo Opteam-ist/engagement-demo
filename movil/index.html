@@ -1298,8 +1298,12 @@ function mGo(d){mDir=d;mAuto=false;const L=mScreens();let i=(SV.a._ms||0)+d;whil
   svSave();svRender();svTop()}
 const _svRender=svRender;
 svRender=function(){
-  if(!mTel()||!SV.ok||SV.done){_svRender();return}
+  if(!mTel()||!SV.ok){_svRender();return}
   const w=$("#svw"),n=NOMBRE();
+  if(SV.done){w.innerHTML=`<div class="msv mwel"><div class="msvt"><img src="../logo.png" alt="Opteamist" width="74" height="19"><button class="mback" data-mdemo>Demo</button></div>
+    <p class="sm" style="margin-top:14px">Encuesta de engagement 2027</p><h1 class="svt">¡Gracias${n?", "+esc(n):""}!</h1><p style="font-size:17px;margin:0 0 16px">Tus respuestas quedaron registradas. Esta liga ya se cerró: si la vuelves a abrir, verás este mensaje.</p>
+    <div class="cfd">${esc(EMP)} compartirá los resultados con toda la organización, junto con lo que hará a partir de ellos.</div>
+    <div class="msvb mlastb"><button class="btn" data-svb>${SES?"Volver al inicio del demo":"Volver a la bienvenida"}</button><button class="btn sec" data-svr>Reiniciar la encuesta · solo en el demo</button></div></div>`;return}
   if(SV.step===0){
     w.innerHTML=`<div class="msv mwel"><div class="msvt"><img src="../logo.png" alt="Opteamist" width="74" height="19"><button class="mback" data-mdemo>Demo</button></div>
     <p class="sm" style="margin-top:14px">Liga personal, no la compartas</p><h1 class="svt">${n?`Hola, ${esc(n)}.`:"Encuesta de engagement 2027"}</h1><p class="ps2" style="margin:0">Esta es tu encuesta de engagement 2027 en ${esc(EMP)}.</p>
