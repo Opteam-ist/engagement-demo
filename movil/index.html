@@ -284,6 +284,12 @@ body.m .kps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mshh{position:sticky;top:0;z-index:2;background:var(--bg);padding:14px 0 10px;margin:0 0 6px;border-bottom:1px solid var(--rule)}
 .mshh [data-mx]{border:1px solid var(--ink);background:var(--bg);color:var(--ink);min-height:40px;padding:0 14px;font-size:15px;text-decoration:none;flex:none}
 .mshp::before{content:"";display:block;width:40px;height:4px;background:var(--rule);margin:8px auto 0}
+
+/* confirmación al elegir y paso visible a la siguiente pregunta */
+.mopt.on::after{content:"✓";margin-left:auto;font-size:18px;font-weight:600}
+.msv.nueva .msec,.msv.nueva .mq1,.msv.nueva .mopts,.msv.nueva .memg,.msv.nueva textarea,.msv.nueva .msq{animation:msl .26s ease-out both}
+@keyframes msl{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.msv.nueva *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1281,7 +1287,7 @@ function mScreens(){const L=[];SECS.forEach((s,si)=>{
 });return L}
 const mSkip=sc=>sc.k==="ta"&&sc.srv&&SV.a[sc.srv[0]+"_na"];
 const mOk=sc=>!sc?false:sc.k==="lk"?SV.a[sc.id]!=null:sc.k==="emo"?(SV.a.emo||[]).length>0:sc.k==="srv"?(SV.a[sc.id+"_na"]||[0,1,2].every(j=>SV.a[sc.id+"_"+j]!=null)):String(SV.a[sc.id]||"").trim().length>1;
-let mT=null;
+let mT=null,mLast=-1;
 function mGo(d){const L=mScreens();let i=(SV.a._ms||0)+d;while(i>=0&&i<L.length&&mSkip(L[i]))i+=d;
   if(i<0){SV.step=0}else if(i>=L.length){SV.done=true}else{SV.a._ms=i;SV.step=L[i].si+1}
   svSave();svRender();svTop()}
@@ -1308,8 +1314,8 @@ svRender=function(){
   else if(sc.k==="srv")body=`<p class="sm" style="margin:0">${esc(sc.area)}</p><h1 class="mq1">El equipo de ${esc(sc.t)}</h1><p class="sm" style="margin:-12px 0 6px">En los últimos tres meses.</p>${SRV_Q.map((q,j)=>`<div class="msq"><p>${esc(q)}</p><div class="mpills">${SRV.map((l,k)=>`<button class="mpill${SV.a[sc.id+"_"+j]===k+1?" on":""}" data-msrv="${sc.id}_${j}:${k+1}" aria-label="${l}" aria-pressed="${SV.a[sc.id+"_"+j]===k+1}"${SV.a[sc.id+"_na"]?" disabled":""}>${k+1}</button>`).join("")}</div><div class="mends"><span>1 · ${SRV[0]}</span><span>5 · ${SRV[4]}</span></div></div>`).join("")}<label class="mna"><input type="checkbox" data-mna="${sc.id}"${SV.a[sc.id+"_na"]?" checked":""}> No trabajé con este equipo en los últimos tres meses</label>`;
   else{const lab=sc.srv?srvLab(sc.srv[0],sc.srv[1]):sc.q;
     body=`${sc.sub?`<p class="msub">Sobre «${esc(sc.sub)}»</p>`:""}<h1 class="mq1">${esc(lab)}</h1><textarea id="${sc.id}" data-o="${sc.id}" maxlength="1500" rows="6" placeholder="Escribe aquí, tan breve como quieras">${esc(SV.a[sc.id]||"")}</textarea><details class="mlib"><summary>Quién ve lo que escribes</summary>${LIB()}</details>`}
-  const pct=Math.round(100*i/L.length);
-  w.innerHTML=`<div class="msv"><div class="msvt"><button class="mback" data-mprev aria-label="Atrás">‹</button><div class="mprog" aria-hidden="true"><i style="width:${pct}%"></i></div><span class="mcnt">${i+1} de ${L.length}</span><button class="mback" data-mdemo>Demo</button></div>
+  const pct=Math.round(100*i/L.length),nueva=i!==mLast;mLast=i;
+  w.innerHTML=`<div class="msv${nueva?" nueva":""}"><div class="msvt"><button class="mback" data-mprev aria-label="Atrás">‹</button><div class="mprog" aria-hidden="true"><i style="width:${pct}%"></i></div><span class="mcnt">${i+1} de ${L.length}</span><button class="mback" data-mdemo>Demo</button></div>
   <p class="msec">${esc(s.t)}<span class="capa ${s.c}">${esc(CAPA[s.c])}</span></p>${body}
   <div class="msvb">${sc.k==="lk"&&!ok?'<span class="sm">Toca una opción para seguir</span>':`<button class="btn" data-mnext${ok?"":" disabled"}>${last?"Enviar mis respuestas":"Siguiente"}</button>`}</div></div>`;
 };
@@ -1332,7 +1338,7 @@ document.addEventListener("click",ev=>{
   const mg=t.closest("[data-mgo]");if(mg){ST.tab=mg.dataset.mgo;if(mg.dataset.macc!=null)ST.acc=+mg.dataset.macc;history.replaceState(null,"","#"+ST.tab);render();window.scrollTo(0,0);return}
   const mv=t.closest("[data-mview]");if(mv){mclose();(mv.dataset.mview==="org"?$("#m-org"):$("#m-eq")).click();return}
   if(t.closest("#msh [data-dv],#msh [data-guia],#msh [data-home],#msh [data-out],#msh [data-svr],#msh [data-svb]")){setTimeout(mclose,0);return}
-  const op=t.closest("[data-mopt]");if(op){const sc=mScreens()[SV.a._ms||0];SV.a[sc.id]=+op.dataset.mopt;svSave();svRender();clearTimeout(mT);mT=setTimeout(()=>mGo(1),280);return}
+  const op=t.closest("[data-mopt]");if(op){const sc=mScreens()[SV.a._ms||0];SV.a[sc.id]=+op.dataset.mopt;svSave();svRender();clearTimeout(mT);mT=setTimeout(()=>mGo(1),650);return}
   const nx=t.closest("[data-mnext]");if(nx){if(!nx.disabled)mGo(1);return}
   if(t.closest("[data-mprev]")){clearTimeout(mT);mGo(-1);return}
   if(t.closest("[data-mstart]")){SV.step=Math.max(1,SV.step);if(SV.a._ms==null)SV.a._ms=0;svSave();svRender();svTop();return}
