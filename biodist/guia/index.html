@@ -31,6 +31,11 @@ img{max-width:100%;height:auto;display:block}
 .nav::-webkit-scrollbar{display:none}
 .nav a{white-space:nowrap;text-decoration:none;font-size:13.5px;padding:6px 9px;color:var(--ink2)}
 .nav a.on{background:var(--lime);color:var(--ink)}
+/* Pista de que el menú se desliza: se desvanece en la orilla donde hay más secciones */
+.nav.fd-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+.nav.fd-l{-webkit-mask-image:linear-gradient(to right,transparent,#000 36px);mask-image:linear-gradient(to right,transparent,#000 36px)}
+.nav.fd-l.fd-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+.cta .ctas{display:none}
 .cta{flex:none;background:var(--ink);color:#fff;text-decoration:none;font-size:13.5px;padding:9px 14px;white-space:nowrap}
 /* Selector de versión */
 .vsel{display:inline-flex;border:1px solid var(--ink);background:#fff;flex:none}
@@ -103,6 +108,7 @@ footer p{color:var(--mute);font-size:13.5px;margin-top:18px}
   .top .wrap{gap:10px;height:54px}
   .top .vsel{display:none}
   .cta{padding:8px 11px;font-size:13px}
+  .cta .ctal{display:none}.cta .ctas{display:inline}
   .g,.v-cel .g{grid-template-columns:1fr;gap:22px}
   .pasos{grid-template-columns:1fr}
   section.s{padding:40px 0}
@@ -133,7 +139,7 @@ footer p{color:var(--mute);font-size:13.5px;margin-top:18px}
     <a href="#novedades">Novedades</a><a href="#entrar">Entrar</a><a href="#recorrido">Recorrido</a><a href="#encuesta">Encuesta</a><a href="#avance">Avance</a><a href="#perfiles">Perfiles</a><a href="#energia">Energía</a><a href="#palancas">Palancas</a><a href="#comentarios">Comentarios</a><a href="#plan">Acciones y plan</a>
   </nav>
   <div class="vsel" role="group" aria-label="Ver la guía para"><button data-v="pc" title="Pantalla grande"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="8.5"/><path d="M5 14h6M8 11v3"/></svg><span>Pantalla grande</span></button><button data-v="cel" title="Celular"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5"/><path d="M7 12.2h2"/></svg><span>Celular</span></button></div>
-  <a class="cta" href="../">Abrir el demo →</a>
+  <a class="cta" href="../"><span class="ctal">Abrir el demo →</span><span class="ctas">Demo →</span></a>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -307,6 +313,9 @@ const L=[...document.querySelectorAll('.nav a')],S=L.map(a=>document.querySelect
 const on=id=>L.forEach(a=>{const k=a.getAttribute('href')==='#'+id;a.classList.toggle('on',k);if(k){const r=a.getBoundingClientRect(),n=N.getBoundingClientRect();if(r.left<n.left||r.right>n.right)N.scrollTo({left:r.left-n.left+N.scrollLeft-8,behavior:'smooth'})}});
 let cur='';const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));const v=[...vis].sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top)[0];const id=v?v.id:'';if(id!==cur){cur=id;on(cur)}},{rootMargin:'-80px 0px -60% 0px'});
 S.forEach(s=>s&&io.observe(s));
+// Orillas del menú: se desvanecen cuando hay más secciones de ese lado
+function orilla(){N.classList.toggle('fd-l',N.scrollLeft>2);N.classList.toggle('fd-r',N.scrollLeft+N.clientWidth<N.scrollWidth-2)}
+N.addEventListener('scroll',orilla,{passive:true});addEventListener('resize',orilla);orilla();
 </script>
 </body>
 </html>
