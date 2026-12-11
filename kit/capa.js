@@ -191,3 +191,5 @@ document.addEventListener("change",e=>{const t=e.target;
   if(t.dataset&&t.dataset.mna){SV.a[t.dataset.mna+"_na"]=t.checked;svSave();svRender()}});
 document.addEventListener("input",e=>{const t=e.target;if(!t.closest||!t.closest(".msv"))return;const b=$(".msv [data-mnext]");if(b)b.disabled=!mOk(mScreens()[SV.a._ms||0])});
 mChrome();
+// La «Guía» abre la guía web del demo, en la versión de la pantalla que se está usando
+openGuide=function(){const u="guia/?v="+(PH?"cel":"pc"),w=window.open(u,"_blank");if(!w)location.href=u};

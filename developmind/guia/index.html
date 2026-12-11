@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guía del demo · Coca-Cola FEMSA · Opteamist Engagement for Execution™</title>
+<meta name="robots" content="noindex">
+<script>
+// Versión de la guía: la elegida (liga ?v=pc o ?v=cel, o la última que se usó) o, si no hay, la del aparato.
+(function(){var v=null;try{v=new URLSearchParams(location.search).get('v')||localStorage.getItem('guia-v')}catch(e){}
+if(v!=='pc'&&v!=='cel')v=matchMedia('(max-width: 820px)').matches?'cel':'pc';document.documentElement.className='v-'+v})();
+</script>
+<style>
+@font-face{font-family:"STK Sans";src:url(../../fonts/sans-400.woff) format("woff");font-weight:400}
+@font-face{font-family:"STK Sans";src:url(../../fonts/sans-600.woff) format("woff");font-weight:600}
+@font-face{font-family:"STK Serif";src:url(../../fonts/serif-300.woff) format("woff");font-weight:300}
+:root{--ink:#111827;--ink2:#374151;--mute:#6B7280;--rule:#E5E7EB;--paper:#F9FAFB;--lime:#E9FF99;--mau:#A700D3;--per:#3357F4;--reef:#439B00;--w:1120px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"STK Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.5}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+/* Lo de cada versión */
+.v-pc .cel,.v-cel .pc{display:none!important}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+/* Menú de arriba: marca la sección actual */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.top img{height:20px;width:auto;flex:none}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;text-decoration:none;font-size:13.5px;padding:6px 9px;color:var(--ink2)}
+.nav a.on{background:var(--lime);color:var(--ink)}
+.cta{flex:none;background:var(--ink);color:#fff;text-decoration:none;font-size:13.5px;padding:9px 14px;white-space:nowrap}
+/* Selector de versión */
+.vsel{display:inline-flex;border:1px solid var(--ink);background:#fff;flex:none}
+.vsel button{border:0;background:#fff;color:var(--ink);font:inherit;font-size:13px;padding:7px 11px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.vsel button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.vsel svg{width:16px;height:16px;flex:none}
+.flot{display:none}
+@media (max-width:1440px){.top .vsel span{display:none}.top .vsel button{padding:7px 9px}}
+/* Portada */
+.hero{background:linear-gradient(120deg,#F3E6FF 0%,#FFFFFF 45%,#F2FFD1 100%);border-bottom:1px solid var(--rule)}
+.hero .wrap{padding-top:56px;padding-bottom:48px}
+.kick{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+h1,h2,h3{font-family:"STK Serif",Georgia,serif;font-weight:300;margin:0}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.05;max-width:12em}
+.lead{font-size:18px;color:var(--ink2);max-width:36em;margin:18px 0 22px}
+.verla{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 22px;font-size:14.5px;color:var(--ink2)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;border:1px solid var(--ink);padding:11px 16px;text-decoration:none;font-size:14.5px;background:#fff;cursor:pointer;font-family:inherit;color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.vivo{font-size:13.5px;color:var(--mute);margin:18px 0 0}
+/* Secciones */
+section.s{padding:56px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.12;margin-bottom:26px;max-width:22em}
+.g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.v-cel .g{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.row{border-top:1px solid var(--ink);padding:12px 0 14px}
+.row b{display:block;font-family:"STK Serif",Georgia,serif;font-weight:300;font-size:20px;margin-bottom:3px}
+.row p{margin:0;color:var(--ink2);font-size:15px}
+figure{margin:0}
+figure img{border:1px solid var(--rule)}
+.v-cel figure img{max-width:320px;margin:0 auto;border-radius:18px;box-shadow:0 10px 30px rgba(17,24,39,.12)}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.v-cel figcaption{text-align:center}
+/* Novedades */
+.nov{background:var(--paper)}
+.fecha{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}
+.fecha span{background:var(--lime);font-size:13px;padding:3px 8px}
+.fecha small{color:var(--mute);font-size:13.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:36px}
+.card{background:#fff;border:1px solid var(--rule);display:flex;flex-direction:column}
+.card .im{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--rule);background:#fff}
+.v-cel .card .im{aspect-ratio:4/5;background:var(--paper);display:flex;justify-content:center;align-items:flex-start;padding:22px 0 0}
+.v-cel .card .im.abajo{align-items:flex-end;padding:0 0 22px}
+.card .im img{width:100%;height:100%;object-fit:cover;object-position:top left;border:0}
+/* En la versión de celular, las capturas se ven como foto de un teléfono, para no confundirlas con la pantalla real */
+.v-cel .card .im img{width:56%;height:auto;object-fit:initial;border:1px solid #D1D5DB;border-radius:16px;box-shadow:0 10px 26px rgba(17,24,39,.16)}
+.card .tx{padding:14px 16px 16px}
+.card h3{font-size:21px;line-height:1.2;margin-bottom:6px}
+.card p{margin:0;font-size:14.5px;color:var(--ink2)}
+.card .donde{margin-top:10px;font-size:13px;color:var(--mute)}
+.lista{margin:0;padding:0;list-style:none}
+.lista li{border-top:1px solid var(--rule);padding:10px 0;font-size:15px;color:var(--ink2)}
+.lista li b{color:var(--ink);font-weight:600}
+/* Recorrido */
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.paso{border-top:1px solid var(--ink);padding:12px 0 18px}
+.paso i{font-style:normal;font-size:12px;color:var(--mute)}
+.paso b{display:block;font-family:"STK Serif",Georgia,serif;font-weight:300;font-size:20px;margin:2px 0 4px}
+.paso p{margin:0;font-size:14.5px;color:var(--ink2)}
+.q4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.q4 div{padding:10px 12px;font-size:14px}
+.q4 b{display:block;font-size:15px}
+.note{font-size:14px;color:var(--mute);margin:18px 0 0}
+footer{padding:56px 0 calc(90px + env(safe-area-inset-bottom));text-align:center}
+footer h2{margin:0 auto 18px}
+footer .btns{justify-content:center}
+footer p{color:var(--mute);font-size:13.5px;margin-top:18px}
+@media (max-width:820px){
+  .wrap{padding:0 18px}
+  .top .wrap{gap:10px;height:54px}
+  .top .vsel{display:none}
+  .cta{padding:8px 11px;font-size:13px}
+  .g,.v-cel .g{grid-template-columns:1fr;gap:22px}
+  .pasos{grid-template-columns:1fr}
+  section.s{padding:40px 0}
+  .hero .wrap{padding-top:36px;padding-bottom:32px}
+  .lead{font-size:16.5px}
+  .cards{grid-template-columns:1fr}
+  .v-cel figure img{max-width:260px}
+  /* En el teléfono, el selector flota abajo, a la mano del pulgar */
+  .flot{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 8px 24px rgba(17,24,39,.18)}
+  .flot button{padding:10px 14px;font-size:13.5px}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  .top,.btns,.vivo,.verla,.flot{display:none!important}
+  .hero{background:none}
+  section.s{break-before:page;border:0;padding:0}
+  .g{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:1fr 1fr}
+  .card,.row,.paso,figure{break-inside:avoid}
+  footer{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="../logo.png" alt="Opteamist">
+  <nav class="nav" aria-label="Secciones">
+    <a href="#novedades">Novedades</a><a href="#entrar">Entrar</a><a href="#recorrido">Recorrido</a><a href="#encuesta">Encuesta</a><a href="#avance">Avance</a><a href="#perfiles">Perfiles</a><a href="#energia">Energía</a><a href="#palancas">Palancas</a><a href="#comentarios">Comentarios</a><a href="#plan">Acciones y plan</a>
+  </nav>
+  <div class="vsel" role="group" aria-label="Ver la guía para"><button data-v="pc" title="Pantalla grande"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="8.5"/><path d="M5 14h6M8 11v3"/></svg><span>Pantalla grande</span></button><button data-v="cel" title="Celular"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5"/><path d="M7 12.2h2"/></svg><span>Celular</span></button></div>
+  <a class="cta" href="../">Abrir el demo →</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <p class="kick">Guía del demo · Coca-Cola FEMSA · actualizada el 11 de diciembre de 2026</p>
+  <h1>Opteamist Engagement for Execution™</h1>
+  <p class="lead">Cómo entrar y qué revisar en la encuesta y en el tablero, con datos ficticios de una organización de 1,200 personas.</p>
+  <div class="verla">Ver la guía para <div class="vsel" role="group" aria-label="Ver la guía para"><button data-v="pc"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="8.5"/><path d="M5 14h6M8 11v3"/></svg>Pantalla grande</button><button data-v="cel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5"/><path d="M7 12.2h2"/></svg>Celular</button></div></div>
+  <div class="btns"><a class="btn dark" href="../">Abrir el demo</a><button class="btn" onclick="window.print()">Descargar en PDF</button><a class="btn" href="#novedades">Ver lo nuevo</a></div>
+  <p class="vivo">Esta guía se actualiza junto con el demo: la liga siempre lleva a la versión más reciente. Puedes tener la guía en una pantalla y el demo en otra.</p>
+</div></div>
+
+<main>
+<section class="s nov" id="novedades"><div class="wrap">
+  <h2>Novedades</h2>
+  <p class="note" style="margin:-14px 0 22px">Desde tu guía del 10 de diciembre.</p>
+  <div class="fecha"><span>11 de diciembre de 2026</span></div>
+  <div class="cards">
+    <div class="card"><div class="im"><img class="pc" src="img/g_mapa.png" alt="Lo que hay que proteger"><img class="cel" src="img/c_palancas.jpg" alt="Lo que hay que proteger, en el teléfono" loading="lazy"></div><div class="tx"><h3>Lo que hay que proteger</h3><p>El cuadrante «Proteger» reúne las palancas que pesan mucho y salen bien: son fortalezas. Si se deterioran, lo esperable es que el compromiso baje con ellas.</p><p class="donde">Dónde verlo: Palancas, Resumen, Acciones y Energía.</p></div></div>
+    <div class="card"><div class="im abajo"><img class="pc" src="img/g_tarjeta.jpg" alt="De qué pregunta sale cada palanca" style="object-position:48% 28%"><img class="cel" src="img/c_tarjeta.jpg" alt="De qué pregunta sale cada palanca, en el teléfono" loading="lazy"></div><div class="tx"><h3>De qué pregunta sale cada palanca</h3><p><span class="pc">Pasa el cursor o haz clic en</span><span class="cel">Toca</span> el nombre de una palanca o de una pregunta eje: aparece la pregunta de la encuesta y qué mide.</p><p class="donde">Dónde verlo: en cualquier lugar donde aparezca su nombre.</p></div></div>
+    <div class="card"><div class="im abajo"><img class="pc" src="img/g_comentarios.jpg" alt="El detalle de cada tema" style="object-position:62% 0%"><img class="cel" src="img/c_comentarios.jpg" alt="El detalle de cada tema, en el teléfono" loading="lazy"></div><div class="tx"><h3>El detalle de cada tema</h3><p>Al tocar un tema de los comentarios: cuántas personas lo mencionan, qué porcentaje del grupo son, las frases que más se repiten y con qué palancas se relaciona.</p><p class="donde">Dónde verlo: Comentarios.</p></div></div>
+    <div class="card"><div class="im"><img class="pc" src="img/g_avance_cruzado.jpg" alt="Avance con filtros cruzados"><img class="cel" src="img/c_avance.jpg" alt="Avance con filtros cruzados, en el teléfono" loading="lazy"></div><div class="tx"><h3>Avance con filtros cruzados</h3><p>Toca una región para ver sus sedes, o crúzala con el turno o el tipo de rol. Hasta dos filtros, y los grupos chicos se juntan para que no se sepa quién falta.</p><p class="donde">Dónde verlo: Avance de participación.</p></div></div>
+    <div class="card"><div class="im"><img class="pc" src="img/g_tel_resumen.jpg" alt="Versión para celular" style="object-position:top center"><img class="cel" src="img/c_inicio.jpg" alt="Versión para celular, en el teléfono" loading="lazy"></div><div class="tx"><h3>Versión para celular</h3><p>En el teléfono, el tablero se navega con pestañas abajo, las palancas se leen en lista y la encuesta va de una pregunta por pantalla.</p><p class="donde">Dónde verlo: <span class="pc">abre el demo desde tu teléfono o, en la compu, con «Ver como teléfono».</span><span class="cel">abre el demo desde tu teléfono.</span></p></div></div>
+  </div>
+  <ul class="lista">
+    <li><b>Filtros en el teléfono.</b> El panel de filtros ocupa toda la pantalla y el botón «Ver resultados» siempre queda a la mano.</li>
+    <li><b>Esta guía, siempre al día.</b> Se abre desde <span class="pc">el botón «Guía» de la franja amarilla</span><span class="cel">«Guía del demo», en el botón «Demo»</span> y se actualiza junto con el demo.</li>
+  </ul>
+  <div style="height:28px"></div>
+</div></section>
+
+<section class="s" id="entrar"><div class="wrap"><div class="g">
+  <div>
+    <p class="kick">Cómo entrar</p>
+    <h2>Una liga, una entrada y tres partes.</h2>
+    <div class="row"><b>Abre la liga</b><p>La que te compartimos. Funciona igual en la computadora y en el teléfono.</p></div>
+    <div class="row"><b>Entra con tus datos</b><p>Con el usuario y la contraseña que te compartimos. Por seguridad, no aparecen en esta guía.</p></div>
+    <div class="row"><b>Elige por dónde empezar</b><p>Adentro están las tres partes de la plataforma: la encuesta que responde cada colaborador, el avance de la participación y los resultados que ve cada perfil.</p></div>
+    <p class="note pc">Dentro del demo verás una franja amarilla. Existe solo aquí: sirve para recorrer la plataforma desde cada perfil sin salir y volver a entrar.</p>
+    <p class="note cel">En el teléfono, el botón «Demo», arriba a la derecha, te deja recorrer la plataforma desde cada perfil sin salir y volver a entrar. Existe solo en el demo.</p>
+  </div>
+  <figure><img class="pc" src="img/g_inicio.jpg" alt="Inicio del demo" loading="lazy"><img class="cel" src="img/c_menu.jpg" alt="El menú Demo en el teléfono" loading="lazy"><figcaption><span class="pc">El inicio del demo.</span><span class="cel">El menú «Demo», para cambiar de perfil.</span></figcaption></figure>
+</div></div></section>
+
+<section class="s" id="recorrido"><div class="wrap">
+  <p class="kick">Recorrido sugerido</p>
+  <h2>Quince minutos para ver lo esencial.</h2>
+  <div class="pasos">
+    <div class="paso"><i>01</i><b>Responde la encuesta</b><p class="pc">Desde el inicio. En la franja amarilla, cambia «Pantalla» a «Teléfono» para verla como la vivirá el personal operativo.</p><p class="cel">Desde el inicio. Va una pregunta por pantalla y avanza sola al elegir una opción.</p></div>
+    <div class="paso"><i>02</i><b>Sigue el avance</b><p>Cuánto falta en cada dirección, área o sede. Toca un grupo para bajar de nivel.</p></div>
+    <div class="paso"><i>03</i><b>Entra como Superadministrador</b><p class="pc">En la franja amarilla. Es la vista de Recursos Humanos: toda la organización. Empieza por el Resumen.</p><p class="cel">En el botón «Demo», arriba a la derecha. Es la vista de Recursos Humanos: toda la organización.</p></div>
+    <div class="paso"><i>04</i><b>Mira la energía</b><p class="pc">Qué porcentaje de la gente vive cada zona y qué hay detrás. Filtra Comercial para ver su historia.</p><p class="cel">En la barra de abajo, Energía. Toca el botón del grupo, arriba, y elige Comercial para ver su historia.</p></div>
+    <div class="paso"><i>05</i><b>Filtra y prueba un candado</b><p class="pc">A la izquierda, elige «Dirección General» y luego «Hombre». El cruce se protege aunque tenga más de 5 respuestas.</p><p class="cel">En el botón del grupo, elige «Dirección General» y luego «Hombre». El cruce se protege aunque tenga más de 5 respuestas.</p></div>
+    <div class="paso"><i>06</i><b>Lee el mapa y el mapa de calor</b><p class="pc">En Palancas, lo que cae en «Priorizar» y en «Proteger». En Comparar, Comercial por gente a cargo.</p><p class="cel">En Palancas, la lista por cuadrante; el mapa completo se abre con su botón y se ve mejor con el teléfono girado. Comparar está en «Más».</p></div>
+    <div class="paso"><i>07</i><b>Lee los comentarios</b><p>Los temas que más se repiten. Toca uno para ver su detalle. Nunca se muestran respuestas individuales.</p></div>
+    <div class="paso"><i>08</i><b>Pasa a la acción</b><p class="pc">En Acciones, toca «Agregar a mi plan». En Planes, ajusta quién, la fecha y el estado.</p><p class="cel">En «Más», Acciones: toca «Agregar a mi plan». En Planes, ajusta quién, la fecha y el estado.</p></div>
+    <div class="paso"><i>09</i><b>Cambia de perfil</b><p><span class="pc">En la franja amarilla</span><span class="cel">En el botón «Demo»</span>: Director Comercial, Gerente de área y Líder de equipo. Cada uno ve solo lo suyo.</p></div>
+  </div>
+  <p class="note">Cada pestaña del tablero tiene un «Cómo se lee esta pestaña».</p>
+</div></section>
+
+<section class="s" id="encuesta"><div class="wrap"><div class="g">
+  <div>
+    <p class="kick">La encuesta del colaborador</p>
+    <h2>Una liga personal, sin contraseña, pensada para el teléfono.</h2>
+    <div class="row"><b>Liga personal</b><p>Cada persona recibe la suya, la saludamos por su nombre y responde una sola vez. Al enviar, la liga se cierra.</p></div>
+    <div class="row"><b>Qué pregunta</b><p>El modelo core: la energía, las tres preguntas eje con su porqué, las doce palancas y la pregunta final. En este demo se suman preguntas de momento de ejemplo.</p></div>
+    <div class="row"><b>Se guarda por sección</b><p>La persona sigue donde se quedó, con su misma liga.</p></div>
+    <div class="row"><b>Confidencial</b><p>La empresa ve resultados de grupos de 5 personas o más y, de lo que se escribe, solo los temas que repiten 5 personas o más.</p></div>
+  </div>
+  <figure><img class="pc" src="img/g_encuesta.jpg" alt="La encuesta en la computadora" loading="lazy"><img class="cel" src="img/c_enc_pregunta.jpg" alt="Una pregunta de la encuesta en el teléfono" loading="lazy"><figcaption><span class="pc">La primera sección, en la computadora.</span><span class="cel">Una pregunta por pantalla.</span></figcaption></figure>
+</div></div></section>
+
+<section class="s" id="avance"><div class="wrap"><div class="g">
+  <div>
+    <p class="kick">Avance de participación</p>
+    <h2>Quién falta, sin nombres, día por día.</h2>
+    <div class="row"><b>Tres estados</b><p>Completas, incompletas y sin iniciar, por dirección, área, sede y otras etiquetas.</p></div>
+    <div class="row"><b>Filtros cruzados</b><p>Toca un grupo para bajar de nivel o crúzalo con otro dato, hasta dos filtros.</p></div>
+    <div class="row"><b>Grupos chicos</b><p>Un grupo de un solo dato se muestra desde 5 invitados y uno que combina dos datos, desde 10. Los más chicos se juntan en «Otros».</p></div>
+    <div class="row"><b>Recordatorios</b><p>Solo para quien no ha completado. La lista de nombres solo la tiene Opteamist.</p></div>
+  </div>
+  <figure><img class="pc" src="img/g_avance.jpg" alt="Avance de participación" loading="lazy"><img class="cel" src="img/c_avance.jpg" alt="Avance con filtros cruzados en el teléfono" loading="lazy"><figcaption><span class="pc">El avance, a mitad de la aplicación.</span><span class="cel">Norte y sus sedes.</span></figcaption></figure>
+</div></div></section>
+
+<section class="s" id="perfiles"><div class="wrap"><div class="g">
+  <div>
+    <p class="kick">Perfiles y filtros</p>
+    <h2>Cada quien ve lo que le toca.</h2>
+    <div class="row"><b>Superadministrador</b><p>Recursos Humanos: toda la organización y el avance de participación.</p></div>
+    <div class="row"><b>Director</b><p>Solo su dirección, y puede sumar dos etiquetas más.</p></div>
+    <div class="row"><b>Gerente de área y líder de equipo</b><p>Solo su área o su equipo. Los equipos con menos de 5 respuestas no tienen vista propia.</p></div>
+    <div class="row"><b>Filtros</b><p class="pc">A la izquierda del tablero, hasta tres etiquetas a la vez.</p><p class="cel">Se abren con el botón del grupo, arriba: hasta tres etiquetas a la vez.</p></div>
+    <div class="row"><b>Candados</b><p>Un grupo con menos de 5 respuestas no se muestra, ni uno que deje calcular por resta el resultado de menos de 5 personas.</p></div>
+  </div>
+  <figure><img class="pc" src="img/g_resumen.jpg" alt="Resumen de toda la organización" loading="lazy"><img class="cel" src="img/c_filtros.jpg" alt="Filtros en el teléfono" loading="lazy"><figcaption><span class="pc">El Resumen de toda la organización, con los filtros a la izquierda.</span><span class="cel">Los filtros, en el teléfono.</span></figcaption></figure>
+</div></div></section>
+
+<section class="s" id="energia"><div class="wrap"><div class="g">
+  <div>
+    <p class="kick">Energía</p>
+    <h2>Qué porcentaje de la gente vive cada zona, y por qué.</h2>
+    <div class="row"><b>Compromiso y energía, de una sola lectura</b><p>Junto al índice de compromiso, una etiqueta dice qué tan sostenible es: sostenible, bajo presión o en riesgo.</p></div>
+    <div class="row"><b>Cuatro zonas</b><p>Rendimiento, supervivencia, agotamiento y renovación. Cada quien elige hasta tres palabras, así que no suma 100%.</p></div>
+    <div class="row"><b>Lo que protege la energía</b><p>Las palancas que pesan mucho en la energía y hoy salen bien. Es asociación, no causa.</p></div>
+  </div>
+  <figure><img class="pc" src="img/g_energia.jpg" alt="Energía" loading="lazy"><img class="cel" src="img/c_energia.jpg" alt="Energía en el teléfono" loading="lazy"><figcaption>La energía de toda la organización.</figcaption></figure>
+</div></div></section>
+
+<section class="s" id="palancas"><div class="wrap"><div class="g">
+  <div>
+    <p class="kick">Palancas</p>
+    <h2>Execution Priorities Map™: qué mover y qué proteger.</h2>
+    <div class="row"><b>Eje horizontal · resultado</b><p>El porcentaje favorable de cada palanca en el grupo que estás viendo.</p></div>
+    <div class="row"><b>Eje vertical · dos pesos</b><p>Qué mueve el compromiso o qué cuida la energía. La batería y el rombo marcan doble prioridad y doble filo.</p></div>
+    <div class="row cel"><b>En el teléfono</b><p>Las palancas vienen en lista por cuadrante, cada una con su resultado y su peso. El mapa completo se abre con su botón.</p></div>
+    <div class="row"><b>Cuatro cuadrantes</b>
+      <div class="q4"><div style="background:#F6E6FC"><b>Priorizar</b>pesa mucho, sale bajo</div><div style="background:#ECFFE3"><b>Proteger</b>pesa mucho, sale bien</div><div style="background:var(--paper)"><b>Vigilar</b>pesa poco, sale bajo</div><div style="background:var(--paper)"><b>Mantener</b>pesa poco, sale bien</div></div></div>
+  </div>
+  <figure><img class="pc" src="img/g_mapa.png" alt="Execution Priorities Map" loading="lazy"><img class="cel" src="img/c_mapa.jpg" alt="El mapa en el teléfono" loading="lazy"><figcaption><span class="pc">El mapa de toda la organización.</span><span class="cel">El mapa, abierto desde Palancas.</span></figcaption></figure>
+</div></div></section>
+
+<section class="s" id="comentarios"><div class="wrap"><div class="g">
+  <div>
+    <p class="kick">Comentarios</p>
+    <h2>De lo que dicen a lo que se puede hacer.</h2>
+    <div class="row"><b>Temas, no respuestas</b><p>Cada comentario se clasifica en temas: en verde lo que valoran y en lila lo que piden cambiar.</p></div>
+    <div class="row"><b>El detalle de cada tema</b><p>Cuántas personas lo mencionan, las frases que más se repiten, redactadas en tercera persona, y con qué palancas se relaciona.</p></div>
+  </div>
+  <figure><img class="pc" src="img/g_comentarios.jpg" alt="Comentarios" loading="lazy"><img class="cel" src="img/c_comentarios.jpg" alt="El detalle de un tema en el teléfono" loading="lazy"><figcaption>El detalle de un tema, al tocarlo.</figcaption></figure>
+</div></div></section>
+
+<section class="s" id="plan"><div class="wrap"><div class="g">
+  <div>
+    <p class="kick">Acciones y plan</p>
+    <h2>Del mapa al plan de cada líder.</h2>
+    <div class="row"><b>Acciones sugeridas</b><p>Para cada palanca que conviene mover, acciones del banco de iniciativas de Opteamist, ajustadas a lo que se sabe del grupo. Para las que hay que proteger, tres cuidados.</p></div>
+    <div class="row"><b>Del banco al plan</b><p>Con «Agregar a mi plan» pasan a Planes, con quién la lleva, la fecha y su estado.</p></div>
+  </div>
+  <figure><img class="pc" src="img/g_acciones.jpg" alt="Acciones" loading="lazy"><img class="cel" src="img/c_acciones.jpg" alt="Acciones en el teléfono" loading="lazy"><figcaption>Acciones sugeridas para las prioridades.</figcaption></figure>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <h2>¿Lo vemos juntos?</h2>
+  <div class="btns"><a class="btn dark" href="../">Abrir el demo</a><a class="btn" href="mailto:enrique@opteam.ist">Escríbenos</a></div>
+  <p>Opteamist · opteam.ist · Datos ficticios, solo para demostración.</p>
+</div></footer>
+
+<div class="vsel flot" role="group" aria-label="Ver la guía para"><button data-v="pc"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="8.5"/><path d="M5 14h6M8 11v3"/></svg>Pantalla grande</button><button data-v="cel"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5"/><path d="M7 12.2h2"/></svg>Celular</button></div>
+
+<script>
+// Cambiar de versión sin perder el lugar en la guía
+const H=document.documentElement,VB=[...document.querySelectorAll('[data-v]')];
+function marca(){const v=H.className.replace('v-','');VB.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+VB.forEach(b=>b.addEventListener('click',()=>{const s=[...document.querySelectorAll('main section')].find(x=>x.getBoundingClientRect().bottom>90);
+  H.className='v-'+b.dataset.v;try{localStorage.setItem('guia-v',b.dataset.v)}catch(e){}marca();
+  if(s){H.style.scrollBehavior='auto';s.scrollIntoView();H.style.scrollBehavior=''}}));
+marca();
+// Marca en el menú la sección que se está viendo
+const L=[...document.querySelectorAll('.nav a')],S=L.map(a=>document.querySelector(a.getAttribute('href'))),N=document.querySelector('.nav');
+const on=id=>L.forEach(a=>{const k=a.getAttribute('href')==='#'+id;a.classList.toggle('on',k);if(k){const r=a.getBoundingClientRect(),n=N.getBoundingClientRect();if(r.left<n.left||r.right>n.right)N.scrollTo({left:r.left-n.left+N.scrollLeft-8,behavior:'smooth'})}});
+let cur='';const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));const v=[...vis].sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top)[0];const id=v?v.id:'';if(id!==cur){cur=id;on(cur)}},{rootMargin:'-80px 0px -60% 0px'});
+S.forEach(s=>s&&io.observe(s));
+</script>
+</body>
+</html>
