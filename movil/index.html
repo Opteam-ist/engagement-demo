@@ -1390,18 +1390,22 @@ document.addEventListener("input",e=>{const t=e.target;if(!t.closest||!t.closest
 mChrome();
 
 // ---- Avance con filtros cruzados (prototipo) ----
-// Base por persona sin nombres (avance.json): etiquetas y estado al día de hoy. Hasta dos filtros; grupos de menos de 5 se juntan.
+// Base por persona sin nombres (avance.json): etiquetas y estado al día de hoy. Hasta dos filtros.
+// Mínimo por grupo: 5 si es un solo dato (una sede, un turno) y 10 si combina dos (Norte y Comercial). Los grupos chicos se juntan.
 let AVX=null,AVF=[];
-const AVORD=[3,2,0,1,4,6,5,7],AVPA={1:0,2:3};
+const AVORD=[3,2,0,1,4,6,5,7],AVPA={1:0,2:3},AVMIN2=10;
+// Cuántos datos combina un grupo: una sede dentro de su región sigue siendo un solo dato.
+const avDatos=L=>{const s=new Set(L);[...s].forEach(d=>{if(AVPA[d]!=null)s.delete(AVPA[d])});return s.size};
 fetch("avance.json").then(r=>r.json()).then(j=>{AVX=j;const a=$("#av");if(a&&!a.hidden&&typeof D!=="undefined"&&D)avance()}).catch(()=>{});
 const avance0=avance;
 avance=function(){const k=ST.avd;if(!(k>=0&&k<D.avance.dims.length))ST.avd=0;avance0();ST.avd=k;if(!AVX)return;const w=$("#avw"),b=w&&w.lastElementChild;if(b)b.outerHTML=avCross()};
 function avCross(){
-  const X=AVX,dims=X.dims,MIN=X.min_n,F=AVF,cnt=R=>{let c=0,q=0;R.forEach(r=>{if(r[8]===2)c++;else if(r[8]===1)q++});return[R.length,c,q]};
+  const X=AVX,dims=X.dims,F=AVF,MINS=L=>avDatos(L)>1?AVMIN2:X.min_n,cnt=R=>{let c=0,q=0;R.forEach(r=>{if(r[8]===2)c++;else if(r[8]===1)q++});return[R.length,c,q]};
   const P=X.rows.filter(r=>F.every(([d,v])=>r[d]===v)),[n,c,q]=cnt(P);
   const lab=([d,v])=>dims[d].values[v];
   const crumbs=`<div class="avf"><span class="avl">Viendo</span>${F.length?`<button data-avq="0">Toda la empresa</button>`:`<span class="avcur">Toda la empresa</span>`}${F.map((f,i)=>`<span class="avsep">›</span>${i<F.length-1?`<button data-avq="${i+1}">${esc(lab(f))}</button>`:`<span class="avcur">${esc(lab(f))}</span>`}`).join("")}${F.length?`<button class="avx0" data-avq="0">Quitar filtros</button>`:""}</div>`;
-  if(n<MIN)return`<div class="blk" id="avx" style="margin-top:26px"><b>Participación por grupo</b>${crumbs}<p class="avmin">Este cruce tiene menos de ${MIN} invitados. Para cuidar la confidencialidad no se muestra por separado, pero cuenta en el total.</p></div>`;
+  const MINF=MINS(F.map(f=>f[0]));
+  if(n<MINF)return`<div class="blk" id="avx" style="margin-top:26px"><b>Participación por grupo</b>${crumbs}<p class="avmin">Este grupo tiene menos de ${MINF} invitados. Para que no se pueda saber quién falta, no se muestra por separado, pero cuenta en el total.</p></div>`;
   const bl=new Set(F.map(f=>f[0]));F.forEach(([d])=>{if(AVPA[d]!=null)bl.add(AVPA[d])});
   const varios=k=>new Set(P.map(r=>r[k])).size>1,av=AVORD.filter(k=>!bl.has(k)&&varios(k));
   let di=ST.avd||0;if(!av.includes(di))di=av[0];ST.avd=di;
@@ -1409,6 +1413,7 @@ function avCross(){
   const det=g=>`${fmt(g.r)} completas · ${fmt(g.c)} incompletas · ${fmt(g.i-g.r-g.c)} sin iniciar, de ${fmt(g.i)}`;
   const sum=F.length?`<div class="avsum"><div class="avs1"><span>${F.map(f=>esc(lab(f))).join(" · ")}</span><b>${Math.round(100*c/n)}%</b></div>${bar(n,c,q,10)}<p class="rx">${det({i:n,r:c,c:q})}</p></div>`:"";
   if(di==null)return`<div class="blk" id="avx" style="margin-top:26px"><b>Participación del grupo</b>${crumbs}${sum}</div>`;
+  const MIN=MINS([...F.map(f=>f[0]),di]);
   const G=new Map();P.forEach(r=>{const k=r[di];if(!G.has(k))G.set(k,[]);G.get(k).push(r)});
   let vis=[],hid=[];G.forEach((R,v)=>{const[i,r,cq]=cnt(R),g={v,n:dims[di].values[v],i,r,c:cq};(i>=MIN?vis:hid).push(g)});
   vis.sort((a,b)=>a.i-b.i);let hn=hid.reduce((t,g)=>t+g.i,0);
@@ -1422,7 +1427,7 @@ function avCross(){
   return`<div class="blk" id="avx" style="margin-top:26px"><b>Participación por ${esc(dims[di].label.toLowerCase())}, de menor a mayor</b>${crumbs}${sum}
   <div class="avl2">Ver por</div><div class="chips" style="margin:4px 0 8px">${av.map(k=>`<button class="ch${k===di?" on":""}" data-avd="${k}">${esc(dims[k].label)}</button>`).join("")}</div>
   <div class="lg" style="margin:4px 0 2px"><span><i style="background:var(--acc)"></i>Completas</span><span><i style="background:var(--h5)"></i>Incompletas</span><span><i style="background:var(--h3)"></i>Sin iniciar</span></div>
-  ${L.map(row).join("")}<p class="note">${nota} El porcentaje es de respuestas completas. Hasta dos filtros a la vez, para que los grupos no se vuelvan tan chicos que se pueda adivinar quién falta.</p></div>`;
+  ${L.map(row).join("")}<p class="note">${nota} El porcentaje es de respuestas completas. Para que no se pueda saber quién falta, un grupo de un solo dato se muestra desde 5 invitados y uno que combina dos datos, desde 10. Por eso también hay un máximo de dos filtros.</p></div>`;
 }
 function avTo(){const x=$("#avx");if(x)x.scrollIntoView({block:"start"})}
 document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest||!AVX)return;
