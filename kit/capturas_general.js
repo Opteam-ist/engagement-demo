@@ -20,6 +20,8 @@ const { chromium } = require('playwright');
   await p.click('#tabs button[data-t=comentarios]'); await p.waitForTimeout(500); await p.evaluate(() => window.scrollTo(0, 0));
   await p.click('#view .row .dfn[data-dfn^="t"]'); await p.waitForTimeout(400); await J('g_comentarios.jpg'); await p.keyboard.press('Escape');
   await p.click('#tabs button[data-t=acciones]'); await p.waitForTimeout(500); await p.evaluate(() => window.scrollTo(0, 0)); await J('g_acciones.jpg');
+  await p.goto(U + '#r/K7QM-2XP9'); await p.waitForTimeout(1200); await p.evaluate(() => { try { localStorage.clear() } catch (e) {} }); await p.reload(); await p.waitForTimeout(1200);
+  await p.click('#svr').catch(()=>{}); await p.click('[data-sv]').catch(()=>{}); await p.waitForTimeout(500); await p.evaluate(() => window.scrollTo(0, 0)); await J('g_encuesta.jpg');
   const m = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); m.on('pageerror', e => errs.push(String(e)));
   await m.goto(U); await m.evaluate(() => sessionStorage.setItem('raiz:op-ses', JSON.stringify({ n: '', v: 'admin' }))); await m.goto(U + '#resumen'); await m.reload(); await m.waitForTimeout(1500);
   await m.screenshot({ path: out + 'g_tel_resumen.jpg', quality: 80 });

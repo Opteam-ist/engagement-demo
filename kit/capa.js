@@ -104,7 +104,7 @@ function mDemoMenu(){
   msheet("Recorre el demo",`<div class="mlist"><div class="mh">Lo que vive cada quien</div>${B('data-dv="sv"',"Responder la encuesta")}${B('data-dv="av"',"Avance de participación")}
   <div class="mh">Resultados como</div>${B('data-dv="admin"',"Superadministrador",vis("tb")&&v==="admin")}${B('data-dv="dir"',"Director Comercial",vis("tb")&&v==="dir")}${B('data-dv="ger"',"Gerente de área",vis("tb")&&v==="ger")}${B('data-dv="lid"',"Líder de equipo",vis("tb")&&v==="lid")}
   <div class="mh">Más</div>${B("data-guia","Guía del demo")}${B("data-home","Inicio")}${B("data-out","Salir")}</div>
-  <p class="note">Prototipo de la versión para celular. Esta lista sirve para recorrer el demo desde cada perfil; en la plataforma, cada persona entra con su usuario y ve solo lo que le toca.</p>`);
+  <p class="note">Esta lista sirve para recorrer el demo desde cada perfil; en la plataforma, cada persona entra con su usuario y ve solo lo que le toca.</p>`);
 }
 function mMap(){
   msheet("Execution Priorities Map™",`<p class="sm" style="margin:0 0 6px">Gira el teléfono para verlo más grande.</p><div class="mxv" role="group" aria-label="Peso"><button data-mxv="c" aria-pressed="${ST.mxv!=="e"}">Compromiso</button><button data-mxv="e" aria-pressed="${ST.mxv==="e"}">${TB(18)}Energía</button></div><div class="fig mfig" id="mx"><svg id="mxs" role="img" aria-label="Execution Priorities Map"></svg></div><div class="lg"><span><i style="background:var(--mau)"></i>Priorizar</span><span><i style="background:var(--acc)"></i>Las demás</span><span>${TB(18)}Doble prioridad</span><span>${DIA}Doble filo</span></div>`);
