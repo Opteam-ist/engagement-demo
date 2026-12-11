@@ -292,6 +292,9 @@ body.m .kps{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (prefers-reduced-motion:reduce){.msv.nueva *{animation:none!important}}
 .msv.nueva.atras .msec,.msv.nueva.atras .mq1,.msv.nueva.atras .mopts,.msv.nueva.atras .memg,.msv.nueva.atras textarea,.msv.nueva.atras .msq{animation-name:msl2}
 @keyframes msl2{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.msvb.mlastb{flex-direction:column;align-items:stretch;gap:8px}
+.mlast{margin:0;font-size:13.5px;line-height:1.45;background:var(--jon);color:var(--jonk);padding:10px 12px;text-align:left}
+.mlast b{font-weight:600}
 </style>
 </head>
 <body>
@@ -1319,7 +1322,7 @@ svRender=function(){
   const pct=Math.round(100*i/L.length),nueva=i!==mLast;mLast=i;
   w.innerHTML=`<div class="msv${nueva?" nueva"+(mDir<0?" atras":""):""}"><div class="msvt"><button class="mback" data-mprev aria-label="Atrás">‹</button><div class="mprog" aria-hidden="true"><i style="width:${pct}%"></i></div><span class="mcnt">${i+1} de ${L.length}</span><button class="mback" data-mdemo>Demo</button></div>
   <p class="msec">${esc(s.t)}<span class="capa ${s.c}">${esc(CAPA[s.c])}</span></p>${body}
-  <div class="msvb">${sc.k==="lk"&&(!ok||mAuto)?`<span class="sm">${mAuto?"✓ Respuesta guardada":"Toca una opción para seguir"}</span>`:`<button class="btn" data-mnext${ok?"":" disabled"}>${last?"Enviar mis respuestas":"Siguiente"}</button>`}</div></div>`;
+  <div class="msvb${last?" mlastb":""}">${last?'<p class="mlast"><b>Último paso.</b> Al enviar, tus respuestas quedan registradas y ya no podrás cambiarlas. Si quieres revisar algo, regresa con la flecha.</p>':""}${sc.k==="lk"&&(!ok||mAuto)?`<span class="sm">${mAuto?"✓ Respuesta guardada":"Toca una opción para seguir"}</span>`:`<button class="btn" data-mnext${ok?"":" disabled"}>${last?"Enviar mis respuestas":"Siguiente"}</button>`}</div></div>`;
 };
 function mSvDemo(){
   const s=SV.step>0?SECS[(mScreens()[SV.a._ms||0]||{si:0}).si]:null;

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Opteamist · Leadership for Execution™ · 360 y 180</title>
+<style>
+@font-face{font-family:"STK Sans";src:url(../fonts/sans-400.woff) format("woff");font-weight:400}
+@font-face{font-family:"STK Sans";src:url(../fonts/sans-600.woff) format("woff");font-weight:600}
+@font-face{font-family:"STK Serif";src:url(../fonts/serif-300.woff) format("woff");font-weight:300}
+@font-face{font-family:"STK Serif";src:url(../fonts/serif-500.woff) format("woff");font-weight:500}
+:root{color-scheme:light;--bg:#fff;--ink:#111827;--ink2:#374151;--mute:#6b7280;--rule:#e5e7eb;--paper:#f6f7f9;--acc:#3357f4;--mau:#a700d3;--reef:#439b00;--jon:#e9ff99;--jonk:#445000;--h1:#bdffa3;--h2:#dbffcd;--h3:#f1f2f4;--h4:#f0ccff;--h5:#e4a3ff;--gA:#111827;--gJ:#3357f4;--gP:#2f8a00;--gC:#a700d3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "STK Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"STK Serif",Georgia,serif;font-weight:300;letter-spacing:-.01em;margin:0}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:10px 18px;min-height:46px;cursor:pointer;font-size:15px}
+.btn.sec{background:var(--bg);color:var(--ink)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.lnk{border:0;background:none;color:var(--acc);cursor:pointer;padding:6px 0;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.sm{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--ink2);line-height:1.5}
+.tag{font-size:12px;background:var(--jon);color:var(--jonk);padding:3px 8px;white-space:nowrap}
+.ch{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--bg);padding:7px 11px;min-height:38px;cursor:pointer;font-size:14px}
+.ch.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg button{border:0;background:none;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* entrada */
+#gate{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,1fr)}
+.gl{background:var(--ink) url(../grad.jpg) center/cover;color:var(--ink);padding:clamp(28px,6vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.gl img{height:24px;width:auto;align-self:flex-start}
+.gl h1{font-size:clamp(34px,4.6vw,58px);line-height:1.04;max-width:13ch}
+.gl p{font-size:18px;max-width:40ch;margin:14px 0 0;color:var(--ink2)}
+.gr{padding:clamp(28px,6vw,72px);display:flex;flex-direction:column;justify-content:center;max-width:520px}
+.gr h2{font-size:30px;margin:4px 0 6px}
+.gr label{display:block;font-size:14px;margin:14px 0 6px}
+.gr input{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid var(--ink);background:var(--bg);border-radius:0}
+.gr .btn{width:100%;margin-top:18px;font-size:17px;min-height:52px}
+.ge{color:var(--mau);font-size:14px;min-height:20px;margin-top:10px}
+/* estructura */
+.hd{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap;padding:14px max(3vw,16px);border-bottom:1px solid var(--rule)}
+.hd img{height:22px;width:auto}
+.hdt{display:flex;flex-direction:column;line-height:1.2}
+.hdt b{font:300 20px/1.2 "STK Serif",Georgia,serif}
+.hdt span{font-size:13px;color:var(--ink2)}
+.nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav button{border:0;background:none;padding:9px 12px;min-height:42px;cursor:pointer;font-size:14.5px;color:var(--ink2);border-bottom:2px solid transparent}
+.nav button[aria-current=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.dstrip{background:var(--jon);color:var(--jonk);font-size:13px;padding:8px max(3vw,16px);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.dstrip b{font-weight:600}
+main{padding:22px max(3vw,16px) 56px;max-width:1240px;margin:0 auto}
+.k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.h1{font-size:clamp(30px,3.6vw,44px);line-height:1.08;margin:0 0 6px}
+.lead{font-size:16px;color:var(--ink2);max-width:72ch;margin:0 0 18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{border-top:3px solid var(--ink);background:var(--paper);padding:16px 18px}
+.card h3{font-size:22px;margin:4px 0 6px}
+.card p{margin:6px 0 0;color:var(--ink2)}
+.card .acts{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.kpi{border-top:3px solid var(--rule);padding:12px 0 4px}
+.kpi .v{font:300 40px/1 "STK Serif",Georgia,serif;letter-spacing:-.02em}
+.kpi b{display:block;font-size:14px;margin-top:6px}
+.kpi span{font-size:13px;color:var(--ink2)}
+.blk{margin-top:26px}
+.blk>h2{font-size:24px;margin:0 0 4px}
+.sub{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin:14px 0 18px;overflow-x:auto}
+.sub button{flex:none;border:0;background:none;padding:10px 14px;min-height:44px;cursor:pointer;font-size:14.5px;color:var(--ink2);border-bottom:2px solid transparent;white-space:nowrap}
+.sub button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+/* puntos por competencia */
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin:8px 0 4px}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.lg i.self{background:var(--bg);border:2px solid var(--gA)}
+.cr{display:grid;grid-template-columns:230px minmax(0,1fr) 120px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.crn b{display:block;font-size:15.5px}
+.crn span{font-size:12.5px;color:var(--mute)}
+.trk{position:relative;height:46px;background:linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/25% 100%,var(--paper);border-right:1px solid var(--rule)}
+.dt{position:absolute;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%)}
+.dt.self{background:var(--bg);border:2.5px solid var(--gA);width:15px;height:15px}
+.dt.o{width:4px;height:30px;border-radius:0;background:var(--ink);top:50%!important}
+.ax{display:grid;grid-template-columns:230px minmax(0,1fr) 120px;gap:14px;font-size:11.5px;color:var(--mute)}
+.ax div{display:flex;justify-content:space-between}
+.crv{font-size:13px;text-align:right}
+.crv b{font:300 22px/1 "STK Serif",Georgia,serif;display:block}
+.gap{display:inline-block;font-size:11.5px;padding:2px 7px;margin-top:4px;font-weight:600}
+.gap.ciego{background:var(--h4);color:#5b006f}
+.gap.oculta{background:var(--h1);color:#245200}
+/* conductas */
+table.cd{width:100%;border-collapse:collapse;font-size:14px}
+.cd th{font-size:12px;font-weight:600;color:var(--mute);text-align:right;padding:8px 6px;border-bottom:1px solid var(--ink)}
+.cd th:first-child{text-align:left}
+.cd td{padding:9px 6px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}
+.cd td:first-child{text-align:left}
+.cd tr.cg td{font-weight:600;background:var(--paper);text-align:left}
+.cd .lo{background:var(--h4)}
+.cd .hi{background:var(--h2)}
+/* comentarios */
+.tm{border-top:1px solid var(--rule);padding:12px 0}
+.tm b{font-size:15.5px}
+.tm .tn{float:right;font-size:13px;color:var(--mute)}
+.tm p{margin:6px 0 0;color:var(--ink2)}
+.tm .bar{height:7px;background:var(--paper);margin-top:8px;position:relative}
+.tm .bar i{position:absolute;left:0;top:0;bottom:0}
+/* plan */
+.ac{border-top:1px solid var(--rule);padding:12px 0;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ac b{display:block;font-size:15px}
+.ac span{font-size:13.5px;color:var(--ink2)}
+.ac .btn{min-height:38px;padding:6px 12px;font-size:13.5px;flex:none}
+.xr{background:var(--paper);border-left:4px solid var(--mau);padding:14px 16px;margin-top:18px}
+.xr h3{font-size:20px;margin:0 0 6px}
+.xr ul{margin:6px 0 0;padding-left:18px}
+/* mapa de calor RH */
+.scroll{overflow-x:auto}
+table.hm{border-collapse:collapse;font-size:13.5px;min-width:640px;width:100%}
+.hm th{font-size:12px;font-weight:600;color:var(--ink2);padding:8px 6px;text-align:center;vertical-align:bottom}
+.hm th:first-child{text-align:left}
+.hm td{padding:10px 6px;text-align:center;border:2px solid var(--bg);font-variant-numeric:tabular-nums}
+.hm td:first-child{text-align:left;border:0;border-bottom:1px solid var(--rule)}
+.lt{border-top:1px solid var(--rule);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 210px;gap:10px;align-items:center;font-size:14px}
+.lt .st{justify-self:end}
+.lt span{color:var(--ink2);font-size:13px}
+.st{font-size:12px;padding:3px 8px;white-space:nowrap}
+.st.ok{background:var(--h2);color:#245200}.st.wa{background:#fff1c2;color:#6b4a00}
+.bars .r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 46px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:14px}
+.bars .b{height:10px;background:var(--paper);position:relative}
+.bars .b i{position:absolute;left:0;top:0;bottom:0;background:var(--acc)}
+.bars .r b{text-align:right;font-variant-numeric:tabular-nums}
+/* IA */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.flow div{background:var(--paper);padding:14px 16px;border-top:3px solid var(--acc)}
+.flow b{display:block;font:300 34px/1 "STK Serif",Georgia,serif;margin-bottom:6px}
+.chat{border:1px solid var(--rule);margin-top:16px}
+.chat .hdr{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--rule);background:var(--paper);font-size:13px}
+.msg{padding:14px 16px;border-bottom:1px solid var(--rule)}
+.msg small{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.msg.ia{background:#f5f7ff}
+.msg ul{margin:6px 0 0;padding-left:18px}
+.inp{display:flex;gap:8px;padding:12px 14px}
+.inp textarea{flex:1;font:inherit;font-size:15px;padding:10px;border:1px solid var(--rule);background:var(--paper);color:var(--mute);min-height:46px;resize:none}
+/* encuesta */
+.svw{max-width:760px;margin:0 auto}
+.prog{height:4px;background:var(--rule);margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--ink)}
+.bh{border-top:1px solid var(--rule);padding:14px 0}
+.bh p{margin:0 0 10px;font-size:16.5px}
+.sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.2fr);gap:6px}
+.sc button{border:1px solid var(--ink);background:var(--bg);min-height:46px;cursor:pointer;font-size:13px;padding:6px 4px;line-height:1.2}
+.sc button b{display:block;font-size:15px}
+.sc button.on{background:var(--ink);color:var(--bg)}
+.sc button.na{border-color:var(--rule);color:var(--ink2)}
+.sc button.na.on{background:var(--ink2);color:var(--bg)}
+.svn{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.svw textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--ink);min-height:120px;border-radius:0}
+.rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
+.cf{background:var(--paper);padding:12px 14px;font-size:14px;margin:14px 0}
+/* ===== Teléfono ===== */
+.mtop,.mnav{display:none}
+body.m{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+body.m.msv{padding-bottom:0}
+body.m .hd,body.m .dstrip{display:none}
+body.m .mtop:not([hidden]){display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+.mtop img{height:18px;width:auto}
+.mtop .mtt{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtop .tag{flex:none}
+body.m .mnav:not([hidden]){display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:16;background:var(--bg);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+.mnav button{position:relative;border:0;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:8px 2px;font-size:11.5px;min-height:58px;cursor:pointer}
+.mnav svg{width:22px;height:22px}
+.mnav button[aria-current=true]{color:var(--ink);font-weight:600}
+.mnav button[aria-current=true]::after{content:"";position:absolute;top:-1px;left:22%;right:22%;height:2px;background:var(--ink)}
+body.m main{padding:14px 14px 28px}
+body.m .h1{font-size:27px}
+body.m .lead{font-size:15px}
+body.m .g2,body.m .g3,body.m .g4{grid-template-columns:1fr}
+body.m .g4.kp{grid-template-columns:1fr 1fr}
+body.m .kpi .v{font-size:32px}
+body.m .cr{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 0 14px}
+body.m .cr .trk{grid-column:1/-1;order:3;height:42px}
+body.m .ax{grid-template-columns:1fr}
+body.m .ax>span{display:none}
+body.m .sub{margin:10px -14px 14px;padding:0 14px}
+body.m .flow{grid-template-columns:1fr}
+body.m .lt{grid-template-columns:minmax(0,1fr) auto}
+body.m .lt .st{justify-self:end}
+body.m .lt>span{grid-column:1/-1;order:3;margin-top:-6px}
+body.m .ac{flex-direction:column}
+body.m #gate{grid-template-columns:1fr}
+body.m .gl{padding:20px 22px 18px;gap:10px;justify-content:flex-start}
+body.m .gl h1{font-size:28px;max-width:none}
+body.m .gl p{font-size:16px;margin-top:8px}
+body.m .gr{padding:16px 22px 28px;justify-content:flex-start}
+body.m .gr h2{font-size:24px}
+.mcd{border-top:1px solid var(--rule);padding:12px 0}
+.mcd b{display:block;font-size:15px;margin-bottom:6px}
+.mcd .vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mute)}
+.mcd .vals span{background:var(--paper);padding:6px 4px;text-align:center}
+.mcd .vals em{display:block;font-style:normal;font-size:16px;color:var(--ink);font-weight:600}
+.mcd .vals span.lo{background:var(--h4)}.mcd .vals span.hi{background:var(--h2)}
+.msel{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--ink);background:var(--bg);width:100%;min-height:46px}
+/* encuesta en el teléfono: una conducta por pantalla */
+.msvv{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+.msvt{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg);padding:10px 0;padding-top:max(10px,env(safe-area-inset-top));z-index:5}
+.mbk{border:0;background:none;font-size:30px;line-height:1;min-width:40px;min-height:40px;padding:0 8px 4px 0;text-align:left;cursor:pointer}
+.mx{border:0;background:var(--jon);color:var(--jonk);font-size:12.5px;font-weight:600;padding:0 10px;min-height:40px;cursor:pointer;margin-left:auto}
+.mpr{flex:1;height:4px;background:var(--rule)}.mpr i{display:block;height:100%;background:var(--ink)}
+.mct{font-size:12.5px;color:var(--mute);flex:none}
+.mq1{font:300 25px/1.22 "STK Serif",Georgia,serif;margin:6px 0 20px}
+.mops{display:flex;flex-direction:column;gap:8px}
+.mop{display:flex;align-items:center;gap:14px;border:1px solid var(--ink);background:var(--bg);padding:11px 14px;min-height:54px;font-size:16px;text-align:left;cursor:pointer;width:100%}
+.mop b{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule);font-size:14px;flex:none}
+.mop.on{background:var(--ink);color:var(--bg)}
+.mop.na{border-color:var(--rule);color:var(--ink2);justify-content:center}
+.mop.na.on{background:var(--ink2);color:var(--bg)}
+.mbb{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--rule);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:6}
+.mbb .btn{width:100%;min-height:52px;font-size:17px}
+.mbb .sm{padding:12px 0}
+.msvv textarea{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid var(--ink);min-height:170px;border-radius:0}
+/* hoja */
+.msh{position:fixed;inset:0;z-index:40}
+.mshb{position:absolute;inset:0;background:rgba(17,24,39,.45)}
+.mshp{position:absolute;left:0;right:0;bottom:0;max-height:78vh;max-height:calc(100svh - 72px);overflow:auto;background:var(--bg);padding:0 16px calc(20px + env(safe-area-inset-bottom))}
+.mshh{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:14px 0 10px;border-bottom:1px solid var(--rule);margin-bottom:6px}
+.mshh b{font:300 22px/1.2 "STK Serif",Georgia,serif}
+.mshh button{border:1px solid var(--ink);background:var(--bg);min-height:40px;padding:0 14px;cursor:pointer}
+.mlist button{display:flex;justify-content:space-between;width:100%;border:0;border-top:1px solid var(--rule);background:none;text-align:left;padding:13px 2px;font-size:16px;min-height:50px;cursor:pointer}
+.mlist .mh{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding:14px 0 4px}
+.mop.on::after{content:"✓";margin-left:auto;font-size:18px;font-weight:600}
+.msvv.nueva .mq1,.msvv.nueva .mops,.msvv.nueva textarea{animation:msl .26s ease-out both}
+@keyframes msl{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.msvv.nueva.atras .mq1,.msvv.nueva.atras .mops,.msvv.nueva.atras textarea{animation-name:msl2}
+@keyframes msl2{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.msvv.nueva *{animation:none!important}}
+.mbb.mlastb{flex-direction:column;align-items:stretch;gap:8px}
+.mlast{margin:0;font-size:13.5px;line-height:1.45;background:var(--jon);color:var(--jonk);padding:10px 12px;text-align:left}
+.mlast b{font-weight:600}
+@media (max-width:1000px){.cr,.ax{grid-template-columns:180px minmax(0,1fr) 100px}}
+</style>
+</head>
+<body>
+<div id="gate" hidden>
+  <div class="gl"><img src="../logo.png" alt="Opteamist" width="94" height="24">
+    <div><p class="k" style="color:var(--ink2)">Leadership for Execution™</p><h1>Evaluaciones 360 y 180</h1><p>Mira cómo ven a cada líder su jefe, sus pares y su equipo, y dale un plan concreto para crecer.</p></div>
+    <p class="sm" style="margin:0;color:var(--ink2)">Demo para Coca-Cola FEMSA · organización y personas ficticias.</p></div>
+  <form class="gr" id="lf" autocomplete="on"><p class="k">Demo</p><h2>Entra al demo</h2><p class="sm" style="margin:0">Con el mismo usuario y contraseña del demo de engagement.</p>
+    <label for="lu">Usuario</label><input id="lu" name="username" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username">
+    <label for="lp">Contraseña</label><input id="lp" name="password" type="password" autocomplete="current-password">
+    <button class="btn" type="submit">Entrar</button><div class="ge" id="le" role="alert"></div></form>
+</div>
+<div id="app" hidden>
+  <div class="mtop" id="mtop"><img src="../logo.png" alt="Opteamist" width="74" height="19"><span class="mtt" id="mtt">360 y 180</span><span class="tag">Demo</span></div>
+  <div class="dstrip"><b>Solo en el demo</b><span>Coca-Cola FEMSA · personas ficticias</span><span style="margin-left:auto"><button class="lnk" data-go="../?cliente=developmind" style="color:var(--jonk)">Ir al demo de engagement</button> · <button class="lnk" data-out style="color:var(--jonk)">Salir</button></span></div>
+  <header class="hd"><img src="../logo.png" alt="Opteamist" width="86" height="22"><div class="hdt"><b>Leadership for Execution™</b><span>Evaluaciones 360 y 180 · Coca-Cola FEMSA</span></div>
+    <nav class="nav" id="nav"><button data-r="inicio">Inicio</button><button data-r="evaluar">Evaluar</button><button data-r="reporte">Reporte</button><button data-r="rh">Vista de RH</button><button data-r="ia">Practicar con IA</button></nav></header>
+  <main id="view"></main>
+  <nav class="mnav" id="mnav" aria-label="Secciones"></nav>
+</div>
+<div class="msh" id="msh" hidden><div class="mshb" data-mx></div><div class="mshp" role="dialog" aria-modal="true"><div class="mshh"><b id="msht"></b><button data-mx>Cerrar</button></div><div id="mshc"></div></div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f1=v=>v==null?"—":(Math.round(v*10)/10).toFixed(1);
+const MQ=matchMedia("(max-width: 820px), (pointer: coarse) and (max-height: 520px)");let PH=MQ.matches;
+const KS="op360:";
+const USERS={"1e0ec11b00dabde968e8e1b9ae3b833f83732deee05f37d95332f7aad70fcc52":"Pilar","e005d579c20c617f2399d941e9d9eac1e745d505291b723008fc27bdc43e54c4":"Enrique"};
+const sha=async s=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
+let SES=null;try{SES=JSON.parse(sessionStorage.getItem(KS+"ses")||"null")}catch(e){}
+const LS={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(KS+k));return v==null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(KS+k,JSON.stringify(v))}catch(e){}}};
+
+// ===== Datos ficticios =====
+const EV={n:"Mariana Ruiz",c:"Mariana",p:"Gerente de Ventas Autoservicio",a:"Comercial · Monterrey"};
+const COMP=[
+ {n:"Da dirección",b:["Explica con claridad qué resultados espera y por qué importan.","Ayuda al equipo a priorizar cuando todo parece urgente.","Conecta el trabajo del equipo con la estrategia de la empresa."]},
+ {n:"Desarrolla a su gente",b:["Da retroalimentación concreta y a tiempo.","Conversa con cada persona sobre su crecimiento.","Reconoce el buen trabajo de forma específica."]},
+ {n:"Colabora entre áreas",b:["Busca acuerdos con otras áreas antes de escalar.","Comparte la información que otros necesitan.","Cumple los compromisos que hace con otras áreas."]},
+ {n:"Ejecuta con disciplina",b:["Da seguimiento a lo acordado hasta cerrarlo.","Detecta riesgos a tiempo y propone cómo resolverlos.","Usa datos para decidir."]},
+ {n:"Inspira confianza",b:["Actúa en congruencia con lo que dice.","Escucha antes de decidir.","Admite sus errores y aprende de ellos."]},
+ {n:"Impulsa el cambio",b:["Explica el porqué de los cambios.","Anima al equipo a proponer mejoras.","Se adapta rápido cuando cambian las condiciones."]}];
+const SELF_Q=["Explico con claridad qué resultados espero y por qué importan.","Ayudo al equipo a priorizar cuando todo parece urgente.","Conecto el trabajo del equipo con la estrategia de la empresa.","Doy retroalimentación concreta y a tiempo.","Converso con cada persona sobre su crecimiento.","Reconozco el buen trabajo de forma específica.","Busco acuerdos con otras áreas antes de escalar.","Comparto la información que otros necesitan.","Cumplo los compromisos que hago con otras áreas.","Doy seguimiento a lo acordado hasta cerrarlo.","Detecto riesgos a tiempo y propongo cómo resolverlos.","Uso datos para decidir.","Actúo en congruencia con lo que digo.","Escucho antes de decidir.","Admito mis errores y aprendo de ellos.","Explico el porqué de los cambios.","Animo al equipo a proponer mejoras.","Me adapto rápido cuando cambian las condiciones."];
+const G=[{k:"auto",n:"Autoevaluación",s:"Tú",c:"var(--gA)",r:1,i:1},{k:"jefe",n:"Jefe",s:"Jefe",c:"var(--gJ)",r:1,i:1},{k:"par",n:"Pares",s:"Pares",c:"var(--gP)",r:5,i:6},{k:"col",n:"Colaboradores",s:"Colab.",c:"var(--gC)",r:8,i:9}];
+// promedio por conducta: [autoevaluación, jefe, pares, colaboradores], escala de 1 a 5
+const S=[[4,4,4.2,4.4],[4,4,3.8,4.1],[4,5,4.0,3.9],[4,3,3.6,3.0],[5,3,3.4,2.6],[4,4,3.8,3.1],[3,4,4.4,3.9],[3,4,4.2,3.8],[4,5,4.5,4.0],[4,5,4.4,4.5],[4,4,4.0,4.2],[5,5,4.3,4.4],[4,4,4.1,3.7],[4,3,3.5,3.0],[4,4,3.9,3.6],[4,4,3.9,3.5],[3,4,3.7,3.4],[4,4,4.0,3.8]];
+const SCALE=["Casi nunca","Pocas veces","A veces","Con frecuencia","Casi siempre"];
+const TEMAS={seg:[["Claridad en metas y seguimiento",9,"Dicen que siempre se sabe qué se espera y que da seguimiento puntual a los acuerdos de la semana."],["Resuelve rápido con otras áreas",6,"Sus pares valoran que busca acuerdos con Logística y Finanzas sin escalar cada tema."],["Está en campo con el equipo",4,"Acompaña las visitas a tiendas cuando hay problemas de ejecución."]],
+ mas:[["Conversaciones sobre crecimiento",7,"Piden espacios uno a uno para hablar de su desarrollo, no solo de la meta del mes."],["Escuchar antes de decidir",5,"En las juntas, las decisiones llegan tomadas y hay poco espacio para proponer."],["Reconocer los logros del equipo",4,"Los logros se comentan en general, pocas veces de forma específica."]]};
+const AREAS=["Ventas Autoservicio","Ventas Canal Tradicional","Manufactura","Logística","Calidad y Sustentabilidad","Servicio a Equipos de Frío"];
+const HM=[[4.2,4.0,4.1,4.3,4.0,3.9],[3.2,3.4,3.6,3.3,3.8,3.5],[4.1,3.8,3.6,3.7,4.0,3.9],[4.4,4.1,4.3,4.2,4.1,4.0],[3.7,3.8,3.9,3.6,4.1,3.8],[3.6,3.5,3.4,3.6,3.9,3.7]];
+const AV=[[4,52,46],[5,64,55],[5,70,62],[4,48,40],[3,40,36],[3,38,29]];
+const LID=[["Mariana Ruiz","Ventas Autoservicio","ok"],["Jorge Treviño","Ventas Canal Tradicional","ok"],["Ana Lucía Garza","Manufactura","ok"],["Ricardo Salinas","Logística","wa","Pares: 2 de 6"],["Paola Medina","Calidad y Sustentabilidad","ok"],["Héctor Villarreal","Servicio a Equipos de Frío","wa","Colaboradores: 2 de 7"],["Daniela Cantú","Ventas Autoservicio","ok"],["Luis Fernando Elizondo","Manufactura","wa","Autoevaluación pendiente"]];
+const ACC={4:[["Uno a uno de quince minutos","Cada quince días, con cada persona del equipo: cómo va, qué le estorba y qué quiere aprender."],["Conversación de crecimiento, aparte de la meta","Treinta minutos cada seis meses solo para hablar de lo que sigue para cada quien."],["Un reto a la medida","Elegir con cada persona un proyecto del trimestre que la haga crecer, y revisarlo a mitad del camino."]],
+ 13:[["Preguntar antes de proponer","En las juntas semanales, pedir dos o tres ideas del equipo antes de dar la propia."],["Decisiones con su porqué","Cuando una decisión ya está tomada, decirlo así y explicar qué se consideró."],["Ronda de cierre","Terminar cada junta preguntando qué no se dijo y que convenía decir."]]};
+const ENG={area:"Ventas Autoservicio",conv:[32,51],rec:[41,50],idx:[63,74],sup:70,ago:53};
+
+// ===== Cálculos =====
+const GV=()=>LS.get("v180",false);
+const others=(row,m180)=>m180?row[1]:(row[1]*G[1].r+row[2]*G[2].r+row[3]*G[3].r)/(G[1].r+G[2].r+G[3].r);
+const comp=(ci,gi)=>{const r=[0,1,2].map(j=>S[ci*3+j][gi]);return r.reduce((a,b)=>a+b,0)/3};
+const compO=(ci,m)=>[0,1,2].map(j=>others(S[ci*3+j],m)).reduce((a,b)=>a+b,0)/3;
+const gapTag=(self,oth)=>self-oth>=.6?'<span class="gap ciego">Punto ciego</span>':oth-self>=.6?'<span class="gap oculta">Lo ven más que tú</span>':"";
+const x=v=>((v-1)/4*100).toFixed(1)+"%";
+
+// ===== Pantallas =====
+const NAVI={inicio:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+ evaluar:'<svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9l2 2 4-4M8 15h8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+ reporte:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>',
+ rh:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" fill="currentColor"/><rect x="13" y="3" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="13" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="13" width="8" height="8" fill="currentColor" opacity=".4"/></svg>',
+ ia:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'};
+const RT=[["inicio","Inicio"],["evaluar","Evaluar"],["reporte","Reporte"],["rh","RH"],["ia","IA"]];
+$("#mnav").innerHTML=RT.map(([k,l])=>`<button data-r="${k}">${NAVI[k]}<span>${l}</span></button>`).join("");
+let R="inicio",SUB="resumen";
+function legend(m){return`<div class="lg">${(m?G.slice(0,2):G).map(g=>`<span><i class="${g.k==="auto"?"self":""}" style="${g.k==="auto"?"":"background:"+g.c}"></i>${g.n}${g.k!=="auto"&&!m?` (${g.r})`:""}</span>`).join("")}${m?"":'<span><i style="background:var(--ink);border-radius:0;width:4px;height:14px"></i>Promedio de los demás</span>'}</div>`}
+function dots(vals,m){const ys=[22,40,58,76];return(m?[0,1]:[0,1,2,3]).map(gi=>{const g=G[gi];return`<i class="dt${g.k==="auto"?" self":""}" style="left:${x(vals[gi])};top:${ys[gi]}%;${g.k==="auto"?"":"background:"+g.c}" title="${g.n}: ${f1(vals[gi])}"></i>`}).join("")}
+function resumenR(){
+  const m=GV();
+  const C=COMP.map((c,ci)=>({ci,n:c.n,self:comp(ci,0),o:compO(ci,m),g:G.map((g,gi)=>comp(ci,gi))}));
+  const byO=[...C].sort((a,b)=>b.o-a.o);const gapC=[...C].sort((a,b)=>(b.self-b.o)-(a.self-a.o));
+  const top=byO.slice(0,2),low=byO.slice(-2).reverse(),ciego=gapC[0],oculta=gapC[gapC.length-1];
+  const nR=m?1:G.slice(1).reduce((t,g)=>t+g.r,0),nI=m?1:G.slice(1).reduce((t,g)=>t+g.i,0);
+  return`<div class="seg" role="group" aria-label="Tipo de evaluación" style="margin-bottom:14px"><button data-v180="0" aria-pressed="${!m}">360</button><button data-v180="1" aria-pressed="${m}">180</button></div>
+  <p class="note" style="margin:-4px 0 14px">${m?"En 180, la mirada es solo la tuya y la de tu jefe. Sirve para empezar o para puestos con equipos chicos.":"En 360 se suman tus pares y tu equipo. Cada grupo se muestra con 3 respuestas o más; la de tu jefe va aparte porque es una sola persona."}</p>
+  <div class="grid g4 kp"><div class="kpi" style="border-color:var(--gP)"><div class="v">${nR} de ${nI}</div><b>Personas respondieron</b><span>${m?"Tu jefe":"Jefe 1 · pares 5 de 6 · colaboradores 8 de 9"}</span></div>
+  <div class="kpi" style="border-color:var(--acc)"><div class="v">${f1(C.reduce((t,c)=>t+c.o,0)/6)}</div><b>Promedio de los demás</b><span>En una escala de 1 a 5</span></div>
+  <div class="kpi" style="border-color:var(--gA)"><div class="v">${f1(C.reduce((t,c)=>t+c.self,0)/6)}</div><b>Tu autoevaluación</b><span>En la misma escala</span></div>
+  <div class="kpi" style="border-color:var(--mau)"><div class="v">${C.filter(c=>c.self-c.o>=.6).length}</div><b>${C.filter(c=>c.self-c.o>=.6).length===1?"Punto ciego":"Puntos ciegos"}</b><span>Te ves 0.6 o más arriba que los demás</span></div></div>
+  <div class="grid g2 blk" style="margin-top:20px"><div class="card" style="border-color:var(--reef)"><p class="k">Lo que más te reconocen</p><h3>${top.map(t=>esc(t.n)).join(" y ")}</h3><p>${top.map(t=>`${esc(t.n)}: ${f1(t.o)}`).join(" · ")}</p></div>
+  <div class="card" style="border-color:var(--mau)"><p class="k">Dónde enfocarte</p><h3>${low.map(t=>esc(t.n)).join(" y ")}</h3><p>${low.map(t=>`${esc(t.n)}: ${f1(t.o)}`).join(" · ")}</p></div>
+  ${ciego.self-ciego.o>=.6?`<div class="card" style="border-color:var(--mau);background:#fbf3ff"><p class="k">Punto ciego</p><h3>${esc(ciego.n)}</h3><p>Te das ${f1(ciego.self)} y los demás te ven en ${f1(ciego.o)}. Es la conversación más valiosa de este reporte.</p></div>`:""}
+  ${oculta.o-oculta.self>=.6?`<div class="card" style="border-color:var(--reef);background:#f3fbef"><p class="k">Lo ven más que tú</p><h3>${esc(oculta.n)}</h3><p>Te das ${f1(oculta.self)} y los demás te ven en ${f1(oculta.o)}. Es una fortaleza que puedes usar más.</p></div>`:""}</div>
+  <div class="blk"><h2>Cómo te ven, por competencia</h2>${legend(m)}
+  <div class="ax"><span></span><div><span>1 · ${SCALE[0]}</span><span>3</span><span>5 · ${SCALE[4]}</span></div><span></span></div>
+  ${C.map(c=>`<div class="cr"><div class="crn"><b>${esc(c.n)}</b><span>${m?"Tú y tu jefe":"Tú, tu jefe, pares y colaboradores"}</span></div><div class="trk">${dots(c.g,m)}${m?"":`<i class="dt o" style="left:${x(c.o)}" title="Promedio de los demás: ${f1(c.o)}"></i>`}</div><div class="crv"><b>${f1(c.o)}</b>${m?"tu jefe":"los demás"} · tú ${f1(c.self)}<br>${gapTag(c.self,c.o)}</div></div>`).join("")}
+  <p class="note">Escala de frecuencia: 1, ${SCALE[0].toLowerCase()} · 5, ${SCALE[4].toLowerCase()}. «Punto ciego» marca una diferencia de 0.6 o más entre cómo te ves y cómo te ven.</p></div>`;
+}
+function conductasR(){
+  const m=GV();
+  if(PH)return COMP.map((c,ci)=>`<h2 style="font-size:21px;margin:18px 0 2px">${esc(c.n)}</h2>${c.b.map((b,j)=>{const row=S[ci*3+j],o=others(row,m);
+    return`<div class="mcd"><b>${esc(b)}</b><div class="vals">${(m?[0,1]:[0,1,2,3]).map(gi=>`<span class="${gi>0&&row[gi]<=3.2?"lo":gi>0&&row[gi]>=4.3?"hi":""}"><em>${f1(row[gi])}</em>${G[gi].s}</span>`).join("")}</div>${gapTag(row[0],o)}</div>`}).join("")}`).join("")+'<p class="note">Lila: 3.2 o menos. Verde: 4.3 o más.</p>';
+  const gs=m?[0,1]:[0,1,2,3];
+  return`<table class="cd"><thead><tr><th>Conducta</th>${gs.map(gi=>`<th>${G[gi].n}</th>`).join("")}${m?"":"<th>Los demás</th>"}<th></th></tr></thead><tbody>${COMP.map((c,ci)=>`<tr class="cg"><td colspan="${gs.length+(m?2:3)}">${esc(c.n)}</td></tr>`+c.b.map((b,j)=>{const row=S[ci*3+j],o=others(row,m);return`<tr><td>${esc(b)}</td>${gs.map(gi=>`<td class="${gi>0&&row[gi]<=3.2?"lo":gi>0&&row[gi]>=4.3?"hi":""}">${f1(row[gi])}</td>`).join("")}${m?"":`<td><b>${f1(o)}</b></td>`}<td>${gapTag(row[0],o)}</td></tr>`}).join("")).join("")}</tbody></table><p class="note">Lila: 3.2 o menos. Verde: 4.3 o más. Pares y colaboradores se muestran porque cada grupo tiene 3 respuestas o más.</p>`;
+}
+function comentariosR(){
+  const t=(L,c)=>L.map(([n,k,s])=>`<div class="tm"><span class="tn">${k} de 13 personas</span><b>${esc(n)}</b><p>${esc(s)}</p><div class="bar"><i style="width:${100*k/13}%;background:${c}"></i></div></div>`).join("");
+  return`<p class="lead">13 personas escribieron algo. Así se agrupa lo que dicen: cada tema con una frase que lo resume, nunca el texto de alguien en particular.</p>
+  <div class="grid g2"><div><h2 style="font-size:22px">Que siga haciendo</h2>${t(TEMAS.seg,"var(--reef)")}</div><div><h2 style="font-size:22px">Que haga más o distinto</h2>${t(TEMAS.mas,"var(--mau)")}</div></div>
+  <p class="note">Aparecen temas que mencionan 3 personas o más. En la plataforma, la clasificación y el resumen los hace inteligencia artificial y los revisa Opteamist.</p>`;
+}
+function planR(){
+  const P=LS.get("plan",[]);
+  const foc=[4,13].map(i=>({i,b:COMP[Math.floor(i/3)].b[i%3],c:COMP[Math.floor(i/3)].n,o:others(S[i],false),self:S[i][0]}));
+  return`<p class="lead">Dos conductas para los próximos tres meses: las que más se separan entre cómo te ves y cómo te ven, y que más pesan en tu equipo.</p>
+  ${foc.map(f=>`<div class="blk" style="margin-top:16px"><p class="k">${esc(f.c)}</p><h2>${esc(f.b)}</h2><p class="note" style="margin:2px 0 6px">Tú ${f1(f.self)} · los demás ${f1(f.o)} · tus colaboradores ${f1(S[f.i][3])}</p>
+  ${ACC[f.i].map((a,k)=>{const id=f.i+"-"+k,on=P.includes(id);return`<div class="ac"><div><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div><button class="btn ${on?"":"sec"}" data-pl="${id}">${on?"En mi plan ✓":"Agregar a mi plan"}</button></div>`}).join("")}</div>`).join("")}
+  <div class="xr"><h3>Lo mismo dice la encuesta de engagement de su área</h3><p style="margin:0">En ${esc(ENG.area)}, con el demo de engagement de Coca-Cola FEMSA:</p><ul><li>Conversación de avance: ${ENG.conv[0]}% favorable, contra ${ENG.conv[1]}% de la empresa.</li><li>Reconocimiento: ${ENG.rec[0]}%, contra ${ENG.rec[1]}%.</li><li>Energía en riesgo: el ${ENG.ago}% dijo haber sentido cansancio o desánimo en sus últimas semanas.</li></ul><p class="note" style="margin:8px 0 0">El 360 dice qué conducta mover y la encuesta confirma que su equipo lo está resintiendo. Las dos miradas en una misma plataforma.</p></div>`;
+}
+function reporteV(){
+  const S2=[["resumen","Resumen"],["conductas","Conductas"],["comentarios","Comentarios"],["plan","Mi plan"]];
+  const body={resumen:resumenR,conductas:conductasR,comentarios:comentariosR,plan:planR}[SUB]();
+  return`<p class="k">Reporte 360 · ejemplo</p><h1 class="h1">${esc(EV.n)}</h1><p class="lead" style="margin-bottom:0">${esc(EV.p)} · ${esc(EV.a)}</p>
+  <div class="sub" role="tablist">${S2.map(([k,l])=>`<button role="tab" data-sub="${k}" aria-selected="${SUB===k}">${l}</button>`).join("")}</div>${body}`;
+}
+function inicioV(){
+  const n=(SES&&SES.n)||"";
+  const C=[["evaluar","Quien evalúa","Responder una evaluación","Cada persona recibe una liga para evaluar a un líder: su jefe, sus pares, su equipo y él mismo. Desde el celular o la computadora, en unos 8 minutos.","Abrir la evaluación"],
+   ["reporte","Quien es evaluado","Ver un reporte 360","Cómo lo ven, sus puntos ciegos, lo que más le reconocen, los comentarios agrupados y un plan con acciones concretas.","Ver el reporte"],
+   ["rh","Recursos Humanos","Seguir el proceso","El avance de cada evaluación, las competencias por área y dónde se repiten las brechas.","Ver la vista de RH"],
+   ["ia","Para entrenar y evaluar","Practicar con casos","Un asistente de inteligencia artificial plantea un caso del día a día y da retroalimentación según las competencias. Te mostramos cómo funcionaría.","Ver cómo funciona"]];
+  return`<p class="k">Leadership for Execution™</p><h1 class="h1">${n?`Hola, ${esc(n)}. `:""}Demo para Coca-Cola FEMSA.</h1>
+  <p class="lead">Evaluaciones 360 y 180 sobre seis competencias de liderazgo, con las mismas piezas que la plataforma de engagement: ligas personales, candados de confidencialidad, reportes y planes. Las personas son ficticias.</p>
+  <div class="grid g2">${C.map(([r,k,t,d,b])=>`<div class="card"><p class="k">${k}</p><h3>${t}</h3><p>${d}</p><div class="acts"><button class="btn" data-r="${r}">${b}</button></div></div>`).join("")}</div>
+  <div class="blk"><h2>Las seis competencias</h2><div class="grid g3" style="margin-top:10px">${COMP.map(c=>`<div style="border-top:1px solid var(--ink);padding-top:8px"><b>${esc(c.n)}</b><p class="note" style="margin:4px 0 0">${c.b.map(esc).join(" ")}</p></div>`).join("")}</div>
+  <p class="note">Es un modelo de ejemplo. En la plataforma, las competencias y sus conductas se ajustan al modelo de liderazgo de cada empresa.</p></div>`;
+}
+function rhV(){
+  const tot=AV.reduce((a,r)=>[a[0]+r[0],a[1]+r[1],a[2]+r[2]],[0,0,0]);
+  const ready=LID.filter(l=>l[2]==="ok").length;
+  let hm;
+  if(PH){const ci=LS.get("rhc",1);hm=`<label class="sm" for="rhc">Competencia</label><select class="msel" id="rhc">${COMP.map((c,i)=>`<option value="${i}"${i===ci?" selected":""}>${esc(c.n)}</option>`).join("")}</select><div class="bars" style="margin-top:8px">${AREAS.map((a,j)=>({a,v:HM[ci][j]})).sort((p,q)=>q.v-p.v).map(r=>`<div class="r"><span>${esc(r.a)}</span><div class="b"><i style="width:${(r.v-1)/4*100}%;background:${band(r.v)}"></i></div><b>${f1(r.v)}</b></div>`).join("")}</div>`}
+  else hm=`<div class="scroll"><table class="hm"><thead><tr><th>Competencia</th>${AREAS.map(a=>`<th>${esc(a)}</th>`).join("")}</tr></thead><tbody>${COMP.map((c,i)=>`<tr><td>${esc(c.n)}</td>${HM[i].map(v=>`<td style="background:${band(v)}">${f1(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return`<p class="k">Vista de Recursos Humanos · ejemplo</p><h1 class="h1">Evaluación 360 de gerentes 2027</h1><p class="lead">24 líderes de seis áreas. La ventana está abierta y cierra en ocho días.</p>
+  <div class="grid g4 kp"><div class="kpi" style="border-color:var(--acc)"><div class="v">${tot[0]}</div><b>Líderes en el proceso</b><span>Gerentes y jefes</span></div><div class="kpi" style="border-color:var(--reef)"><div class="v">${Math.round(100*tot[2]/tot[1])}%</div><b>Evaluaciones respondidas</b><span>${tot[2]} de ${tot[1]}</span></div><div class="kpi" style="border-color:var(--gA)"><div class="v">19</div><b>Reportes listos</b><span>Con 3 respuestas o más por grupo</span></div><div class="kpi" style="border-color:var(--mau)"><div class="v">15</div><b>Puntos ciegos en Desarrolla a su gente</b><span>De 19 reportes listos</span></div></div>
+  <div class="blk"><h2>Avance por área</h2><div class="bars">${AREAS.map((a,j)=>{const p=Math.round(100*AV[j][2]/AV[j][1]);return`<div class="r"><span>${esc(a)} <span class="sm">· ${AV[j][0]} líderes</span></span><div class="b"><i style="width:${p}%"></i></div><b>${p}%</b></div>`}).join("")}</div></div>
+  <div class="blk"><h2>Competencias por área</h2><p class="note" style="margin-top:0">Promedio de lo que dicen jefes, pares y colaboradores de los líderes de cada área, de 1 a 5.</p>${hm}<p class="note">Desarrolla a su gente sale abajo en casi todas las áreas. Es una buena candidata para un programa común, en lugar de 24 planes sueltos.</p></div>
+  <div class="blk"><h2>Líderes</h2>${LID.map(l=>`<div class="lt"><b>${esc(l[0])}</b><span>${esc(l[1])}</span><span class="st ${l[2]}">${l[2]==="ok"?"Reporte listo":esc(l[3])}</span></div>`).join("")}<p class="note">Recursos Humanos ve el avance de cada quien, pero no quién respondió qué. Los recordatorios llegan solo a quien falta.</p></div>`;
+}
+const band=v=>v>=4.2?"var(--h1)":v>=3.9?"var(--h2)":v>=3.6?"var(--h3)":v>=3.4?"var(--h4)":"var(--h5)";
+function iaV(){
+  return`<p class="k">Practicar con casos · cómo funcionaría</p><h1 class="h1">Un asistente de IA para entrenar y para evaluar</h1>
+  <p class="lead">El líder recibe un caso de su día a día, escribe qué haría y qué diría, y el asistente le da retroalimentación según las conductas del modelo. Puede repetirlo las veces que quiera.</p>
+  <div class="flow"><div><b>1</b><strong>El caso</strong><p class="note" style="margin:4px 0 0">Una situación realista, ligada a una competencia. Se escribe a la medida de cada empresa.</p></div><div><b>2</b><strong>Su respuesta</strong><p class="note" style="margin:4px 0 0">Escribe o dicta qué haría y qué diría, como si estuviera ahí.</p></div><div><b>3</b><strong>La retroalimentación</strong><p class="note" style="margin:4px 0 0">Qué funcionó, qué probar y qué conducta practicó, con una versión mejorada para comparar.</p></div></div>
+  <div class="chat"><div class="hdr"><b>Caso · Desarrolla a su gente</b><span class="tag">Ejemplo, todavía sin conexión</span></div>
+  <div class="msg"><small>El caso</small>Lunes, 8:30. Ventas Autoservicio cerró el mes 6% abajo de la meta de cobertura. Luis, tu mejor ejecutivo, llega tarde a la junta y dice: «da igual, las metas cambian cada semana». Tienes quince minutos con él después de la junta. ¿Qué le dices?</div>
+  <div class="msg"><small>La respuesta del líder</small>Le diría que entiendo que esté frustrado, pero que la meta es la meta y necesito que llegue a tiempo. Le pediría un plan para recuperar la cobertura esta semana.</div>
+  <div class="msg ia"><small>La retroalimentación del asistente</small><b>Lo que funcionó:</b> reconoces su frustración y pides algo concreto.<ul><li><b>Lo que puedes probar:</b> antes de pedir el plan, pregúntale qué está pasando. Su comentario dice que siente que las metas cambian sin explicación, y eso no se resuelve con un plan.</li><li><b>Conducta que practicaste:</b> «Da retroalimentación concreta y a tiempo», bien. Te faltó «Conversa con cada persona sobre su crecimiento»: es tu mejor ejecutivo y no hablaste de él.</li><li><b>Una versión para comparar:</b> «Luis, me importa lo que dijiste. ¿Qué está pasando con las metas que te hace sentir así? Y quiero entender cómo estás tú.»</li></ul></div>
+  <div class="inp"><textarea disabled placeholder="Aquí escribirá el líder su respuesta. Disponible en la siguiente fase."></textarea><button class="btn" disabled>Enviar</button></div></div>
+  <div class="grid g2 blk"><div class="card" style="border-color:var(--reef)"><p class="k">Para entrenar</p><h3>Práctica privada</h3><p>Cada líder practica cuantas veces quiera entre sesiones. Nadie ve sus intentos, solo él.</p></div><div class="card" style="border-color:var(--acc)"><p class="k">Para evaluar</p><h3>Mismo caso, misma vara</h3><p>Todos responden el mismo caso con una rúbrica fija. Una persona de Opteamist revisa antes de que cuente en una evaluación.</p></div></div>
+  <p class="note">En la siguiente fase, el asistente se conecta a la API de Claude desde el servidor de la plataforma, para que la llave nunca quede en la página. Los casos y la rúbrica se escriben con cada empresa.</p>`;
+}
+// ===== Encuesta =====
+let SV=LS.get("sv",{rel:"par",step:0,a:{},done:false});
+const svSave=()=>LS.set("sv",SV);
+const REL={auto:"Autoevaluación",jefe:"Jefe",par:"Par",col:"Colaborador"};
+const qOf=i=>SV.rel==="auto"?SELF_Q[i]:COMP[Math.floor(i/3)].b[i%3].replace(/^([A-ZÁÉÍÓÚ])/,c=>c);
+const OPEN=()=>SV.rel==="auto"?[["o1","¿Qué deberías seguir haciendo?"],["o2","¿Qué te ayudaría a ser más efectivo como líder?"]]:[["o1",`¿Qué debería seguir haciendo ${EV.c}?`],["o2",`¿Qué le ayudaría a ${EV.c} a ser más efectiva como líder?`]];
+function svIntro(){return`<p class="k">Evaluación 360 · liga personal</p><h1 class="h1">${SV.rel==="auto"?"Tu autoevaluación":`Evalúas a ${esc(EV.n)}`}</h1><p class="lead" style="margin-bottom:6px">${esc(EV.p)} · ${esc(EV.a)}</p>
+  <div class="rel"><span class="sm">Solo en el demo · ¿cómo la evalúas?</span>${Object.entries(REL).map(([k,l])=>`<button class="ch${SV.rel===k?" on":""}" data-rel="${k}">${l}</button>`).join("")}</div>
+  <div class="cf">${SV.rel==="jefe"?`Como jefe, tu evaluación se muestra aparte, porque eres una sola persona. ${esc(EV.c)} sabrá que es tuya.`:SV.rel==="auto"?"Tu autoevaluación se compara con lo que dicen los demás. Responde como te ves hoy, no como te gustaría verte.":`Es confidencial. ${esc(EV.c)} ve el promedio de su grupo de ${SV.rel==="par"?"pares":"colaboradores"} solo si responden 3 personas o más, nunca tu respuesta.`}</div>
+  <p style="font-size:16px">18 frases sobre conductas que se ven en el día a día y 2 preguntas abiertas. Toma unos 8 minutos. Para cada frase, elige qué tan seguido lo ${SV.rel==="auto"?"haces":"hace"}. Si no lo has podido observar, también se vale decirlo.</p>`}
+function svPC(){
+  if(SV.done)return`<p class="k">Evaluación 360</p><h1 class="h1">¡Gracias!</h1><p class="lead">Tu evaluación quedó registrada. ${SV.rel==="auto"?"Cuando estén las demás, verás tu reporte.":`${esc(EV.c)} recibirá su reporte cuando respondan todos.`}</p><button class="btn sec" data-svr>Volver a empezar (solo en el demo)</button>`;
+  if(SV.step===0)return`<div class="svw">${svIntro()}<button class="btn" data-svgo="1">Empezar</button></div>`;
+  const N=COMP.length+1;
+  if(SV.step<=COMP.length){const ci=SV.step-1,c=COMP[ci],miss=[0,1,2].filter(j=>SV.a["b"+(ci*3+j)]==null).length;
+    return`<div class="svw"><div class="prog"><i style="width:${100*(SV.step-1)/N}%"></i></div><p class="sm">Paso ${SV.step} de ${N} · ${REL[SV.rel]}</p><h1 class="h1" style="font-size:32px">${esc(c.n)}</h1><p class="note" style="margin:0 0 8px">¿Qué tan seguido ${SV.rel==="auto"?"lo haces":`lo hace ${esc(EV.c)}`}?</p>
+    ${[0,1,2].map(j=>{const i=ci*3+j,v=SV.a["b"+i];return`<div class="bh"><p>${esc(qOf(i))}</p><div class="sc">${SCALE.map((l,k)=>`<button class="${v===k+1?"on":""}" data-sc="b${i}:${k+1}"><b>${k+1}</b>${l}</button>`).join("")}<button class="na${v===0?" on":""}" data-sc="b${i}:0">No lo he podido observar</button></div></div>`}).join("")}
+    <div class="svn"><button class="btn sec" data-svgo="-1">Atrás</button><span class="sm" style="align-self:center">${miss?`Te ${miss===1?"falta 1":`faltan ${miss}`}`:""}</span><button class="btn" data-svgo="1"${miss?" disabled":""}>Siguiente</button></div></div>`}
+  const O=OPEN(),miss=O.filter(([id])=>!(SV.a[id]||"").trim()).length;
+  return`<div class="svw"><div class="prog"><i style="width:${100*(N-1)/N}%"></i></div><p class="sm">Paso ${N} de ${N}</p><h1 class="h1" style="font-size:32px">Para cerrar</h1>${O.map(([id,q])=>`<div class="bh"><p>${esc(q)}</p><textarea data-o="${id}" maxlength="1200">${esc(SV.a[id]||"")}</textarea></div>`).join("")}
+  <div class="cf">${esc(EV.c)} verá los temas que se repiten en 3 personas o más, con una frase que los resume. Nunca tu texto.</div>
+  <p class="mlast" style="margin:16px 0 0"><b>Último paso.</b> Al enviar, tus respuestas quedan registradas y ya no podrás cambiarlas. Si quieres revisar algo, regresa con «Atrás».</p><div class="svn"><button class="btn sec" data-svgo="-1">Atrás</button><button class="btn" data-svgo="1"${miss?" disabled":""} id="svend">Enviar mi evaluación</button></div></div>`;
+}
+function mScreens(){const L=[];for(let i=0;i<18;i++)L.push({k:"b",i});OPEN().forEach(([id,q])=>L.push({k:"o",id,q}));return L}
+const mOk=sc=>sc.k==="b"?SV.a["b"+sc.i]!=null:(SV.a[sc.id]||"").trim().length>1;
+function svPH(){
+  if(SV.done||SV.step===0)return`<div class="msvv"><div class="msvt"><img src="../logo.png" alt="Opteamist" width="74" height="19" style="height:18px;width:auto"><button class="mx" data-mmenu>Demo</button></div><div style="padding-top:12px">${SV.done?svPC():svIntro()}</div>${SV.done?"":`<div class="mbb"><button class="btn" data-mstart>${SV.ms?"Seguir donde me quedé":"Empezar"}</button></div>`}</div>`;
+  const L=mScreens(),i=Math.min(SV.ms||0,L.length-1),sc=L[i],ok=mOk(sc),last=i===L.length-1;
+  let body;
+  if(sc.k==="b"){const v=SV.a["b"+sc.i];body=`<p class="sm" style="margin:12px 0 4px">${esc(COMP[Math.floor(sc.i/3)].n)} · ¿qué tan seguido ${SV.rel==="auto"?"lo haces":"lo hace "+esc(EV.c)}?</p><h1 class="mq1">${esc(qOf(sc.i))}</h1><div class="mops">${SCALE.map((l,k)=>`<button class="mop${v===k+1?" on":""}" data-msc="${k+1}"><b>${k+1}</b>${l}</button>`).join("")}<button class="mop na${v===0?" on":""}" data-msc="0">No lo he podido observar</button></div>`}
+  else body=`<p class="sm" style="margin:12px 0 4px">Para cerrar</p><h1 class="mq1">${esc(sc.q)}</h1><textarea data-o="${sc.id}" maxlength="1200" placeholder="Escribe aquí, tan breve como quieras">${esc(SV.a[sc.id]||"")}</textarea><p class="sm">${esc(EV.c)} verá los temas que se repiten en 3 personas o más, nunca tu texto.</p>`;
+  const nueva=i!==mLast;mLast=i;
+  return`<div class="msvv${nueva?" nueva"+(mDir<0?" atras":""):""}"><div class="msvt"><button class="mbk" data-mprev aria-label="Atrás">‹</button><div class="mpr"><i style="width:${Math.round(100*i/L.length)}%"></i></div><span class="mct">${i+1} de ${L.length}</span><button class="mx" data-mmenu>Demo</button></div>${body}
+  <div class="mbb${last?" mlastb":""}">${last?'<p class="mlast"><b>Último paso.</b> Al enviar, tus respuestas quedan registradas y ya no podrás cambiarlas. Si quieres revisar algo, regresa con la flecha.</p>':""}${sc.k==="b"&&(!ok||mAuto)?`<span class="sm">${mAuto?"✓ Respuesta guardada":"Toca una opción para seguir"}</span>`:`<button class="btn" data-mnext${ok?"":" disabled"}>${last?"Enviar mi evaluación":"Siguiente"}</button>`}</div></div>`;
+}
+let mT=null,mLast=-1,mAuto=false,mDir=1;
+function mGo(d){mDir=d;mAuto=false;const L=mScreens(),i=(SV.ms||0)+d;if(i<0)SV.step=0;else if(i>=L.length)SV.done=true;else SV.ms=i;svSave();render();scrollTo(0,0)}
+
+// ===== Navegación =====
+function render(){
+  document.body.classList.toggle("m",PH);
+  const svp=R==="evaluar";document.body.classList.toggle("msv",PH&&svp);
+  $("#mtop").hidden=PH&&svp;$("#mnav").hidden=PH&&svp;
+  document.querySelectorAll("[data-r]").forEach(b=>{if(b.closest("#nav,#mnav"))b.setAttribute("aria-current",b.dataset.r===R)});
+  $("#mtt").textContent={inicio:"360 y 180",evaluar:"Evaluación",reporte:"Reporte 360",rh:"Vista de RH",ia:"Practicar con IA"}[R];
+  const v=$("#view");
+  v.innerHTML=R==="inicio"?inicioV():R==="reporte"?reporteV():R==="rh"?rhV():R==="ia"?iaV():(PH?svPH():svPC());
+  v.style.padding=PH&&svp?"0":"";
+}
+function route(){const h=location.hash.slice(1);if(!SES){$("#gate").hidden=false;$("#app").hidden=true;document.body.classList.toggle("m",PH);return}
+  $("#gate").hidden=true;$("#app").hidden=false;const[r,s]=h.split("/");R=["inicio","evaluar","reporte","rh","ia"].includes(r)?r:"inicio";if(R==="reporte"&&s)SUB=s;render()}
+const go=(r,s)=>{const h=r+(s?"/"+s:"");if(location.hash.slice(1)===h)route();else location.hash=h;scrollTo(0,0)};
+addEventListener("hashchange",route);
+const mApply=()=>{PH=MQ.matches;route()};MQ.addEventListener?MQ.addEventListener("change",mApply):MQ.addListener(mApply);
+const sheet=(t,h)=>{$("#msht").textContent=t;$("#mshc").innerHTML=h;$("#msh").hidden=false};
+const closeSheet=()=>{$("#msh").hidden=true;$("#mshc").innerHTML=""};
+$("#lf").addEventListener("submit",async e=>{e.preventDefault();const u=$("#lu").value.trim().toLowerCase(),p=$("#lp").value;
+  if(!u||!p){$("#le").textContent="Escribe tu usuario y tu contraseña.";return}
+  let h="";try{h=await sha(u+":"+p)}catch(err){$("#le").textContent="Este navegador no permite entrar. Prueba con otro.";return}
+  const n=USERS[h];if(n===undefined){$("#le").textContent="El usuario o la contraseña no coinciden.";$("#lp").value="";return}
+  SES={n};try{sessionStorage.setItem(KS+"ses",JSON.stringify(SES))}catch(err){}$("#lp").value="";go("inicio")});
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest("[data-mx]")){closeSheet();return}
+  const r=t.closest("[data-r]");if(r){closeSheet();go(r.dataset.r);return}
+  const g=t.closest("[data-go]");if(g){location.href=g.dataset.go;return}
+  if(t.closest("[data-out]")){SES=null;try{sessionStorage.removeItem(KS+"ses")}catch(err){}closeSheet();history.replaceState(null,"",location.pathname);route();return}
+  const sb=t.closest("[data-sub]");if(sb){SUB=sb.dataset.sub;history.replaceState(null,"","#reporte/"+SUB);render();return}
+  const vv=t.closest("[data-v180]");if(vv){LS.set("v180",vv.dataset.v180==="1");render();return}
+  const pl=t.closest("[data-pl]");if(pl){const P=LS.get("plan",[]),id=pl.dataset.pl;LS.set("plan",P.includes(id)?P.filter(x=>x!==id):[...P,id]);render();return}
+  const rl=t.closest("[data-rel]");if(rl){SV.rel=rl.dataset.rel;svSave();render();return}
+  const sc=t.closest("[data-sc]");if(sc){const[k,v]=sc.dataset.sc.split(":");SV.a[k]=+v;svSave();render();return}
+  const sg=t.closest("[data-svgo]");if(sg&&!sg.disabled){const d=+sg.dataset.svgo;if(d>0&&SV.step===COMP.length+1)SV.done=true;else SV.step=Math.max(0,SV.step+d);if(SV.step>0)SV.ms=Math.min(18,(SV.step-1)*3);svSave();render();scrollTo(0,0);return}
+  if(t.closest("[data-svr]")){SV={rel:SV.rel,step:0,a:{},done:false};svSave();closeSheet();render();return}
+  if(t.closest("[data-mstart]")){SV.step=Math.max(1,SV.step);SV.ms=SV.ms||0;svSave();render();return}
+  const ms=t.closest("[data-msc]");if(ms){const sc2=mScreens()[SV.ms||0];SV.a["b"+sc2.i]=+ms.dataset.msc;mAuto=true;svSave();render();clearTimeout(mT);mT=setTimeout(()=>mGo(1),650);return}
+  const nx=t.closest("[data-mnext]");if(nx){if(!nx.disabled)mGo(1);return}
+  if(t.closest("[data-mprev]")){clearTimeout(mT);mGo(-1);return}
+  if(t.closest("[data-mmenu]")){sheet("Solo en el demo",`<p class="note">Así responde una persona desde su teléfono: una frase por pantalla y botones grandes. Tus respuestas se quedan en este navegador.</p><div class="mlist"><div class="mh">Evalúas como</div>${Object.entries(REL).map(([k,l])=>`<button data-rel="${k}">${l}${SV.rel===k?" ●":""}<span>›</span></button>`).join("")}<div class="mh">Más</div><button data-svr>Volver a empezar<span>›</span></button><button data-r="inicio">Ir al inicio del demo<span>›</span></button></div>`);return}
+  if(t.closest("#mtop")){return}
+});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.o){SV.a[t.dataset.o]=t.value;svSave();
+  const en=$("#svend");if(en)en.disabled=OPEN().some(([id])=>!(SV.a[id]||"").trim());
+  const nb=$("[data-mnext]");if(nb){nb.disabled=!mOk(mScreens()[SV.ms||0])}}});
+document.addEventListener("change",e=>{if(e.target.id==="rhc"){LS.set("rhc",+e.target.value);render()}});
+route();
+}
+</script>
+</body>
+</html>
