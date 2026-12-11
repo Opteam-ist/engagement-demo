@@ -151,6 +151,7 @@ dialog.gd::backdrop{background:rgb(0 0 0 / .5)}
 #lf .btn{font-size:17px}
 }
 .dfn{cursor:pointer;-webkit-text-decoration-line:underline;text-decoration-line:underline;-webkit-text-decoration-style:dotted;text-decoration-style:dotted;-webkit-text-decoration-color:var(--mute);text-decoration-color:var(--mute);text-underline-offset:3px;text-decoration-thickness:1px}.dfn:hover,.dfn:focus-visible{-webkit-text-decoration-color:var(--ink);text-decoration-color:var(--ink);outline:none}svg text.dfx{cursor:pointer}svg text.dfx:hover{text-decoration:underline}.dfp{position:fixed;z-index:50;background:var(--bg);color:var(--ink);border:1px solid var(--ink);box-shadow:0 8px 24px rgba(17,24,39,.14);padding:12px 14px;font-size:14px;line-height:1.45;text-align:left}.dfp[hidden]{display:none}.dfp b{display:block;font-size:15px;margin-bottom:4px}.dfp p{margin:8px 0 0}.dfl{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:2px;font-weight:400}
+.dfr{display:flex;gap:8px;align-items:baseline;margin:6px 0 0!important}.dfr i{flex:none;width:9px;height:9px;transform:translateY(1px)}.dfr small{color:var(--mute);white-space:nowrap}.dfs{font-size:12.5px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -634,12 +635,12 @@ function comparar(r){
 function comentarios(r){
   const t=r[36];
   if(t===undefined||t===null)return`<div class="lock"><h2>Comentarios protegidos</h2><p>${t===undefined&&ST.sel.length>=3?"Con tres etiquetas los grupos se vuelven muy chicos para mostrar los temas de los comentarios. Quita una para verlos.":"Los temas de los comentarios se muestran en grupos con 10 personas o más que hayan escrito algo."}</p></div>`;
-  const e=E()[36];const items=D.temas.map((n,i)=>({n,v:t[i+1],b:e[i+1],pos:D.temas_pos[i]})).sort((a,b)=>(b.v??-1)-(a.v??-1));
+  const e=E()[36];const items=D.temas.map((n,i)=>({n,i,v:t[i+1],b:e[i+1],pos:D.temas_pos[i]})).sort((a,b)=>(b.v??-1)-(a.v??-1));
   const mx=Math.max(...items.map(x=>x.v||0),1);
   const ck=ST.mode==="org"?key(ST.sel):null;const cit=ck!=null?D.resumen[ck]:null;
-  return`<div class="grid2" style="margin-top:0"><div class="blk"><b>Temas que más se repiten · ${fmt(t[0])} personas comentaron</b>${items.filter(x=>x.v!=null&&x.v>0).map(x=>`<div class="row"><div>${esc(x.n)}</div><div class="v" style="font-size:17px">${x.v}%</div><div class="bar"><i style="width:${100*x.v/mx}%;background:${x.pos?"var(--reef)":"var(--mau)"}"></i></div>${isBase()||x.b==null?"":`<div>${dl(x.v,x.b).replace("vs. empresa","pts. vs. empresa")}</div>`}</div>`).join("")}
-  <p class="note">Porcentaje de quienes comentaron que mencionan el tema. Verde, lo que valoran. Lila, lo que piden cambiar. Solo aparecen los temas de los que hablan 5 personas o más.</p></div>
-  <div class="blk"><b>Lo que dicen, en resumen</b>${cit?cit.map(c=>`<div class="q rs"><small>${esc(c[0])}</small><div>${esc(c[1])}</div></div>`).join("")+'<p class="note">Cada frase resume lo que más se repite en el tema: no es la respuesta de nadie en particular. No se muestran respuestas individuales. En la plataforma, la redacta inteligencia artificial y la revisa Opteamist.</p>':'<p class="note">Los resúmenes se muestran para toda la organización y para grupos de una sola etiqueta.</p>'}</div></div>`;
+  return`<div class="grid2" style="margin-top:0"><div class="blk"><b>Temas que más se repiten · ${fmt(t[0])} personas comentaron</b>${items.filter(x=>x.v!=null&&x.v>0).map(x=>`<div class="row"><div>${DT(x.i)}</div><div class="v" style="font-size:17px">${x.v}%</div><div class="bar"><i style="width:${100*x.v/mx}%;background:${x.pos?"var(--reef)":"var(--mau)"}"></i></div>${isBase()||x.b==null?"":`<div>${dl(x.v,x.b).replace("vs. empresa","pts. vs. empresa")}</div>`}</div>`).join("")}
+  <p class="note">Porcentaje de quienes comentaron que mencionan el tema. Verde, lo que valoran. Lila, lo que piden cambiar. Solo aparecen los temas de los que hablan 5 personas o más. Toca un tema para ver cuántas personas lo mencionan y las frases que más se repiten.</p></div>
+  <div class="blk"><b>Lo que dicen, en resumen</b>${cit?cit.map(c=>`<div class="q rs"><small>${D.temas.indexOf(c[0])>=0?DT(D.temas.indexOf(c[0])):esc(c[0])}</small><div>${esc(c[1])}</div></div>`).join("")+'<p class="note">Aquí van los tres temas que más se repiten de lo que piden cambiar y el que más se repite de lo que valoran. Cada frase resume lo que más se repite en el tema: no es la respuesta de nadie en particular. No se muestran respuestas individuales. En la plataforma, la redacta inteligencia artificial y la revisa Opteamist.</p>':'<p class="note">Los resúmenes se muestran para toda la organización y para grupos de una sola etiqueta.</p>'}</div></div>`;
 }
 function momento(r){
   const e=E(),base=isBase();
@@ -1043,7 +1044,7 @@ const MIDE=["Si la persona sabe qué resultados se esperan de su trabajo.",
 const MIDE_E={"Permanencia":"La intención de quedarse en la organización.","Recomendación":"Si recomendaría la organización como lugar para trabajar.","Contribución":"Si le importa que a la organización le vaya bien y contribuye para lograrlo."};
 const DN=(k,t)=>{const e=typeof k==="string";return`<span class="dfn" role="button" tabindex="0" data-dfn="${k}">${esc(t||(e?D.ejes[+k.slice(1)]:D.palancas[k].n))}</span>`};
 const DNX=(n,ix)=>ix>=11&&ix<=22?DN(ix-11):ix>=3&&ix<=8&&(ix-3)%2===0?DN("e"+(ix-3)/2,n):esc(n);
-function dfCard(k){k=String(k);const e=k[0]==="e",i=+(e?k.slice(1):k),n=e?D.ejes[i]:D.palancas[i].n,q=e?EJE_Q[n]:PAL_Q[i],m=e?(MIDE_E[n]||"")+" Es una de las tres preguntas eje: con ellas se calcula el índice de compromiso.":MIDE[i];
+function dfCard(k){k=String(k);if(k[0]==="t")return dfTema(+k.slice(1));const e=k[0]==="e",i=+(e?k.slice(1):k),n=e?D.ejes[i]:D.palancas[i].n,q=e?EJE_Q[n]:PAL_Q[i],m=e?(MIDE_E[n]||"")+" Es una de las tres preguntas eje: con ellas se calcula el índice de compromiso.":MIDE[i];
   return{n,h:`<p class="dfq"><span class="dfl">Pregunta</span>«${esc(q)}»</p><p><span class="dfl">Qué mide</span>${esc(m)}</p>`}}
 let dfPin=false,dfT=0;
 function dfShow(el,pin){const k=el.dataset.dfn,c=dfCard(k);
@@ -1062,6 +1063,19 @@ if(matchMedia("(hover: hover)").matches){
   document.addEventListener("mouseover",ev=>{const d=ev.target.closest&&ev.target.closest("[data-dfn]");if(!d||dfPin)return;clearTimeout(dfT);dfT=setTimeout(()=>dfShow(d,false),250)});
   document.addEventListener("mouseout",ev=>{const d=ev.target.closest&&ev.target.closest("[data-dfn]");if(!d)return;clearTimeout(dfT);if(!dfPin)dfT=setTimeout(()=>{const p=$("#dfp");if(p&&!p.matches(":hover"))dfHide()},180)})}
 addEventListener("scroll",()=>{if(!dfPin)dfHide()},{passive:true});
+
+// ===== Detalle de cada tema de comentarios: cuántos lo mencionan, frases que más se repiten y palancas relacionadas =====
+const DT=i=>`<span class="dfn" role="button" tabindex="0" data-dfn="t${i}">${esc(D.temas[i])}</span>`;
+function dfTema(i){
+  const n=D.temas[i],r=cur(),t=Array.isArray(r)?r[36]:null,ck=ST.mode==="org"?key(ST.sel):null,dt=ck!=null&&D.temas_det?D.temas_det[ck]:null,x=dt?dt[i]:null;
+  const g=ST.mode==="eq"?"este equipo":ST.sel.length?"este grupo":"toda la organización";
+  let h=x?`<p><span class="dfl">Cuántos lo mencionan</span>${fmt(x[0])} personas: el ${x[1]}% de quienes comentaron en ${g}.</p>`:t&&t[i+1]!=null?`<p><span class="dfl">Cuántos lo mencionan</span>El ${t[i+1]}% de quienes comentaron en ${g}.</p>`:"";
+  if(x)h+=x[2].length?`<div><p style="margin-bottom:0"><span class="dfl">Lo que más se repite</span></p>${x[2].map(f=>`<p class="dfr"><i style="background:${f[2]?"var(--reef)":"var(--mau)"}"></i><span>«${esc(f[0])}» <small>${fmt(f[1])} personas</small></span></p>`).join("")}</div>`:`<p class="dfs">Ninguna frase de este tema la repiten 5 personas o más.</p>`;
+  else h+=`<p class="dfs">Las frases se muestran para toda la organización y para grupos de una sola etiqueta.</p>`;
+  const rel=D.palancas.filter((p,j)=>PT[j].includes(n)).map(p=>esc(p.n));
+  if(rel.length)h+=`<p><span class="dfl">Se relaciona con</span>${rel.join(", ").replace(/, ([^,]*)$/," y $1")}</p>`;
+  if(x&&x[2].length)h+=`<p class="dfs">Frases redactadas en tercera persona a partir de lo que más se repite: no son la respuesta de nadie en particular. Verde, lo que valoran; lila, lo que piden cambiar.</p>`;
+  return{n,h}}
 
 
 route();
