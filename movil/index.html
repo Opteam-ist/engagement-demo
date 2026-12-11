@@ -279,6 +279,11 @@ button.mback[data-mdemo]{background:var(--jon);color:var(--jonk);font-size:12.5p
 body.m .fl.open{padding-top:max(18px,env(safe-area-inset-top))}
 body.m #flc{bottom:max(12px,env(safe-area-inset-bottom))}
 body.m .kps{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* la hoja mide solo lo que deja ver el navegador (iPhone con barras visibles) y su encabezado siempre queda a la vista */
+.mshp{max-height:78vh;max-height:calc(100svh - 72px);padding:0 16px calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.mshh{position:sticky;top:0;z-index:2;background:var(--bg);padding:14px 0 10px;margin:0 0 6px;border-bottom:1px solid var(--rule)}
+.mshh [data-mx]{border:1px solid var(--ink);background:var(--bg);color:var(--ink);min-height:40px;padding:0 14px;font-size:15px;text-decoration:none;flex:none}
+.mshp::before{content:"";display:block;width:40px;height:4px;background:var(--rule);margin:8px auto 0}
 </style>
 </head>
 <body>
