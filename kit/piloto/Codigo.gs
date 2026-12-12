@@ -6,7 +6,7 @@
  * @OnlyCurrentDoc
  */
 const REMITENTE = 'Opteamist Engagement';
-const ALIAS = 'programas@opteam.ist';   // si no está dado de alta en «Enviar como», sale de la cuenta que publica el script
+const ALIAS = 'engagement@opteam.ist';   // si no está dado de alta en «Enviar como», sale de la cuenta que publica el script
 const PAGINA = 'https://opteam-ist.github.io/engagement-demo/esencial/piloto/';
 const CADUCA = new Date('2027-02-01T00:00:00-06:00');
 const ZONA = 'America/Mexico_City';
