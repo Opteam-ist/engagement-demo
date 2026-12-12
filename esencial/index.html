@@ -76,7 +76,28 @@ h2{font-size:24px;margin:22px 0 4px}
 .lid{background:#fff;border:1px solid var(--rule);padding:14px 16px;font-size:14px}
 .lid b{display:block;font-family:"STK Serif",Georgia,serif;font-weight:300;font-size:30px;line-height:1.1}
 .lid p{margin:8px 0 0;color:var(--ink2)}
-@media (max-width:900px){.dos{grid-template-columns:1fr}}
+.conv{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--ink);padding:16px 18px;display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.conv .t,.ia .t{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.conv .lect{font-family:"STK Serif",Georgia,serif;font-weight:300;font-size:21px;line-height:1.3;margin:0 0 14px}
+.conv ol{margin:0;padding-left:20px;font-size:14.5px}
+.conv ol li{margin-bottom:8px}
+.conv .sus{font-size:13.5px;color:var(--ink2);margin:14px 0 0;border-top:1px solid var(--rule);padding-top:10px}
+.est{background:var(--paper);padding:12px 14px;font-size:14px}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px}
+.su{margin-top:10px}.su summary{cursor:pointer;font-weight:600;font-size:14px}
+.su ol{margin:8px 0 0}.su q{display:block;font-style:italic;color:var(--ink2);margin-top:8px;quotes:none}.su small{color:var(--mute);font-size:12px}
+.acc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.acc a,.acc button{border:1px solid var(--ink);background:#fff;padding:7px 12px;font-size:13.5px;cursor:pointer;color:var(--ink);text-decoration:none;font-family:inherit}
+.acc .pri{background:var(--ink);color:#fff}
+.okm{font-size:13px;color:var(--ink2);margin-top:10px;border-left:3px solid var(--bien);padding-left:8px}
+.mio{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;cursor:pointer}
+.mio input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+.abajo{font-size:13px;color:var(--ink2);margin-top:12px}
+.plan textarea{width:100%;box-sizing:border-box;margin-top:8px;font:inherit;font-size:14px;padding:8px 10px;border:0;min-height:64px;resize:vertical}
+.ia{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--ate);padding:14px 16px;margin-top:14px;font-size:14px}
+.ia b{display:block;font-family:"STK Serif",Georgia,serif;font-weight:300;font-size:20px;margin-bottom:4px}
+.ia p{margin:6px 0 0}
+@media (max-width:900px){.dos,.conv{grid-template-columns:1fr}}
 @media (max-width:900px){
   .top{padding:10px 16px}
   .top select{flex-basis:100%;order:3}
@@ -124,6 +145,35 @@ const CARA=k=>{const c={bien:"#439B00",reg:"#C99A00",ate:"#A700D3"}[k],m={bien:"
   return`<svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="27" fill="${c}" opacity=".14"/><circle cx="29" cy="29" r="27" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="21" cy="24" r="2.8" fill="${c}"/><circle cx="37" cy="24" r="2.8" fill="${c}"/><path d="${m}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/></svg>`};
 const BAT=(n,c)=>`<svg viewBox="0 0 58 58"><rect x="6" y="17" width="42" height="24" rx="4" fill="none" stroke="${c}" stroke-width="2.5"/><rect x="49" y="24" width="4" height="10" rx="1.5" fill="${c}"/>${[0,1,2].map(i=>i<n?`<rect x="${10+i*12.5}" y="21" width="10" height="16" rx="1.5" fill="${c}"/>`:"").join("")}</svg>`;
 const BATMINI=`<svg viewBox="0 0 20 12" width="18" height="11"><rect x="1" y="1" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="17" y="4" width="2" height="4" rx=".8" fill="currentColor"/><rect x="3" y="3" width="4" height="6" fill="currentColor"/><rect x="8" y="3" width="4" height="6" fill="currentColor"/></svg>`;
+// Estructura ficticia para la maqueta: quién reporta a quién, con nombres inventados
+const PER={dg:{nom:"Rodrigo",rol:"el Director General"},cedis:{nom:"Ricardo",rol:"tu jefe"},groc:{nom:"Héctor Manuel",rol:"tu jefe"}};
+const DIRA={nom:"Mariana",ap1:"Castillo"};// Directora Comercial
+const DIRECTOS={// sus reportes directos, por área; «plan» = lo que escribió en su plan de esta semana
+ "Ventas Sector Público":{nom:"Luis Enrique",ap1:"Ramírez",ap2:"Soto",puesto:"Gerente Nacional de Sector Público",eq:"Gerente Nacional de Sector Público",el:"él",id:"0014"},
+ "Ventas Sector Privado":{nom:"Luis Enrique",ap1:"Torres",ap2:"Vega",puesto:"Gerente Nacional de Sector Privado",eq:"Gerente Nacional de Sector Privado",el:"él",id:"0092",plan:"Guadalajara es lo que más me preocupa. Empiezo por ahí, con pláticas uno a uno con los coordinadores."},
+ "Cuentas Clave":{nom:"Ana Sofía",ap1:"Méndez",ap2:"Lara",puesto:"Gerente de Cuentas Clave",eq:"Gerente de Cuentas Clave",el:"ella",id:"0201",plan:"El equipo va muy bien. Con el cierre de año viene mucha carga y quiero cuidar que nadie se queme."},
+ "Administración de Ventas":{nom:"Claudia",ap1:"Herrera",ap2:"Gómez",puesto:"Gerente de Administración de Ventas",eq:"Gerente de Administración de Ventas",el:"ella",id:"0222",plan:"En la junta salió que con el sistema nuevo no queda claro qué se espera de cada quien. Empiezo por aclararlo."},
+ "Inteligencia Comercial":{nom:"María José",ap1:"Ruiz",ap2:"Paredes",puesto:"Jefa de Inteligencia Comercial",eq:"Jefe de Inteligencia Comercial",el:"ella",id:"0261"}};
+// Cómo se nombra a cada quien: los nombres tal como vienen en la base; si dos coinciden, se agrega el primer apellido, luego el segundo y, si aun así coinciden, el puesto
+function NOMBRES(lista){const f=[p=>p.nom,p=>p.nom+" "+p.ap1,p=>p.nom+" "+p.ap1+" "+p.ap2,p=>p.nom+" "+p.ap1+" "+p.ap2+" ("+p.puesto+")"];
+  lista.forEach(p=>{for(const g of f){const v=g(p);if(g===f[3]||lista.filter(q=>g(q)===v).length===1){p.ver=v;break}}})}
+NOMBRES(Object.values(DIRECTOS));Object.values(PER).forEach(p=>p.ver=p.nom);
+// Para preparar la conversación del director con su líder: lectura y preguntas según cómo salieron compromiso y energía
+function charla(P,r,e){const nv=NIV(r[2])[0],en=energia(e)[1],N=P.ver,ok=nv==="bien";
+  const lect=ok&&en===3?"Su gente está comprometida y con energía: vale la pena reconocerlo.":ok?`Su gente está comprometida, pero ${en===1?"la energía está en riesgo":"trabaja bajo presión"}.`:en===3?"Hay energía, pero el compromiso no termina de llegar.":`Es la combinación más delicada: compromiso ${nv==="ate"?"bajo":"regular"} y gente desgastada.`;
+  const q=ok&&en===3?[`¿Qué está haciendo ${N} que valga la pena que otros aprendan?`,"¿Se lo has reconocido, en concreto?"]
+    :ok?["¿Los resultados se están logrando a costa de la gente? ¿Cuánto tiempo se sostiene así?","¿Qué forma de trabajar estás permitiendo, o pidiendo, que lleve a esto?"]
+    :en===3?["¿Qué le falta a su equipo para creer en lo que hace?",`¿${N} tiene claro qué se espera de su área, y lo transmite?`]
+    :[`¿Qué sabes ya de cómo lidera ${N} que ayude a explicar esto?`,"¿Qué apoyo tuyo necesita, y qué le estás pidiendo que quizá no se pueda sostener?"];
+  q.push("¿Esto cuadra con lo que ya sabes de sus resultados de negocio y de su desempeño? Si no cuadra, ahí hay una conversación.");
+  return{lect,q}}
+// Ideas de la dirección para cada clave: impulsar que sus líderes la trabajen, darle seguimiento y ponerla en práctica con su equipo directo
+function ideasDir(p,fz){if(fz)return["Reconoce en tu junta a quien lo está logrando","Cuídalo cuando haya cambios de estructura o de jefe"];
+  const b=AREAS("Comercial").map(AREA).filter(a=>a.r&&a.r[0]>=5&&a.r[11+p.i]!=null).sort((x,y)=>x.r[11+p.i]-y.r[11+p.i])[0],P=b&&DIRECTOS[b.n],l=L[p.i][1][0];
+  return["En tu junta con tus gerentes, pregunta qué está haciendo cada quien sobre esto",P?`Pídele a ${P.ver} que lo incluya en su plan: en ${b.n} es donde sale más bajo`:"Pídele a quien sale más bajo que lo incluya en su plan",`Con tu equipo directo: ${l.charAt(0).toLowerCase()+l.slice(1)}`]}
+function ics(P){const d=new Date();do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6);const z=n=>String(n).padStart(2,"0"),f=(h,m)=>`${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}T${z(h)}${z(m)}00`;
+  const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Opteamist//Lo esencial//ES","BEGIN:VEVENT",`UID:${Date.now()}@opteam.ist`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").slice(0,15)}Z`,`DTSTART:${f(10,0)}`,`DTEND:${f(10,30)}`,`SUMMARY:Conversación de resultados con ${P.ver}`,"DESCRIPTION:Antes de la conversación\\, repasa las preguntas de Lo esencial.","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download="conversacion.ics";document.body.appendChild(a);a.click();a.remove()}
 let D=null,SUB=null;
 fetch("../datos.json").then(r=>r.json()).then(j=>{D=j;pinta()});
 $("#g").addEventListener("change",()=>{SUB=null;pinta()});
@@ -150,12 +200,12 @@ function pinta(){if(!D)return;const G=grupo(),AVG=100/12,K=$("#g").value+(SUB?":
     $("#m").innerHTML=`<p class="quien">${esc(G.quien)} · ${esc(G.n)}</p><h1>Tu equipo, en un minuto</h1>
     <div class="aviso"><b>Tu equipo tiene menos de 5 respuestas</b>Para cuidar la confidencialidad, no tiene resultados propios: nadie puede ver cómo salió. Tus claves salen de tu área, ${esc(A.n)}, y son igual de útiles para tu equipo. Lo importante es elegir qué vas a hacer.</div>
     <h2>Tus 3 claves</h2><p class="sub">Lo que más pesa en el compromiso y hoy sale más bajo en tu área, y algo que funciona. Marca las ideas que quieras probar esta semana.</p>
-    <div class="claves">${c.pri.map((p,i)=>kclave(p,i===0?"1 · Lo primero":"2 · Lo siguiente",false,false)).join("")}${kclave(c.pro,"3 · Lo que funciona",true,false)}</div>${PLAN}`;
+    <div class="claves">${c.pri.map((p,i)=>kclave(p,i===0?"1 · Lo primero":"2 · Lo siguiente",false,false)).join("")}${kclave(c.pro,"3 · Lo que funciona",true,false)}</div>${PLAN(PER.groc)}`;
     enlaza(K);return}
   const r=G.r,e=G.e;
   if(!r||r[0]<5){$("#m").innerHTML=chips+`<div class="prot">Este grupo tiene menos de 5 respuestas. Para cuidar la confidencialidad, no se muestra por separado.</div>`;enlaza(K);return}
   const idx=r[2],nv=NIV(idx),en=energia(e),c=claves(r,AVG);
-  const tuEq=G.tu==="Tu equipo",fem=!tuEq;
+  const tuEq=G.tu==="Tu equipo",fem=!tuEq,P=G.quien==="Director"&&SUB?DIRECTOS[SUB]:null,dirT=G.quien==="Director"&&!SUB;
   const frase1={bien:`${G.tu} está comprometid${fem?"a":"o"}`,reg:`El compromiso de ${G.tu.toLowerCase()} es regular`,ate:`${G.tu} necesita atención: el compromiso está bajo`}[nv[0]];
   const enLow=en[3].charAt(0).toLowerCase()+en[3].slice(1);
   const frase2=en[1]===3?", y con energía para sostenerlo.":en[1]===2?`, pero bajo presión: ${enLow}.`:`, y la energía está en riesgo: ${enLow}.`;
@@ -170,23 +220,40 @@ function pinta(){if(!D)return;const G=grupo(),AVG=100/12,K=$("#g").value+(SUB?":
     <div class="c"><div class="t">En pocas palabras</div><p class="dice" style="margin:0">${frase1}${frase2}<small>Abajo, lo que más puede ayudar y lo que ya funciona.</small></p></div>
   </div>
   ${subs?`<h2>Dónde poner atención</h2><p class="sub">${esc(G.subt)}, de menor a mayor compromiso. Toca uno para verlo.</p>
-  <div class="dos"><div class="lst">${subs.map(x=>x.ok?`<button class="it" data-sub="${esc(x.n)}">${CARA(NIV(x.r[2])[0])}<span>${esc(x.n)}<small>${energia(x.e)[0]} · ${x.r[0]} respuestas</small></span><b>${x.r[2]}%</b></button>`:`<div class="it"><span></span><span>${esc(x.n)}<small>Menos de 5 respuestas: no se muestra</small></span><b>—</b></div>`).join("")}</div>
+  <div class="dos"><div class="lst">${subs.map(x=>x.ok?`<button class="it" data-sub="${esc(x.n)}">${CARA(NIV(x.r[2])[0])}<span>${esc(x.n)}<small>${DIRECTOS[x.n]&&G.quien==="Director"?esc(DIRECTOS[x.n].ver)+" · "+(DIRECTOS[x.n].plan?"ya eligió su plan":"sin plan esta semana")+" · ":""}${energia(x.e)[0]} · ${x.r[0]} respuestas</small></span><b>${x.r[2]}%</b></button>`:`<div class="it"><span></span><span>${esc(x.n)}<small>Menos de 5 respuestas: no se muestra</small></span><b>—</b></div>`).join("")}</div>
   <div class="lid"><div class="t" style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)">Tus líderes</div><b>${G.lid.total}</b>líderes con equipo${G.quien==="Director"?" en tu dirección":""}.
     <p>${G.lid.chicos?`<strong>${G.lid.chicos}</strong> tienen equipos de menos de 5 respuestas: no verán resultados propios. Sus claves salen de su área. Vale la pena hablar con ellos para que igual elijan qué van a hacer.`:"Todos tienen equipos con resultados propios."}</p>
-    <p style="color:var(--mute);font-size:12.5px">Cuando se use el plan semanal, aquí verás cuántos ya eligieron sus acciones.</p></div></div>`:""}
-  <h2>${subs?"Las 3 claves":"Tus 3 claves"}</h2><p class="sub">Las dos cosas que más pesan en el compromiso y hoy salen más bajo, y una que funciona. Marca las ideas que quieras probar esta semana.</p>
-  <div class="claves">${c.pri.map((p,i)=>kclave(p,i===0?"1 · Lo primero":"2 · Lo siguiente",false,true)).join("")}${c.pro?kclave(c.pro,"3 · Lo que funciona",true,true):""}</div>${PLAN}`;
+    ${G.quien==="Director"?`<p><strong>${Object.keys(DIRECTOS).length}</strong> te reportan directo: <strong>${Object.values(DIRECTOS).filter(x=>x.plan).length}</strong> ya eligieron su plan de esta semana. Toca su área para preparar la conversación.</p>`:`<p style="color:var(--mute);font-size:12.5px">Cuando se use el plan semanal, aquí verás cuántos ya eligieron sus acciones.</p>`}</div></div>
+  ${G.quien==="Recursos Humanos"?`<div class="ia"><div class="t">Revisión con IA · ejemplo</div><b>2 planes con frases para revisar</b><p>La IA lee lo que los líderes escriben en sus planes y señala lo que vale la pena revisar: por ejemplo, intentar averiguar quién respondió qué, o algo que suene a represalia.</p><p style="color:var(--mute);font-size:13px">La IA se puede equivocar: revísalo tú antes de actuar. Los líderes saben desde el principio que su jefe y Recursos Humanos pueden leer su plan.</p></div>`:""}`:""}
+  ${P?conv(P,r,e,c):`<h2>${subs?"Las 3 claves":"Tus 3 claves"}</h2><p class="sub">${dirT?"Las dos cosas que más pesan en el compromiso de tu dirección y hoy salen más bajo, y una que funciona. Tus gerentes ven sus propias claves; tú impulsas, das seguimiento y pones el ejemplo.":"Las dos cosas que más pesan en el compromiso y hoy salen más bajo, y una que funciona. Marca las ideas que quieras probar esta semana."}</p>
+  <div class="claves">${c.pri.map((p,i)=>kclave(p,i===0?"1 · Lo primero":"2 · Lo siguiente",false,true,dirT&&ideasDir(p))).join("")}${c.pro?kclave(c.pro,"3 · Lo que funciona",true,true,dirT&&ideasDir(c.pro,true)):""}</div>`}${PLAN(G.quien==="Director"?PER.dg:G.quien==="Líder de equipo"?PER.cedis:null)}`;
   enlaza(K)}
-function kclave(p,num,fz,nums){const filo=(p.pe??0)>=100/12;return`<div class="k${fz?" fz":""}"><div class="n">${num}</div><h3>${esc(L[p.i][0])}</h3><p class="q">Palanca: ${esc(p.n)}</p>
+function conv(P,r,e,c){const ch=charla(P,r,e),deb=EQ(x=>x[1]===SUB&&!x[0].startsWith(P.eq)),chi=deb.filter(x=>!Array.isArray(x[2])).length,acc=c.pri.map(p=>L[p.i][1][0]);
+  const asunto=P.plan?"Tu plan de esta semana":"Tus resultados de la encuesta",cuerpo=P.plan?`Hola ${P.nom}:\n\nVi tu plan de esta semana y lo que escribiste. ¿Lo platicamos 30 minutos?\n\n${DIRA.nom}`:`Hola ${P.nom}:\n\nEstuve viendo los resultados de tu área. ¿Nos damos 30 minutos esta semana para platicarlos?\n\n${DIRA.nom}`;
+  return`<h2>Tu conversación con ${esc(P.ver)}</h2><p class="sub">${esc(P.puesto)} · te reporta directo · su área: ${r[1]} personas, ${r[0]} respondieron.</p>
+  <div class="conv"><div><div class="t">Lo que dicen los resultados</div><p class="lect">${ch.lect}</p>
+    <div class="t">Antes de hablar con ${P.el}, piénsalo</div><ol>${ch.q.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    <p class="sus"><b>Sus claves:</b> ${c.pri.map((p,i)=>`${i+1} · ${esc(L[p.i][0])}`).join(" &nbsp;")}${c.pro?` &nbsp;· Lo que funciona: ${esc(L[c.pro.i][0])}`:""}. ${esc(P.ver)} las ve en su reporte.</p></div>
+    <div><div class="est"><span class="pill" style="background:${P.plan?"var(--bienb)":"var(--regb)"}">${P.plan?"Ya eligió su plan de esta semana":"Todavía no elige su plan de esta semana"}</span>
+      ${P.plan?`<details class="su"><summary>Ver su plan</summary><ol>${acc.map(a=>`<li>${esc(a)}</li>`).join("")}</ol><q>«${esc(P.plan)}»</q><small>Lo que escribió para ti.</small></details>`:""}
+      <div class="acc">${P.plan?"":`<button class="pri" data-rec>Recordarle</button>`}<a href="mailto:colaborador${P.id}@empresa-demo.mx?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}">Escribirle</a><button data-ics>Agendar</button></div>
+      <div class="okm" hidden></div></div>
+      <label class="mio"><input type="checkbox" data-a="Platicar con ${esc(P.ver)} sobre sus resultados"><span>Agregar a mi plan: platicar con ${esc(P.ver)} esta semana</span></label>
+      ${deb.length?`<p class="abajo">Debajo de ${esc(P.ver)} hay ${deb.length} líderes${chi?`; ${chi} sin resultados propios`:""}. Su seguimiento le toca a ${P.el}; tú pregúntale cómo van.</p>`:""}</div></div>`}
+function kclave(p,num,fz,nums,ideas){const filo=(p.pe??0)>=100/12;return`<div class="k${fz?" fz":""}"><div class="n">${num}</div><h3>${esc(L[p.i][0])}</h3><p class="q">Palanca: ${esc(p.n)}</p>
     ${nums?`<div class="mini"><span>${p.v}% favorable</span><span class="bar"><i style="width:${p.v}%;background:${fz?"var(--bien)":"var(--ate)"}"></i></span></div>`:""}
     ${!fz&&filo?`<span class="bat">${BATMINI} También cuida la energía</span>`:""}
-    <ul class="ideas">${(fz?["Dile a tu equipo que esto funciona y quién lo hace posible","Cuídalo cuando haya cambios (de jefe, de turno, de sistema)"]:L[p.i][1]).map(t=>`<li><label><input type="checkbox" data-a="${esc(t)}"><span>${esc(t)}</span></label></li>`).join("")}</ul>
-    <div class="adap">${fz?"Lo que hay que cuidar.":"Elige la que te quede; adáptala a la realidad de tu operación."}</div></div>`}
-const PLAN=`<div class="plan"><div><h3>Mi plan de esta semana</h3><p>Elige de 1 a 3 ideas. El lunes te escribimos para preguntarte cómo te fue y, si quieres, elegir otras.</p><div id="pl"></div></div>
+    <ul class="ideas">${(ideas||(fz?["Dile a tu equipo que esto funciona y quién lo hace posible","Cuídalo cuando haya cambios (de jefe, de turno, de sistema)"]:L[p.i][1])).map(t=>`<li><label><input type="checkbox" data-a="${esc(t)}"><span>${esc(t)}</span></label></li>`).join("")}</ul>
+    <div class="adap">${fz?"Lo que hay que cuidar.":ideas?"Elige la que te quede.":"Elige la que te quede; adáptala a la realidad de tu operación."}</div></div>`}
+const PLAN=J=>`<div class="plan"><div><h3>Mi plan de esta semana</h3><p>Elige de 1 a 3 ideas. El lunes te escribimos para preguntarte cómo te fue y, si quieres, elegir otras.</p><div id="pl"></div>
+    ${J?`<p style="margin-top:14px;color:#fff">Tu plan lo verá ${esc(J.ver)}, ${J.rol}. Si quieres, cuéntale por qué elegiste estas ideas:</p><textarea id="ctx" placeholder="Una o dos líneas: qué pasó en tu equipo que te hizo elegirlas."></textarea>`:""}</div>
     <div><div class="rec">✉︎<span>Recordatorio cada lunes por correo, con liga directa a tu plan. Cada semana el plan empieza en blanco.</span></div><div class="hist">Tus semanas anteriores quedan guardadas durante un año. Así se ve el avance de lo que has probado.</div></div></div>`;
-function enlaza(K){document.querySelectorAll("[data-sub]").forEach(b=>b.addEventListener("click",()=>{SUB=b.dataset.sub||null;pinta();scrollTo(0,0)}));
+function enlaza(K){document.querySelectorAll("[data-sub]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.sub||null;SUB=v===SUB?null:v;pinta();scrollTo(0,0)}));
+  const P=$("#g").value==="dir"&&SUB?DIRECTOS[SUB]:null,ok=$(".okm");
+  if(P){const r=$("[data-rec]");if(r)r.addEventListener("click",()=>{ok.hidden=false;ok.innerHTML=`Listo. A ${esc(P.ver)} le llega un correo de Opteamist: «Hola ${esc(P.nom)}: ${DIRA.nom} te pide elegir tu plan de esta semana», con liga directa a su plan. <i>En la maqueta no se envía nada.</i>`});
+    $("[data-ics]").addEventListener("click",()=>{ics(P);ok.hidden=false;ok.textContent="Se descargó la cita para tu calendario: mañana o el siguiente día hábil, 10:00, 30 minutos. Muévela a donde te acomode."})}
   const KEY="esencial-plan-"+K;let sel=[];try{sel=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(_){}
-  const pl=$("#pl");if(!pl)return;
+  const pl=$("#pl");if(!pl)return;const tx=$("#ctx");if(tx){try{tx.value=localStorage.getItem(KEY+"-ctx")||""}catch(_){}tx.addEventListener("input",()=>{try{localStorage.setItem(KEY+"-ctx",tx.value)}catch(_){}})}
   const plan=()=>{pl.innerHTML=sel.length?`<ol>${sel.map(a=>`<li>${esc(a)}</li>`).join("")}</ol>`:`<p class="vac">Todavía no eliges ninguna. Márcalas arriba.</p>`};
   document.querySelectorAll("[data-a]").forEach(c=>{c.checked=sel.includes(c.dataset.a);c.addEventListener("change",()=>{const a=c.dataset.a;if(c.checked){if(sel.length>=3){c.checked=false;plan();pl.insertAdjacentHTML("beforeend",'<p class="vac" style="color:#E9FF99">Máximo tres por semana: así sí se hacen.</p>');return}sel.push(a)}else sel=sel.filter(x=>x!==a);try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(_){}plan()})});
   plan()}
