@@ -67,6 +67,7 @@ const PAL = [
 let D = null;
 
 async function carga() {
+  if (new Date() >= new Date("2027-02-01T00:00:00-06:00")) return $("#m").innerHTML = `<h1>El piloto ya cerró</h1><p class="sub">Gracias por probarlo.</p>`;
   if (!ENDPOINT) return $("#m").innerHTML = `<h1>Piloto en preparación</h1><p class="sub">Esta página se conecta en cuanto se publique el script.</p>`;
   if (!T) return $("#m").innerHTML = `<h1>Entra con tu enlace personal</h1><p class="sub">Lo encuentras en el botón de cualquier correo del programa.</p>`;
   try { D = await (await fetch(ENDPOINT + "?t=" + encodeURIComponent(T))).json(); } catch (e) { D = { error: "red" }; }
