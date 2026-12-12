@@ -97,7 +97,10 @@ h2{font-size:24px;margin:22px 0 4px}
 .ia{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--ate);padding:14px 16px;margin-top:14px;font-size:14px}
 .ia b{display:block;font-family:"STK Serif",Georgia,serif;font-weight:300;font-size:20px;margin-bottom:4px}
 .ia p{margin:6px 0 0}
-@media (max-width:900px){.dos,.conv{grid-template-columns:1fr}}
+.cfg{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:8px 24px;background:#FAFFE5;border-bottom:1px solid var(--rule);font-size:13px}
+.cfg select{font:inherit;font-size:13px;border:1px solid var(--ink);background:#fff;padding:3px 6px;margin-left:4px}
+.cap{font-size:12.5px;color:var(--mute);margin-top:8px}
+@media (max-width:900px){.dos,.conv{grid-template-columns:1fr}.cfg{padding:8px 16px}}
 @media (max-width:900px){
   .top{padding:10px 16px}
   .top select{flex-basis:100%;order:3}
@@ -122,6 +125,10 @@ h2{font-size:24px;margin:22px 0 4px}
   <span class="sp"></span>
   <a href="../#resumen">Ver el reporte completo →</a>
 </header>
+<div class="cfg" id="cfg" hidden><b>Simula cómo trabaja la empresa:</b>
+  <label>Correo<select data-cfg="correo"><option value="gmail">Gmail</option><option value="outlook">Outlook</option></select></label>
+  <label>Mensajes<select data-cfg="msg"><option value="whatsapp">WhatsApp</option><option value="teams">Teams</option><option value="no">Ninguno</option></select></label>
+  <label>Citas<select data-cfg="cita"><option value="gcal">Google Calendar</option><option value="outlook">Outlook</option><option value="teams">Teams</option></select></label></div>
 <main id="m"></main>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -171,12 +178,25 @@ function charla(P,r,e){const nv=NIV(r[2])[0],en=energia(e)[1],N=P.ver,ok=nv==="b
 function ideasDir(p,fz){if(fz)return["Reconoce en tu junta a quien lo está logrando","Cuídalo cuando haya cambios de estructura o de jefe"];
   const b=AREAS("Comercial").map(AREA).filter(a=>a.r&&a.r[0]>=5&&a.r[11+p.i]!=null).sort((x,y)=>x.r[11+p.i]-y.r[11+p.i])[0],P=b&&DIRECTOS[b.n],l=L[p.i][1][0];
   return["En tu junta con tus gerentes, pregunta qué está haciendo cada quien sobre esto",P?`Pídele a ${P.ver} que lo incluya en su plan: en ${b.n} es donde sale más bajo`:"Pídele a quien sale más bajo que lo incluya en su plan",`Con tu equipo directo: ${l.charAt(0).toLowerCase()+l.slice(1)}`]}
-function ics(P){const d=new Date();do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6);const z=n=>String(n).padStart(2,"0"),f=(h,m)=>`${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}T${z(h)}${z(m)}00`;
-  const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Opteamist//Lo esencial//ES","BEGIN:VEVENT",`UID:${Date.now()}@opteam.ist`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").slice(0,15)}Z`,`DTSTART:${f(10,0)}`,`DTEND:${f(10,30)}`,`SUMMARY:Conversación de resultados con ${P.ver}`,"DESCRIPTION:Antes de la conversación\\, repasa las preguntas de Lo esencial.","END:VEVENT","END:VCALENDAR"].join("\r\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download="conversacion.ics";document.body.appendChild(a);a.click();a.remove()}
+// Canales según cómo trabaja cada empresa: un correo, una mensajería y un calendario (en la maqueta se eligen arriba)
+const CFG={correo:"gmail",msg:"whatsapp",cita:"gcal"};try{Object.assign(CFG,JSON.parse(localStorage.getItem("esencial-cfg")||"{}"))}catch(_){}
+const TACTIL=matchMedia("(pointer:coarse)").matches,z=n=>String(n).padStart(2,"0");
+const LOC=d=>`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}:00`,
+  OFF=d=>{const o=-d.getTimezoneOffset(),a=Math.abs(o);return`${o>=0?"+":"-"}${z(Math.floor(a/60))}:${z(a%60)}`},GD=d=>LOC(d).replace(/[-:]/g,"");
+function enlaces(P,asunto,cuerpo){const mail=`colaborador${P.id}@empresa-demo.mx`,E=encodeURIComponent,a=new Date();
+  do{a.setDate(a.getDate()+1)}while(a.getDay()===0||a.getDay()===6);a.setHours(10,0,0,0);const b=new Date(a.getTime()+18e5);
+  const tit=`Conversación de resultados con ${P.ver}`,det="Platiquemos tus resultados de la encuesta y tu plan de esta semana.",
+    msg=P.plan?`Hola ${P.nom}, vi tu plan de esta semana. ¿Lo platicamos?`:`Hola ${P.nom}, estuve viendo los resultados de tu área. ¿Nos damos 30 minutos esta semana para platicarlos?`;
+  return{correo:TACTIL?`mailto:${mail}?subject=${E(asunto)}&body=${E(cuerpo)}`:CFG.correo==="gmail"?`https://mail.google.com/mail/?view=cm&fs=1&to=${mail}&su=${E(asunto)}&body=${E(cuerpo)}`:`https://outlook.office.com/mail/deeplink/compose?to=${mail}&subject=${E(asunto)}&body=${E(cuerpo)}`,
+    men:CFG.msg==="whatsapp"?`https://wa.me/5215500${P.id}00?text=${E(msg)}`:CFG.msg==="teams"?`https://teams.microsoft.com/l/chat/0/0?users=${mail}&message=${E(msg)}`:null,
+    cita:CFG.cita==="gcal"?`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${E(tit)}&dates=${GD(a)}/${GD(b)}&ctz=${E(Intl.DateTimeFormat().resolvedOptions().timeZone)}&details=${E(det)}&add=${mail}`
+      :CFG.cita==="outlook"?`https://outlook.office.com/calendar/deeplink/compose?subject=${E(tit)}&body=${E(det)}&startdt=${E(LOC(a)+OFF(a))}&enddt=${E(LOC(b)+OFF(b))}&to=${mail}`
+      :`https://teams.microsoft.com/l/meeting/new?subject=${E(tit)}&startTime=${E(LOC(a)+OFF(a))}&endTime=${E(LOC(b)+OFF(b))}&content=${E(det)}&attendees=${mail}`}}
+const NCFG={gmail:"Gmail",outlook:"Outlook",whatsapp:"WhatsApp",teams:"Teams",gcal:"Google Calendar"};
 let D=null,SUB=null;
 fetch("../datos.json").then(r=>r.json()).then(j=>{D=j;pinta()});
 $("#g").addEventListener("change",()=>{SUB=null;pinta()});
+document.querySelectorAll("[data-cfg]").forEach(x=>{x.value=CFG[x.dataset.cfg];x.addEventListener("change",()=>{CFG[x.dataset.cfg]=x.value;try{localStorage.setItem("esencial-cfg",JSON.stringify(CFG))}catch(_){}pinta()})});
 const AREA=n=>{const k="1:"+D.dims[1].values.indexOf(n);return{n,r:D.cubo[k],e:D.energia.cubo[k]}};
 const DIR=n=>{const k="0:"+D.dims[0].values.indexOf(n);return{n,r:D.cubo[k],e:D.energia.cubo[k]}};
 const AREAS=dir=>Object.keys(D.area_dir).filter(a=>D.area_dir[a]===dir);
@@ -194,7 +214,7 @@ const CUANTOS=(pct,n)=>n>=10?`el ${pct}%`:pct<20?"pocas personas":pct<40?"alrede
 function claves(r,AVG){const pal=D.palancas.map((p,i)=>({...p,i,v:r[11+i]})).filter(p=>p.v!=null),vs=pal.map(p=>p.v).sort((a,b)=>a-b),med=vs[Math.floor(vs.length/2)];
   return{pri:pal.filter(p=>p.peso>=AVG&&p.v<med).sort((a,b)=>a.v-b.v||b.peso-a.peso).slice(0,2),pro:pal.filter(p=>p.peso>=AVG&&p.v>=med).sort((a,b)=>b.peso-a.peso)[0]||pal.slice().sort((a,b)=>b.v-a.v)[0]}}
 function energia(e){const sup=e[2],ago=e[3];return ago>=45?["En riesgo",1,"var(--ate)",`${CUANTOS(ago,e[0])} dijo sentirse agotad${e[0]>=10?"o":"a"}`.replace(/^la/,"La").replace(/^el/,"El").replace(/^pocas/,"Pocas").replace(/^alrededor/,"Alrededor").replace(/^cerca/,"Cerca"),ago]:sup>=45?["Bajo presión",2,"var(--reg)",`${CUANTOS(sup,e[0])} dijo haber sentido estrés o agobio`.replace(/^la/,"La").replace(/^el/,"El").replace(/^pocas/,"Pocas").replace(/^alrededor/,"Alrededor").replace(/^cerca/,"Cerca"),sup]:["Sostenible",3,"var(--bien)","La mayoría trabaja con energía",0]}
-function pinta(){if(!D)return;const G=grupo(),AVG=100/12,K=$("#g").value+(SUB?":"+SUB:"");
+function pinta(){if(!D)return;$("#cfg").hidden=$("#g").value!=="dir";const G=grupo(),AVG=100/12,K=$("#g").value+(SUB?":"+SUB:"");
   const chips=G.subs?`<div class="chips">${[null,...G.subs.map(x=>x.n)].map(x=>`<button data-sub="${x?esc(x):""}" aria-pressed="${(SUB||null)===x}">${x?esc(x):"Todo"}</button>`).join("")}</div>`:"";
   if(G.chico){const A=G.area,c=claves(A.r,AVG);
     $("#m").innerHTML=`<p class="quien">${esc(G.quien)} · ${esc(G.n)}</p><h1>Tu equipo, en un minuto</h1>
@@ -229,14 +249,15 @@ function pinta(){if(!D)return;const G=grupo(),AVG=100/12,K=$("#g").value+(SUB?":
   <div class="claves">${c.pri.map((p,i)=>kclave(p,i===0?"1 · Lo primero":"2 · Lo siguiente",false,true,dirT&&ideasDir(p))).join("")}${c.pro?kclave(c.pro,"3 · Lo que funciona",true,true,dirT&&ideasDir(c.pro,true)):""}</div>`}${PLAN(G.quien==="Director"?PER.dg:G.quien==="Líder de equipo"?PER.cedis:null)}`;
   enlaza(K)}
 function conv(P,r,e,c){const ch=charla(P,r,e),deb=EQ(x=>x[1]===SUB&&!x[0].startsWith(P.eq)),chi=deb.filter(x=>!Array.isArray(x[2])).length,acc=c.pri.map(p=>L[p.i][1][0]);
-  const asunto=P.plan?"Tu plan de esta semana":"Tus resultados de la encuesta",cuerpo=P.plan?`Hola ${P.nom}:\n\nVi tu plan de esta semana y lo que escribiste. ¿Lo platicamos 30 minutos?\n\n${DIRA.nom}`:`Hola ${P.nom}:\n\nEstuve viendo los resultados de tu área. ¿Nos damos 30 minutos esta semana para platicarlos?\n\n${DIRA.nom}`;
+  const asunto=P.plan?"Tu plan de esta semana":"Tus resultados de la encuesta",cuerpo=P.plan?`Hola ${P.nom}:\n\nVi tu plan de esta semana y lo que escribiste. ¿Lo platicamos 30 minutos?\n\n${DIRA.nom}`:`Hola ${P.nom}:\n\nEstuve viendo los resultados de tu área. ¿Nos damos 30 minutos esta semana para platicarlos?\n\n${DIRA.nom}`,en=enlaces(P,asunto,cuerpo);
   return`<h2>Tu conversación con ${esc(P.ver)}</h2><p class="sub">${esc(P.puesto)} · te reporta directo · su área: ${r[1]} personas, ${r[0]} respondieron.</p>
   <div class="conv"><div><div class="t">Lo que dicen los resultados</div><p class="lect">${ch.lect}</p>
     <div class="t">Antes de hablar con ${P.el}, piénsalo</div><ol>${ch.q.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
     <p class="sus"><b>Sus claves:</b> ${c.pri.map((p,i)=>`${i+1} · ${esc(L[p.i][0])}`).join(" &nbsp;")}${c.pro?` &nbsp;· Lo que funciona: ${esc(L[c.pro.i][0])}`:""}. ${esc(P.ver)} las ve en su reporte.</p></div>
     <div><div class="est"><span class="pill" style="background:${P.plan?"var(--bienb)":"var(--regb)"}">${P.plan?"Ya eligió su plan de esta semana":"Todavía no elige su plan de esta semana"}</span>
       ${P.plan?`<details class="su"><summary>Ver su plan</summary><ol>${acc.map(a=>`<li>${esc(a)}</li>`).join("")}</ol><q>«${esc(P.plan)}»</q><small>Lo que escribió para ti.</small></details>`:""}
-      <div class="acc">${P.plan?"":`<button class="pri" data-rec>Recordarle</button>`}<a href="mailto:colaborador${P.id}@empresa-demo.mx?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}">Escribirle</a><button data-ics>Agendar</button></div>
+      <div class="acc">${P.plan?"":`<button class="pri" data-rec>Recordarle</button>`}<a target="_blank" rel="noopener" href="${en.correo}">Correo</a>${en.men?`<a target="_blank" rel="noopener" href="${en.men}">${NCFG[CFG.msg]}</a>`:""}<a target="_blank" rel="noopener" href="${en.cita}">Agendar</a></div>
+      <p class="cap">Correo en ${TACTIL?"tu app de correo":NCFG[CFG.correo]}${en.men?`, mensaje por ${NCFG[CFG.msg]}`:""} y cita en ${NCFG[CFG.cita]}, con ${esc(P.ver)} ${P.el==="ella"?"invitada":"invitado"}. ${P.plan?"":"«Recordarle» lo envía la plataforma."}</p>
       <div class="okm" hidden></div></div>
       <label class="mio"><input type="checkbox" data-a="Platicar con ${esc(P.ver)} sobre sus resultados"><span>Agregar a mi plan: platicar con ${esc(P.ver)} esta semana</span></label>
       ${deb.length?`<p class="abajo">Debajo de ${esc(P.ver)} hay ${deb.length} líderes${chi?`; ${chi} sin resultados propios`:""}. Su seguimiento le toca a ${P.el}; tú pregúntale cómo van.</p>`:""}</div></div>`}
@@ -251,7 +272,7 @@ const PLAN=J=>`<div class="plan"><div><h3>Mi plan de esta semana</h3><p>Elige de
 function enlaza(K){document.querySelectorAll("[data-sub]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.sub||null;SUB=v===SUB?null:v;pinta();scrollTo(0,0)}));
   const P=$("#g").value==="dir"&&SUB?DIRECTOS[SUB]:null,ok=$(".okm");
   if(P){const r=$("[data-rec]");if(r)r.addEventListener("click",()=>{ok.hidden=false;ok.innerHTML=`Listo. A ${esc(P.ver)} le llega un correo de Opteamist: «Hola ${esc(P.nom)}: ${DIRA.nom} te pide elegir tu plan de esta semana», con liga directa a su plan. <i>En la maqueta no se envía nada.</i>`});
-    $("[data-ics]").addEventListener("click",()=>{ics(P);ok.hidden=false;ok.textContent="Se descargó la cita para tu calendario: mañana o el siguiente día hábil, 10:00, 30 minutos. Muévela a donde te acomode."})}
+  }
   const KEY="esencial-plan-"+K;let sel=[];try{sel=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(_){}
   const pl=$("#pl");if(!pl)return;const tx=$("#ctx");if(tx){try{tx.value=localStorage.getItem(KEY+"-ctx")||""}catch(_){}tx.addEventListener("input",()=>{try{localStorage.setItem(KEY+"-ctx",tx.value)}catch(_){}})}
   const plan=()=>{pl.innerHTML=sel.length?`<ol>${sel.map(a=>`<li>${esc(a)}</li>`).join("")}</ol>`:`<p class="vac">Todavía no eliges ninguna. Márcalas arriba.</p>`};
