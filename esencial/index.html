@@ -60,6 +60,23 @@ h2{font-size:24px;margin:22px 0 4px}
 .plan .rec{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#E5E7EB;margin-top:10px}
 .plan .hist{font-size:12.5px;color:#9CA3AF;margin-top:10px}
 .prot{background:#fff;border:1px dashed var(--mute);padding:18px;margin-top:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.chips button{border:1px solid var(--ink);background:#fff;padding:7px 11px;font-size:13.5px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.aviso{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--ink);padding:14px 16px;margin-bottom:14px;font-size:14.5px}
+.aviso b{display:block;font-family:"STK Serif",Georgia,serif;font-weight:300;font-size:20px;margin-bottom:4px}
+.dos{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:4px}
+.lst{background:#fff;border:1px solid var(--rule);padding:6px 16px}
+.lst .it{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--rule);font-size:14px}
+.lst .it:first-child{border-top:0}
+.lst .it svg{width:26px;height:26px}
+.lst .it small{color:var(--mute);font-size:12.5px;display:block}
+.lst .it b{font-weight:600;font-size:15px}
+.lst button.it{width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer;font:inherit}
+.lid{background:#fff;border:1px solid var(--rule);padding:14px 16px;font-size:14px}
+.lid b{display:block;font-family:"STK Serif",Georgia,serif;font-weight:300;font-size:30px;line-height:1.1}
+.lid p{margin:8px 0 0;color:var(--ink2)}
+@media (max-width:900px){.dos{grid-template-columns:1fr}}
 @media (max-width:900px){
   .top{padding:10px 16px}
   .top select{flex-basis:100%;order:3}
@@ -77,6 +94,7 @@ h2{font-size:24px;margin:22px 0 4px}
   <img src="../logo.png" alt="Opteamist">
   <select id="g" aria-label="Ver como">
     <option value="lid">Líder · Supervisor de Almacén · Monterrey · Nocturno</option>
+    <option value="lidp">Líder con equipo de menos de 5 · Coordinador de Zona · Guadalajara</option>
     <option value="dir">Director · Comercial</option>
     <option value="org">Recursos Humanos · toda la organización</option>
   </select>
@@ -106,44 +124,71 @@ const CARA=k=>{const c={bien:"#439B00",reg:"#C99A00",ate:"#A700D3"}[k],m={bien:"
   return`<svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="27" fill="${c}" opacity=".14"/><circle cx="29" cy="29" r="27" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="21" cy="24" r="2.8" fill="${c}"/><circle cx="37" cy="24" r="2.8" fill="${c}"/><path d="${m}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/></svg>`};
 const BAT=(n,c)=>`<svg viewBox="0 0 58 58"><rect x="6" y="17" width="42" height="24" rx="4" fill="none" stroke="${c}" stroke-width="2.5"/><rect x="49" y="24" width="4" height="10" rx="1.5" fill="${c}"/>${[0,1,2].map(i=>i<n?`<rect x="${10+i*12.5}" y="21" width="10" height="16" rx="1.5" fill="${c}"/>`:"").join("")}</svg>`;
 const BATMINI=`<svg viewBox="0 0 20 12" width="18" height="11"><rect x="1" y="1" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="17" y="4" width="2" height="4" rx=".8" fill="currentColor"/><rect x="3" y="3" width="4" height="6" fill="currentColor"/><rect x="8" y="3" width="4" height="6" fill="currentColor"/></svg>`;
-let D=null;
+let D=null,SUB=null;
 fetch("../datos.json").then(r=>r.json()).then(j=>{D=j;pinta()});
-$("#g").addEventListener("change",pinta);
+$("#g").addEventListener("change",()=>{SUB=null;pinta()});
+const AREA=n=>{const k="1:"+D.dims[1].values.indexOf(n);return{n,r:D.cubo[k],e:D.energia.cubo[k]}};
+const DIR=n=>{const k="0:"+D.dims[0].values.indexOf(n);return{n,r:D.cubo[k],e:D.energia.cubo[k]}};
+const AREAS=dir=>Object.keys(D.area_dir).filter(a=>D.area_dir[a]===dir);
+const EQ=(f)=>D.equipos.filter(f);
+function lideres(f){const E=EQ(f);return{total:E.length,chicos:E.filter(x=>!Array.isArray(x[2])).length}}
 function grupo(){const g=$("#g").value;
-  if(g==="org")return{n:"Toda la organización",quien:"Recursos Humanos",r:D.cubo[""],e:D.energia.cubo[""],tu:"La organización"};
-  if(g==="dir"){const k="0:"+D.dims[0].values.indexOf("Comercial");return{n:"Comercial",quien:"Director",r:D.cubo[k],e:D.energia.cubo[k],tu:"Tu dirección"}}
-  const t=D.equipos.find(x=>x[0]==="Supervisor de Almacén · Monterrey · Nocturno"&&Array.isArray(x[2]));return{n:"Supervisor de Almacén · Monterrey · Nocturno",quien:"Líder de equipo",r:t[2],e:t[2][38],tu:"Tu equipo"}}
-function pinta(){if(!D)return;const G=grupo(),r=G.r,e=G.e,AVG=100/12,K=$("#g").value;
-  if(!r||r[0]<5){$("#m").innerHTML=`<div class="prot">Este grupo tiene menos de 5 respuestas. Para cuidar la confidencialidad, no se muestra por separado.</div>`;return}
-  const idx=r[2],nv=NIV(idx),sup=e[2],ago=e[3];
-  const en=ago>=45?["En riesgo",1,"var(--ate)","Muchas personas dijeron sentirse agotadas"]:sup>=45?["Bajo presión",2,"var(--reg)","Muchas personas dijeron sentir estrés o agobio"]:["Sostenible",3,"var(--bien)","La mayoría trabaja con energía"];
-  const pal=D.palancas.map((p,i)=>({...p,i,v:r[11+i]})).filter(p=>p.v!=null),vs=pal.map(p=>p.v).sort((a,b)=>a-b),med=vs[Math.floor(vs.length/2)];
-  const pri=pal.filter(p=>p.peso>=AVG&&p.v<med).sort((a,b)=>a.v-b.v||b.peso-a.peso).slice(0,2);
-  const pro=pal.filter(p=>p.peso>=AVG&&p.v>=med).sort((a,b)=>b.peso-a.peso)[0]||pal.slice().sort((a,b)=>b.v-a.v)[0];
-  const frase1={bien:`${G.tu} está comprometid${G.tu==="Tu equipo"?"o":"a"}`,reg:`El compromiso de ${G.tu.toLowerCase()} es regular`,ate:`${G.tu} necesita atención: el compromiso está bajo`}[nv[0]];
-  const frase2=en[1]===3?", y con energía para sostenerlo.":en[1]===2?`, pero ${en[0]==="Bajo presión"?"bajo presión":""}: el ${sup}% dijo haber sentido estrés o agobio.`:`, y la energía está en riesgo: el ${ago}% dijo sentirse agotado.`;
-  const k=(p,num,fz)=>{const filo=(p.pe??0)>=AVG;return`<div class="k${fz?" fz":""}"><div class="n">${num}</div><h3>${esc(L[p.i][0])}</h3><p class="q">Palanca: ${esc(p.n)}</p>
-    <div class="mini"><span>${p.v}% favorable</span><span class="bar"><i style="width:${p.v}%;background:${fz?"var(--bien)":"var(--ate)"}"></i></span></div>
-    ${!fz&&filo?`<span class="bat">${BATMINI} También cuida la energía</span>`:""}
-    <ul class="ideas">${(fz?[ "Dile a tu equipo que esto funciona y quién lo hace posible","Cuídalo cuando haya cambios (de jefe, de turno, de sistema)"]:L[p.i][1]).map((t,j)=>`<li><label><input type="checkbox" data-a="${esc(t)}"><span>${esc(t)}</span></label></li>`).join("")}</ul>
-    <div class="adap">${fz?"Lo que hay que cuidar.":"Elige la que te quede; adáptala a la realidad de tu operación."}</div></div>`};
+  if(g==="org"){const base={n:"Toda la organización",quien:"Recursos Humanos",r:D.cubo[""],e:D.energia.cubo[""],tu:"La organización",subs:D.dims[0].values.map(DIR),subt:"Por dirección",lid:lideres(()=>true)};
+    return SUB?{...base,...DIR(SUB),tu:"Esta dirección",n:SUB}:base}
+  if(g==="dir"){const base={...DIR("Comercial"),quien:"Director",tu:"Tu dirección",subs:AREAS("Comercial").map(AREA),subt:"Por área",lid:lideres(x=>D.area_dir[x[1]]==="Comercial")};
+    return SUB?{...base,...AREA(SUB),tu:"Esta área",n:SUB}:base}
+  if(g==="lidp"){const t=D.equipos.find(x=>x[0]==="Coordinador de Zona · Guadalajara"&&!Array.isArray(x[2]));return{n:t[0],quien:"Líder de equipo",chico:true,area:AREA(t[1]),tu:"Tu equipo"}}
+  const t=D.equipos.find(x=>x[0]==="Supervisor de Almacén · Monterrey · Nocturno"&&Array.isArray(x[2]));return{n:t[0],quien:"Líder de equipo",r:t[2],e:t[2][38],tu:"Tu equipo"}}
+// Cuántos, sin exponer a nadie: número exacto desde 10 respuestas; con menos, una aproximación en palabras
+const CUANTOS=(pct,n)=>n>=10?`el ${pct}%`:pct<20?"pocas personas":pct<40?"alrededor de un tercio":pct<60?"cerca de la mitad":"la mayoría";
+function claves(r,AVG){const pal=D.palancas.map((p,i)=>({...p,i,v:r[11+i]})).filter(p=>p.v!=null),vs=pal.map(p=>p.v).sort((a,b)=>a-b),med=vs[Math.floor(vs.length/2)];
+  return{pri:pal.filter(p=>p.peso>=AVG&&p.v<med).sort((a,b)=>a.v-b.v||b.peso-a.peso).slice(0,2),pro:pal.filter(p=>p.peso>=AVG&&p.v>=med).sort((a,b)=>b.peso-a.peso)[0]||pal.slice().sort((a,b)=>b.v-a.v)[0]}}
+function energia(e){const sup=e[2],ago=e[3];return ago>=45?["En riesgo",1,"var(--ate)",`${CUANTOS(ago,e[0])} dijo sentirse agotad${e[0]>=10?"o":"a"}`.replace(/^la/,"La").replace(/^el/,"El").replace(/^pocas/,"Pocas").replace(/^alrededor/,"Alrededor").replace(/^cerca/,"Cerca"),ago]:sup>=45?["Bajo presión",2,"var(--reg)",`${CUANTOS(sup,e[0])} dijo haber sentido estrés o agobio`.replace(/^la/,"La").replace(/^el/,"El").replace(/^pocas/,"Pocas").replace(/^alrededor/,"Alrededor").replace(/^cerca/,"Cerca"),sup]:["Sostenible",3,"var(--bien)","La mayoría trabaja con energía",0]}
+function pinta(){if(!D)return;const G=grupo(),AVG=100/12,K=$("#g").value+(SUB?":"+SUB:"");
+  const chips=G.subs?`<div class="chips">${[null,...G.subs.map(x=>x.n)].map(x=>`<button data-sub="${x?esc(x):""}" aria-pressed="${(SUB||null)===x}">${x?esc(x):"Todo"}</button>`).join("")}</div>`:"";
+  if(G.chico){const A=G.area,c=claves(A.r,AVG);
+    $("#m").innerHTML=`<p class="quien">${esc(G.quien)} · ${esc(G.n)}</p><h1>Tu equipo, en un minuto</h1>
+    <div class="aviso"><b>Tu equipo tiene menos de 5 respuestas</b>Para cuidar la confidencialidad, no tiene resultados propios: nadie puede ver cómo salió. Tus claves salen de tu área, ${esc(A.n)}, y son igual de útiles para tu equipo. Lo importante es elegir qué vas a hacer.</div>
+    <h2>Tus 3 claves</h2><p class="sub">Lo que más pesa en el compromiso y hoy sale más bajo en tu área, y algo que funciona. Marca las ideas que quieras probar esta semana.</p>
+    <div class="claves">${c.pri.map((p,i)=>kclave(p,i===0?"1 · Lo primero":"2 · Lo siguiente",false,false)).join("")}${kclave(c.pro,"3 · Lo que funciona",true,false)}</div>${PLAN}`;
+    enlaza(K);return}
+  const r=G.r,e=G.e;
+  if(!r||r[0]<5){$("#m").innerHTML=chips+`<div class="prot">Este grupo tiene menos de 5 respuestas. Para cuidar la confidencialidad, no se muestra por separado.</div>`;enlaza(K);return}
+  const idx=r[2],nv=NIV(idx),en=energia(e),c=claves(r,AVG);
+  const tuEq=G.tu==="Tu equipo",fem=!tuEq;
+  const frase1={bien:`${G.tu} está comprometid${fem?"a":"o"}`,reg:`El compromiso de ${G.tu.toLowerCase()} es regular`,ate:`${G.tu} necesita atención: el compromiso está bajo`}[nv[0]];
+  const enLow=en[3].charAt(0).toLowerCase()+en[3].slice(1);
+  const frase2=en[1]===3?", y con energía para sostenerlo.":en[1]===2?`, pero bajo presión: ${enLow}.`:`, y la energía está en riesgo: ${enLow}.`;
+  const subs=G.subs&&!SUB?G.subs.map(x=>({...x,ok:x.r&&x.r[0]>=5})).sort((a,b)=>(a.ok?a.r[2]:999)-(b.ok?b.r[2]:999)):null;
   $("#m").innerHTML=`<p class="quien">${esc(G.quien)} · ${esc(G.n)} · ${r[0]} de ${r[1]} personas respondieron</p>
-  <h1>${esc(G.tu)}, en un minuto</h1>
+  <h1>${esc(G.tu)}, en un minuto</h1>${chips}
   <div class="fila1">
     <div class="c"><div class="t">Compromiso</div><div class="big">${CARA(nv[0])}<div><b>${idx}%</b><span style="color:${nv[2]}">${nv[1]}</span></div></div>
       <div class="esc"><i style="background:var(--bienb)">Bien · 70% o más</i><i style="background:var(--regb)">Regular · 50 a 69%</i><i style="background:var(--ateb)">Atención · menos de 50%</i><small>Promedio de favorables en las tres preguntas eje. Escala propuesta, por calibrar.</small></div></div>
-    <div class="c"><div class="t">Energía</div><div class="big">${BAT(en[1],en[2])}<div><b style="font-size:26px">${en[0]}</b><span style="font-weight:400;font-size:13.5px;color:var(--ink2)">${en[3]}</span></div></div>
-      <div class="esc"><i style="background:var(--bienb)">Sostenible</i><i style="background:var(--regb)">Bajo presión</i><i style="background:var(--ateb)">En riesgo</i><small>Según cuántas personas dicen sentirse con estrés o agotadas.</small></div></div>
-    <div class="c"><div class="t">En pocas palabras</div><p class="dice" style="margin:0">${frase1}${frase2}<small>Abajo, lo que más puede ayudar a ${G.tu==="Tu equipo"?"tu equipo":"este grupo"} y lo que ya funciona.</small></p></div>
+    <div class="c"><div class="t">Energía</div><div class="big">${BAT(en[1],en[2])}<div><b style="font-size:26px">${en[0]}</b><span style="font-weight:400;font-size:13.5px;color:var(--ink2)">${en[3]}.</span></div></div>
+      <div class="esc"><i style="background:var(--bienb)">Sostenible</i><i style="background:var(--regb)">Bajo presión</i><i style="background:var(--ateb)">En riesgo</i><small>${r[0]>=10?"Según cuántas personas dicen sentirse con estrés o agotadas.":"Con menos de 10 respuestas damos una aproximación en palabras, para no exponer a nadie."}</small></div></div>
+    <div class="c"><div class="t">En pocas palabras</div><p class="dice" style="margin:0">${frase1}${frase2}<small>Abajo, lo que más puede ayudar y lo que ya funciona.</small></p></div>
   </div>
-  <h2>Tus 3 claves</h2><p class="sub">Las dos cosas que más pesan en el compromiso y hoy salen más bajo, y una que funciona. Marca las ideas que quieras probar esta semana.</p>
-  <div class="claves">${pri.map((p,i)=>k(p,i===0?"1 · Lo primero":"2 · Lo siguiente",false)).join("")}${pro?k(pro,"3 · Lo que funciona",true):""}</div>
-  <div class="plan"><div><h3>Mi plan de esta semana</h3><p>Elige de 1 a 3 ideas. El lunes te escribimos para preguntarte cómo te fue y, si quieres, elegir otras.</p><div id="pl"></div></div>
+  ${subs?`<h2>Dónde poner atención</h2><p class="sub">${esc(G.subt)}, de menor a mayor compromiso. Toca uno para verlo.</p>
+  <div class="dos"><div class="lst">${subs.map(x=>x.ok?`<button class="it" data-sub="${esc(x.n)}">${CARA(NIV(x.r[2])[0])}<span>${esc(x.n)}<small>${energia(x.e)[0]} · ${x.r[0]} respuestas</small></span><b>${x.r[2]}%</b></button>`:`<div class="it"><span></span><span>${esc(x.n)}<small>Menos de 5 respuestas: no se muestra</small></span><b>—</b></div>`).join("")}</div>
+  <div class="lid"><div class="t" style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)">Tus líderes</div><b>${G.lid.total}</b>líderes con equipo${G.quien==="Director"?" en tu dirección":""}.
+    <p>${G.lid.chicos?`<strong>${G.lid.chicos}</strong> tienen equipos de menos de 5 respuestas: no verán resultados propios. Sus claves salen de su área. Vale la pena hablar con ellos para que igual elijan qué van a hacer.`:"Todos tienen equipos con resultados propios."}</p>
+    <p style="color:var(--mute);font-size:12.5px">Cuando se use el plan semanal, aquí verás cuántos ya eligieron sus acciones.</p></div></div>`:""}
+  <h2>${subs?"Las 3 claves":"Tus 3 claves"}</h2><p class="sub">Las dos cosas que más pesan en el compromiso y hoy salen más bajo, y una que funciona. Marca las ideas que quieras probar esta semana.</p>
+  <div class="claves">${c.pri.map((p,i)=>kclave(p,i===0?"1 · Lo primero":"2 · Lo siguiente",false,true)).join("")}${c.pro?kclave(c.pro,"3 · Lo que funciona",true,true):""}</div>${PLAN}`;
+  enlaza(K)}
+function kclave(p,num,fz,nums){const filo=(p.pe??0)>=100/12;return`<div class="k${fz?" fz":""}"><div class="n">${num}</div><h3>${esc(L[p.i][0])}</h3><p class="q">Palanca: ${esc(p.n)}</p>
+    ${nums?`<div class="mini"><span>${p.v}% favorable</span><span class="bar"><i style="width:${p.v}%;background:${fz?"var(--bien)":"var(--ate)"}"></i></span></div>`:""}
+    ${!fz&&filo?`<span class="bat">${BATMINI} También cuida la energía</span>`:""}
+    <ul class="ideas">${(fz?["Dile a tu equipo que esto funciona y quién lo hace posible","Cuídalo cuando haya cambios (de jefe, de turno, de sistema)"]:L[p.i][1]).map(t=>`<li><label><input type="checkbox" data-a="${esc(t)}"><span>${esc(t)}</span></label></li>`).join("")}</ul>
+    <div class="adap">${fz?"Lo que hay que cuidar.":"Elige la que te quede; adáptala a la realidad de tu operación."}</div></div>`}
+const PLAN=`<div class="plan"><div><h3>Mi plan de esta semana</h3><p>Elige de 1 a 3 ideas. El lunes te escribimos para preguntarte cómo te fue y, si quieres, elegir otras.</p><div id="pl"></div></div>
     <div><div class="rec">✉︎<span>Recordatorio cada lunes por correo, con liga directa a tu plan. Cada semana el plan empieza en blanco.</span></div><div class="hist">Tus semanas anteriores quedan guardadas durante un año. Así se ve el avance de lo que has probado.</div></div></div>`;
+function enlaza(K){document.querySelectorAll("[data-sub]").forEach(b=>b.addEventListener("click",()=>{SUB=b.dataset.sub||null;pinta();scrollTo(0,0)}));
   const KEY="esencial-plan-"+K;let sel=[];try{sel=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(_){}
-  document.querySelectorAll("[data-a]").forEach(c=>{c.checked=sel.includes(c.dataset.a);c.addEventListener("change",()=>{const a=c.dataset.a;if(c.checked){if(sel.length>=3){c.checked=false;alerta();return}sel.push(a)}else sel=sel.filter(x=>x!==a);try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(_){}plan()})});
-  function plan(){$("#pl").innerHTML=sel.length?`<ol>${sel.map(a=>`<li>${esc(a)}</li>`).join("")}</ol>`:`<p class="vac">Todavía no eliges ninguna. Márcalas arriba.</p>`}
-  function alerta(){$("#pl").insertAdjacentHTML("beforeend",'<p class="vac" style="color:#E9FF99">Máximo tres por semana: así sí se hacen.</p>')}
+  const pl=$("#pl");if(!pl)return;
+  const plan=()=>{pl.innerHTML=sel.length?`<ol>${sel.map(a=>`<li>${esc(a)}</li>`).join("")}</ol>`:`<p class="vac">Todavía no eliges ninguna. Márcalas arriba.</p>`};
+  document.querySelectorAll("[data-a]").forEach(c=>{c.checked=sel.includes(c.dataset.a);c.addEventListener("change",()=>{const a=c.dataset.a;if(c.checked){if(sel.length>=3){c.checked=false;plan();pl.insertAdjacentHTML("beforeend",'<p class="vac" style="color:#E9FF99">Máximo tres por semana: así sí se hacen.</p>');return}sel.push(a)}else sel=sel.filter(x=>x!==a);try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(_){}plan()})});
   plan()}
 </script>
 </body>
