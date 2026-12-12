@@ -52,7 +52,7 @@ ul.pl{margin:8px 0 0;padding-left:18px}
 <main id="m"><p class="sub">Cargando…</p></main>
 <script>
 // Liga del Apps Script publicado (se llena al publicarlo)
-const ENDPOINT = "";
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbylQm-wPsoIH24bd-dhwxupX-nZ_M_LszVWHvXMctBNtYmiEf5xsCs5cNp9smncpV4IjA/exec";
 const T = new URLSearchParams(location.search).get("t") || "";
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const M = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
