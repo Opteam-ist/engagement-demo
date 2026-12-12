@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lo esencial · Opteamist Engagement for Execution™ (maqueta)</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"STK Sans";src:url(../fonts/sans-400.woff) format("woff");font-weight:400}
+@font-face{font-family:"STK Sans";src:url(../fonts/sans-600.woff) format("woff");font-weight:600}
+@font-face{font-family:"STK Serif";src:url(../fonts/serif-300.woff) format("woff");font-weight:300}
+:root{--ink:#111827;--ink2:#374151;--mute:#6B7280;--rule:#E5E7EB;--paper:#F9FAFB;--lime:#E9FF99;--bien:#439B00;--bienb:#ECFFE3;--reg:#C99A00;--regb:#FFF6CC;--ate:#A700D3;--ateb:#F6E6FC}
+*{box-sizing:border-box}
+body{margin:0;font-family:"STK Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-size:15px;line-height:1.45}
+h1,h2,h3{font-family:"STK Serif",Georgia,serif;font-weight:300;margin:0}
+button{font:inherit;color:inherit}
+.maq{background:var(--lime);font-size:12.5px;padding:6px 16px;text-align:center}
+.top{display:flex;align-items:center;gap:14px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.top img{height:20px}
+.top select{font:inherit;font-size:14px;border:1px solid var(--ink);background:#fff;padding:7px 10px;max-width:100%}
+.top .sp{flex:1}
+.top a{font-size:14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:22px 24px 40px}
+.quien{font-size:13px;color:var(--mute);margin:0 0 4px}
+h1{font-size:30px;line-height:1.15;margin-bottom:16px}
+.fila1{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:14px;margin-bottom:14px}
+.c{background:#fff;border:1px solid var(--rule);padding:16px 18px}
+.c .t{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.big{display:flex;align-items:center;gap:14px}
+.big svg{width:58px;height:58px;flex:none}
+.big b{display:block;font-family:"STK Serif",Georgia,serif;font-weight:300;font-size:40px;line-height:1}
+.big span{font-size:15px;font-weight:600}
+.esc{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--ink2)}
+.esc i{font-style:normal;padding:2px 7px}
+.esc small{flex-basis:100%;color:var(--mute);font-size:11.5px}
+.dice{font-family:"STK Serif",Georgia,serif;font-weight:300;font-size:22px;line-height:1.3}
+.dice small{display:block;font-family:"STK Sans",system-ui,sans-serif;font-size:13px;color:var(--mute);margin-top:10px}
+h2{font-size:24px;margin:22px 0 4px}
+.sub{color:var(--mute);font-size:13.5px;margin:0 0 12px}
+.claves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.k{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--ate);padding:14px 16px 16px;display:flex;flex-direction:column}
+.k.fz{border-top-color:var(--bien)}
+.k .n{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.k h3{font-size:21px;line-height:1.2;margin:4px 0 6px}
+.k .q{font-size:13px;color:var(--ink2);margin:0 0 8px}
+.mini{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin-bottom:10px}
+.mini .bar{flex:1;height:6px;background:#EEF0F3;position:relative}
+.mini .bar i{position:absolute;left:0;top:0;bottom:0}
+.bat{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--ink2);background:var(--paper);padding:2px 6px;margin-bottom:8px;align-self:flex-start}
+.ideas{list-style:none;margin:0;padding:0}
+.ideas li{border-top:1px solid var(--rule)}
+.ideas label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;cursor:pointer;font-size:14px}
+.ideas input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+.adap{font-size:12px;color:var(--mute);margin-top:auto;padding-top:8px}
+.plan{background:var(--ink);color:#fff;margin-top:16px;padding:16px 18px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.plan h3{font-size:21px;margin-bottom:6px}
+.plan p{margin:0;font-size:13.5px;color:#D1D5DB}
+.plan ol{margin:6px 0 0;padding-left:20px;font-size:14px}
+.plan .vac{color:#9CA3AF;font-size:14px;margin-top:6px}
+.plan .rec{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#E5E7EB;margin-top:10px}
+.plan .hist{font-size:12.5px;color:#9CA3AF;margin-top:10px}
+.prot{background:#fff;border:1px dashed var(--mute);padding:18px;margin-top:10px}
+@media (max-width:900px){
+  .top{padding:10px 16px}
+  .top select{flex-basis:100%;order:3}
+  main{padding:16px 16px 40px}
+  h1{font-size:25px}
+  .fila1,.claves,.plan{grid-template-columns:1fr}
+  .fila1 .c:nth-child(3){order:-1}
+  .dice{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="maq">Maqueta para revisión · datos ficticios · aún no está en ningún demo</div>
+<header class="top">
+  <img src="../logo.png" alt="Opteamist">
+  <select id="g" aria-label="Ver como">
+    <option value="lid">Líder · Supervisor de Almacén · Monterrey · Nocturno</option>
+    <option value="dir">Director · Comercial</option>
+    <option value="org">Recursos Humanos · toda la organización</option>
+  </select>
+  <span class="sp"></span>
+  <a href="../#resumen">Ver el reporte completo →</a>
+</header>
+<main id="m"></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Lo que quiere decir cada palanca, en palabras de todos los días, y tres ideas para esta semana
+const L=[
+ ["Que cada quien sepa qué se espera de su trabajo",["Repasa con cada persona sus 2 o 3 resultados de la semana","Al asignar algo, di cómo se ve «bien hecho»","Cierra la semana revisando juntos lo que se logró"]],
+ ["Que tengan lo que necesitan para hacer bien su trabajo",["Pregunta qué les estorba hoy y quita una cosa","Resuelve un faltante de herramienta o información esta semana","Avisa qué no se puede resolver y por qué"]],
+ ["Que su trabajo aproveche lo que mejor saben hacer",["Pregunta a una persona en qué tarea se siente más fuerte","Asigna una tarea según el talento, no solo según el turno","Reconoce en voz alta una fortaleza que viste"]],
+ ["Que el buen trabajo se note y se diga",["Reconoce algo bien hecho una vez a la semana, con nombre y en concreto","Da las gracias por algo específico, no en general","Abre la junta pidiendo que alguien reconozca a un compañero"]],
+ ["Que sientan que te importan como personas",["Pregunta a una persona cómo está, y escucha sin prisa","Aprende qué motiva a alguien de tu equipo","Toma en cuenta algo personal al planear la semana (un horario, una carga)"]],
+ ["Platicar seguido con cada quien sobre cómo va y qué sigue",["Ten 15 minutos uno a uno con una persona: cómo va y qué sigue","Da una retroalimentación concreta esta semana","Pregunta a alguien qué le gustaría hacer después"]],
+ ["Que sus ideas se tomen en serio",["Pide una idea para mejorar algo del trabajo","Responde a una propuesta, aunque sea para decir por qué no","Prueba una idea del equipo, aunque sea pequeña"]],
+ ["Que vean cómo su trabajo ayuda a los resultados",["Cuenta a quién ayudó el trabajo del equipo esta semana","Conecta una tarea con el cliente o el paciente al que sirve","Comparte un resultado de la empresa y qué parte puso tu equipo"]],
+ ["Que todos cuiden que el trabajo salga bien",["Revisen juntos un error sin buscar culpables","Pon el ejemplo en un detalle de calidad","Reconoce a quien detectó un problema a tiempo"]],
+ ["Tener en el trabajo a alguien con quien contar",["Haz que alguien nuevo trabaje en pareja con alguien con experiencia","Da un espacio corto para convivir en el turno","Fíjate si alguien está aislado y acércate"]],
+ ["Que alguien impulse su crecimiento",["Pregunta a una persona qué le gustaría aprender este mes","Dale a alguien una tarea que lo rete un poco","Comparte una oportunidad interna con quien podría tomarla"]],
+ ["Que sigan aprendiendo cosas útiles",["Pide a alguien que enseñe al equipo algo que domina","Comparte en 5 minutos algo que aprendiste","Pregunta qué capacitación les serviría de verdad"]]];
+// Escala propuesta para el índice de compromiso (por calibrar)
+const NIV=v=>v>=70?["bien","Bien","var(--bien)","var(--bienb)"]:v>=50?["reg","Regular","var(--reg)","var(--regb)"]:["ate","Atención","var(--ate)","var(--ateb)"];
+const CARA=k=>{const c={bien:"#439B00",reg:"#C99A00",ate:"#A700D3"}[k],m={bien:"M18 34 Q29 44 40 34",reg:"M19 37 L39 37",ate:"M18 40 Q29 31 40 40"}[k];
+  return`<svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="27" fill="${c}" opacity=".14"/><circle cx="29" cy="29" r="27" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="21" cy="24" r="2.8" fill="${c}"/><circle cx="37" cy="24" r="2.8" fill="${c}"/><path d="${m}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/></svg>`};
+const BAT=(n,c)=>`<svg viewBox="0 0 58 58"><rect x="6" y="17" width="42" height="24" rx="4" fill="none" stroke="${c}" stroke-width="2.5"/><rect x="49" y="24" width="4" height="10" rx="1.5" fill="${c}"/>${[0,1,2].map(i=>i<n?`<rect x="${10+i*12.5}" y="21" width="10" height="16" rx="1.5" fill="${c}"/>`:"").join("")}</svg>`;
+const BATMINI=`<svg viewBox="0 0 20 12" width="18" height="11"><rect x="1" y="1" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="17" y="4" width="2" height="4" rx=".8" fill="currentColor"/><rect x="3" y="3" width="4" height="6" fill="currentColor"/><rect x="8" y="3" width="4" height="6" fill="currentColor"/></svg>`;
+let D=null;
+fetch("../datos.json").then(r=>r.json()).then(j=>{D=j;pinta()});
+$("#g").addEventListener("change",pinta);
+function grupo(){const g=$("#g").value;
+  if(g==="org")return{n:"Toda la organización",quien:"Recursos Humanos",r:D.cubo[""],e:D.energia.cubo[""],tu:"La organización"};
+  if(g==="dir"){const k="0:"+D.dims[0].values.indexOf("Comercial");return{n:"Comercial",quien:"Director",r:D.cubo[k],e:D.energia.cubo[k],tu:"Tu dirección"}}
+  const t=D.equipos.find(x=>x[0]==="Supervisor de Almacén · Monterrey · Nocturno"&&Array.isArray(x[2]));return{n:"Supervisor de Almacén · Monterrey · Nocturno",quien:"Líder de equipo",r:t[2],e:t[2][38],tu:"Tu equipo"}}
+function pinta(){if(!D)return;const G=grupo(),r=G.r,e=G.e,AVG=100/12,K=$("#g").value;
+  if(!r||r[0]<5){$("#m").innerHTML=`<div class="prot">Este grupo tiene menos de 5 respuestas. Para cuidar la confidencialidad, no se muestra por separado.</div>`;return}
+  const idx=r[2],nv=NIV(idx),sup=e[2],ago=e[3];
+  const en=ago>=45?["En riesgo",1,"var(--ate)","Muchas personas dijeron sentirse agotadas"]:sup>=45?["Bajo presión",2,"var(--reg)","Muchas personas dijeron sentir estrés o agobio"]:["Sostenible",3,"var(--bien)","La mayoría trabaja con energía"];
+  const pal=D.palancas.map((p,i)=>({...p,i,v:r[11+i]})).filter(p=>p.v!=null),vs=pal.map(p=>p.v).sort((a,b)=>a-b),med=vs[Math.floor(vs.length/2)];
+  const pri=pal.filter(p=>p.peso>=AVG&&p.v<med).sort((a,b)=>a.v-b.v||b.peso-a.peso).slice(0,2);
+  const pro=pal.filter(p=>p.peso>=AVG&&p.v>=med).sort((a,b)=>b.peso-a.peso)[0]||pal.slice().sort((a,b)=>b.v-a.v)[0];
+  const frase1={bien:`${G.tu} está comprometid${G.tu==="Tu equipo"?"o":"a"}`,reg:`El compromiso de ${G.tu.toLowerCase()} es regular`,ate:`${G.tu} necesita atención: el compromiso está bajo`}[nv[0]];
+  const frase2=en[1]===3?", y con energía para sostenerlo.":en[1]===2?`, pero ${en[0]==="Bajo presión"?"bajo presión":""}: el ${sup}% dijo haber sentido estrés o agobio.`:`, y la energía está en riesgo: el ${ago}% dijo sentirse agotado.`;
+  const k=(p,num,fz)=>{const filo=(p.pe??0)>=AVG;return`<div class="k${fz?" fz":""}"><div class="n">${num}</div><h3>${esc(L[p.i][0])}</h3><p class="q">Palanca: ${esc(p.n)}</p>
+    <div class="mini"><span>${p.v}% favorable</span><span class="bar"><i style="width:${p.v}%;background:${fz?"var(--bien)":"var(--ate)"}"></i></span></div>
+    ${!fz&&filo?`<span class="bat">${BATMINI} También cuida la energía</span>`:""}
+    <ul class="ideas">${(fz?[ "Dile a tu equipo que esto funciona y quién lo hace posible","Cuídalo cuando haya cambios (de jefe, de turno, de sistema)"]:L[p.i][1]).map((t,j)=>`<li><label><input type="checkbox" data-a="${esc(t)}"><span>${esc(t)}</span></label></li>`).join("")}</ul>
+    <div class="adap">${fz?"Lo que hay que cuidar.":"Elige la que te quede; adáptala a la realidad de tu operación."}</div></div>`};
+  $("#m").innerHTML=`<p class="quien">${esc(G.quien)} · ${esc(G.n)} · ${r[0]} de ${r[1]} personas respondieron</p>
+  <h1>${esc(G.tu)}, en un minuto</h1>
+  <div class="fila1">
+    <div class="c"><div class="t">Compromiso</div><div class="big">${CARA(nv[0])}<div><b>${idx}%</b><span style="color:${nv[2]}">${nv[1]}</span></div></div>
+      <div class="esc"><i style="background:var(--bienb)">Bien · 70% o más</i><i style="background:var(--regb)">Regular · 50 a 69%</i><i style="background:var(--ateb)">Atención · menos de 50%</i><small>Promedio de favorables en las tres preguntas eje. Escala propuesta, por calibrar.</small></div></div>
+    <div class="c"><div class="t">Energía</div><div class="big">${BAT(en[1],en[2])}<div><b style="font-size:26px">${en[0]}</b><span style="font-weight:400;font-size:13.5px;color:var(--ink2)">${en[3]}</span></div></div>
+      <div class="esc"><i style="background:var(--bienb)">Sostenible</i><i style="background:var(--regb)">Bajo presión</i><i style="background:var(--ateb)">En riesgo</i><small>Según cuántas personas dicen sentirse con estrés o agotadas.</small></div></div>
+    <div class="c"><div class="t">En pocas palabras</div><p class="dice" style="margin:0">${frase1}${frase2}<small>Abajo, lo que más puede ayudar a ${G.tu==="Tu equipo"?"tu equipo":"este grupo"} y lo que ya funciona.</small></p></div>
+  </div>
+  <h2>Tus 3 claves</h2><p class="sub">Las dos cosas que más pesan en el compromiso y hoy salen más bajo, y una que funciona. Marca las ideas que quieras probar esta semana.</p>
+  <div class="claves">${pri.map((p,i)=>k(p,i===0?"1 · Lo primero":"2 · Lo siguiente",false)).join("")}${pro?k(pro,"3 · Lo que funciona",true):""}</div>
+  <div class="plan"><div><h3>Mi plan de esta semana</h3><p>Elige de 1 a 3 ideas. El lunes te escribimos para preguntarte cómo te fue y, si quieres, elegir otras.</p><div id="pl"></div></div>
+    <div><div class="rec">✉︎<span>Recordatorio cada lunes por correo, con liga directa a tu plan. Cada semana el plan empieza en blanco.</span></div><div class="hist">Tus semanas anteriores quedan guardadas durante un año. Así se ve el avance de lo que has probado.</div></div></div>`;
+  const KEY="esencial-plan-"+K;let sel=[];try{sel=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(_){}
+  document.querySelectorAll("[data-a]").forEach(c=>{c.checked=sel.includes(c.dataset.a);c.addEventListener("change",()=>{const a=c.dataset.a;if(c.checked){if(sel.length>=3){c.checked=false;alerta();return}sel.push(a)}else sel=sel.filter(x=>x!==a);try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(_){}plan()})});
+  function plan(){$("#pl").innerHTML=sel.length?`<ol>${sel.map(a=>`<li>${esc(a)}</li>`).join("")}</ol>`:`<p class="vac">Todavía no eliges ninguna. Márcalas arriba.</p>`}
+  function alerta(){$("#pl").insertAdjacentHTML("beforeend",'<p class="vac" style="color:#E9FF99">Máximo tres por semana: así sí se hacen.</p>')}
+  plan()}
+</script>
+</body>
+</html>
