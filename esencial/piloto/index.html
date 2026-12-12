@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tu plan · Opteamist Engagement for Execution™ (piloto)</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"STK Sans";src:url(../../fonts/sans-400.woff) format("woff");font-weight:400}
+@font-face{font-family:"STK Sans";src:url(../../fonts/sans-600.woff) format("woff");font-weight:600}
+@font-face{font-family:"STK Serif";src:url(../../fonts/serif-300.woff) format("woff");font-weight:300}
+:root{--ink:#111827;--ink2:#374151;--mute:#6B7280;--rule:#E5E7EB;--paper:#F9FAFB;--lime:#E9FF99;--per:#99B6FF;--per9:#1E358E;--bien:#439B00;--bienb:#ECFFE3;--regb:#FFF6CC}
+*{box-sizing:border-box}
+body{margin:0;font-family:"STK Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-size:15px;line-height:1.45}
+h1,h2,h3{font-family:"STK Serif",Georgia,serif;font-weight:300;margin:0;letter-spacing:-.02em}
+button,textarea{font:inherit;color:inherit}
+.maq{background:var(--lime);font-size:12.5px;padding:6px 16px;text-align:center}
+.top{display:flex;align-items:center;gap:12px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--rule)}
+.top img{height:20px}.top span{font-size:12.5px;color:var(--mute)}
+main{max-width:760px;margin:0 auto;padding:22px 20px 48px}
+.et{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+h1{font-size:30px;line-height:1.15;margin-bottom:4px}
+.sub{color:var(--mute);margin:0 0 20px}
+h2{font-size:24px;margin:26px 0 10px}
+.c{background:#fff;border:1px solid var(--rule);padding:16px 18px;margin-bottom:12px}
+.pal .n{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.pal h3{font-size:20px;margin:2px 0 8px}
+.idea{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.idea input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+textarea{width:100%;border:1px solid var(--ink);padding:9px 11px;font-size:15px;min-height:76px;resize:vertical;background:#fff}
+.cnt{font-size:12px;color:var(--mute);text-align:right;margin-top:2px}
+.bt{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:10px 16px;font-size:15px;cursor:pointer}
+.bt.sec{background:#fff;color:var(--ink)}
+.bt:disabled{opacity:.5;cursor:default}
+.acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acc a{border:1px solid var(--ink);background:#fff;color:var(--ink);padding:10px 16px;font-size:15px;text-decoration:none}
+.ok{border-left:3px solid var(--bien);padding:2px 0 2px 10px;margin-top:10px;font-size:14px;color:var(--ink2)}
+.err{border-left:3px solid #A700D3;padding:2px 0 2px 10px;margin-top:10px;font-size:14px}
+.msj{background:var(--paper);padding:9px 11px;margin-top:8px;font-size:14.5px}.msj small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px}
+.oscuro{background:var(--ink);color:#fff}.oscuro .cnt,.oscuro .sub{color:#9CA3AF}
+.oscuro textarea{border:0}
+ul.pl{margin:8px 0 0;padding-left:18px}
+.q{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;background:var(--per);color:var(--per9);font-weight:600;font-size:13px;margin-right:8px}
+.nota{font-size:13px;color:var(--mute);margin-top:22px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="maq">Piloto de prueba · se guarda de verdad y manda correos · caduca el 31 de enero de 2027</div>
+<div class="top"><img src="../../logo.png" alt="Opteamist"><span>Engagement for Execution™</span></div>
+<main id="m"><p class="sub">Cargando…</p></main>
+<script>
+// Liga del Apps Script publicado (se llena al publicarlo)
+const ENDPOINT = "";
+const T = new URLSearchParams(location.search).get("t") || "";
+const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const M = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fsem = s => { const [y, m, d] = String(s).slice(0, 10).split("-").map(Number); return `Semana del ${d} de ${M[m - 1]}`; };
+const fdia = f => { const d = new Date(f); return `${d.getDate()} de ${M[d.getMonth()]}`; };
+// Las palancas del equipo de prueba (Supervisor de Almacén · Monterrey · Nocturno) y sus ideas para la semana
+const PAL = [
+  ["1 · Lo primero", "Que sientan que te importan como personas", ["Pregunta a una persona cómo está, y escucha sin prisa", "Aprende qué motiva a alguien de tu equipo", "Toma en cuenta algo personal al planear la semana (un horario, una carga)"]],
+  ["2 · Lo siguiente", "Platicar seguido con cada quien sobre cómo va y qué sigue", ["Ten 15 minutos uno a uno con una persona: cómo va y qué sigue", "Da una retroalimentación concreta esta semana", "Pregunta a alguien qué le gustaría hacer después"]],
+  ["3 · Lo que funciona", "Que vean cómo su trabajo ayuda a los resultados", ["Dile a tu equipo que esto funciona y quién lo hace posible", "Cuídalo cuando haya cambios (de jefe, de turno, de sistema)"]]
+];
+let D = null;
+
+async function carga() {
+  if (!ENDPOINT) return $("#m").innerHTML = `<h1>Piloto en preparación</h1><p class="sub">Esta página se conecta en cuanto se publique el script.</p>`;
+  if (!T) return $("#m").innerHTML = `<h1>Entra con tu enlace personal</h1><p class="sub">Lo encuentras en el botón de cualquier correo del programa.</p>`;
+  try { D = await (await fetch(ENDPOINT + "?t=" + encodeURIComponent(T))).json(); } catch (e) { D = { error: "red" }; }
+  if (D.error) return $("#m").innerHTML = `<h1>${D.error === "caducado" ? "El piloto ya cerró" : D.error === "liga" ? "Esta liga no es válida" : "No pudimos cargar tu plan"}</h1><p class="sub">${D.error === "red" ? "Revisa tu conexión y vuelve a intentarlo." : ""}</p>`;
+  pinta();
+}
+async function manda(b) {
+  const r = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(Object.assign({ t: T }, b)) });
+  return r.json();
+}
+function hilo(ms, yoId, otro) {
+  return ms.length ? ms.map(m => `<div class="msj">${esc(m.texto)}<small>${m.de === yoId ? "Tú" : esc(otro)} · ${fdia(m.fecha)}</small></div>`).join("") : `<p class="sub" style="margin:4px 0 0">Todavía no hay mensajes esta semana.</p>`;
+}
+function caja(id, max, ph) { return `<textarea id="${id}" maxlength="${max}" placeholder="${esc(ph)}"></textarea><div class="cnt">0 / ${max}</div>`; }
+function contador() { document.querySelectorAll("textarea[maxlength]").forEach(t => { const c = t.nextElementSibling; t.oninput = () => c.textContent = `${t.value.length} / ${t.maxLength}`; }); }
+
+function pinta() {
+  const y = D.yo, sem = fsem(D.semana);
+  let h = `<p class="et">${esc(y.puesto)}</p><h1>${y.rol === "rh" ? "Hola." : `Hola, ${esc(y.nombre)}.`}</h1><p class="sub">${sem}</p>`;
+  if (y.rol === "lider") h += vistaLider();
+  if (y.rol === "jefe") h += vistaJefe();
+  if (y.rol === "rh") h += vistaRH();
+  h += `<p class="nota">${y.rol === "rh" ? "Recursos Humanos ve números de la población, nunca planes ni mensajes individuales." : y.rol === "lider" ? `Tu seguimiento lo ven solo tú y ${esc(D.jefe?.nombre || "tu jefe")}, tu jefe.` : "Los planes y mensajes de tu equipo los ven solo ustedes."}</p>`;
+  $("#m").innerHTML = h; contador(); enlaza();
+}
+function vistaLider() {
+  const p = D.plan, sel = new Set(p ? p.acciones : []), J = D.jefe;
+  let h = `<h2>Tus 3 palancas</h2><p class="sub" style="margin:-4px 0 12px">Elige de 1 a 3 ideas para probar esta semana.</p>`;
+  h += PAL.map(([n, t, ideas]) => `<div class="c pal"><div class="n">${n}</div><h3>${esc(t)}</h3>${ideas.map(i => `<label class="idea"><input type="checkbox" value="${esc(i)}" ${sel.has(i) ? "checked" : ""}><span>${esc(i)}</span></label>`).join("")}</div>`).join("");
+  h += `<div class="c oscuro"><h3 style="font-size:22px">Mi plan de esta semana</h3><p class="sub" style="margin:6px 0 10px">Tu plan lo verá ${esc(J?.nombre || "tu jefe")}, tu jefe. Si quieres, cuéntale por qué elegiste estas ideas:</p>${caja("ctx", 400, "Una o dos líneas: qué pasó en tu equipo que te hizo elegirlas.")}
+    <div class="acc"><button class="bt sec" id="guardar">${p ? "Actualizar mi plan" : "Guardar mi plan"}</button></div><div id="okp"></div></div>`;
+  if (J) h += `<h2>Esta semana con ${esc(J.nombre)}</h2><div class="c">${hilo(D.mensajes, D.yo.id, J.nombre)}<div style="margin-top:12px">${caja("resp", 280, "Escribe aquí. Lo verá " + J.nombre + ".")}</div><div class="acc"><button class="bt" id="responder">Enviar</button></div><div id="okr"></div></div>`;
+  if (D.anteriores && D.anteriores.length) h += `<h2>Semanas anteriores</h2>${D.anteriores.map(a => `<div class="c"><b>${fsem(a.semana)}</b><ul class="pl">${a.acciones.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${a.contexto ? `<p class="sub" style="margin:6px 0 0"><i>«${esc(a.contexto)}»</i></p>` : ""}</div>`).join("")}`;
+  return h;
+}
+function vistaJefe() {
+  const ds = D.directos || [];
+  return `<h2>Tu equipo directo</h2>` + ds.map(d => {
+    const p = d.plan;
+    return `<div class="c" data-d="${d.id}"><p class="et" style="margin:0">${esc(d.puesto)}</p><h3 style="font-size:22px;margin:2px 0 8px">${esc(d.nombre)} ${esc(d.apellido)}</h3>
+      <span class="pill" style="background:${p ? "var(--bienb)" : "var(--regb)"}">${p ? "Ya eligió su plan de esta semana" : "Todavía no elige su plan de esta semana"}</span>
+      ${p ? `<ul class="pl">${p.acciones.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${p.contexto ? `<p style="margin:8px 0 0"><i>«${esc(p.contexto)}»</i></p><p class="sub" style="margin:2px 0 0;font-size:12.5px">Lo que escribió para ti.</p>` : ""}` : ""}
+      <p class="et" style="margin:16px 0 0">Mensajes de esta semana</p>${hilo(d.mensajes, D.yo.id, d.nombre)}
+      <div class="acc">${p ? "" : `<button class="bt" data-rec="${d.id}">Recordarle</button>`}<button class="bt sec" data-esc="${d.id}">Escribirle</button><a target="_blank" rel="noopener" data-ag="${d.id}" href="${cita(d)}">Agendar uno a uno</a></div>
+      <div data-caja="${d.id}" hidden style="margin-top:10px">${caja("m" + d.id, 280, "Por ejemplo: vi tu plan; ¿cómo te fue con el uno a uno?")}<div class="acc"><button class="bt" data-env="${d.id}">Enviar</button></div></div>
+      <div data-ok="${d.id}"></div></div>`;
+  }).join("");
+}
+function vistaRH() {
+  const r = D.resumen || {};
+  return `<h2>Esta semana</h2><div class="c">${r.lideres >= r.minimo ? `<p><span class="q">${r.conPlan}</span>de ${r.lideres} líderes eligieron su plan.</p><p><span class="q">${r.mensajes}</span>mensajes entre jefes y líderes.</p>` :
+    `<p style="margin:0">Con menos de ${r.minimo} líderes en un grupo no mostramos cifras, para no exponer a nadie.</p><p class="sub" style="margin:10px 0 0">En un cliente, aquí verías por dirección cuántos líderes eligieron su plan, cuántos mensajes hubo y en qué palancas trabajan.</p>`}</div>`;
+}
+function cita(d) {
+  const a = new Date(); do { a.setDate(a.getDate() + 1); } while (a.getDay() === 0 || a.getDay() === 6); a.setHours(10, 0, 0, 0);
+  const b = new Date(a.getTime() + 18e5), z = n => String(n).padStart(2, "0"), g = x => `${x.getFullYear()}${z(x.getMonth() + 1)}${z(x.getDate())}T${z(x.getHours())}${z(x.getMinutes())}00`;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Uno a uno: seguimiento de tu plan")}&dates=${g(a)}/${g(b)}&ctz=${encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone)}&details=${encodeURIComponent("Platiquemos tus resultados de la encuesta y cómo vas con tu plan.")}&add=${encodeURIComponent(d.correo)}`;
+}
+function enlaza() {
+  const marcas = [...document.querySelectorAll(".idea input")];
+  marcas.forEach(i => i.onchange = () => { if (marcas.filter(x => x.checked).length > 3) { i.checked = false; alertaPlan("Elige máximo 3 ideas."); } });
+  const ctx = $("#ctx"); if (ctx && D.plan) { ctx.value = D.plan.contexto || ""; ctx.dispatchEvent(new Event("input")); }
+  const g = $("#guardar");
+  if (g) g.onclick = async () => {
+    const acc = marcas.filter(x => x.checked).map(x => x.value);
+    if (!acc.length) return alertaPlan("Marca al menos una idea.");
+    g.disabled = true; g.textContent = "Guardando…";
+    const r = await manda({ accion: "plan", acciones: acc, contexto: ctx.value });
+    if (r.ok) { const nuevo = !D.plan; D.plan = r.plan; g.textContent = "Actualizar mi plan"; $("#okp").innerHTML = `<p class="ok" style="color:#fff">Guardado.${nuevo ? ` A ${esc(D.jefe?.nombre || "tu jefe")} le llega un aviso por correo.` : ""}</p>`; }
+    else $("#okp").innerHTML = `<p class="err">No se pudo guardar. Intenta de nuevo.</p>`;
+    g.disabled = false;
+  };
+  const rs = $("#responder");
+  if (rs) rs.onclick = async () => {
+    const t = $("#resp").value.trim(); if (!t) return;
+    rs.disabled = true; const r = await manda({ accion: "mensaje", para: D.jefe.id, texto: t }); rs.disabled = false;
+    if (r.ok) { D.mensajes.push({ texto: t, de: D.yo.id, fecha: new Date() }); pinta(); $("#okr").innerHTML = `<p class="ok">Enviado. A ${esc(D.jefe.nombre)} le llega un aviso por correo.</p>`; }
+    else $("#okr").innerHTML = `<p class="err">No se pudo enviar.</p>`;
+  };
+  document.querySelectorAll("[data-rec]").forEach(b => b.onclick = async () => {
+    b.disabled = true; const r = await manda({ accion: "recordar", para: b.dataset.rec });
+    $(`[data-ok="${b.dataset.rec}"]`).innerHTML = r.ok ? `<p class="ok">Listo: le llegó un correo para elegir su plan.</p>` : `<p class="err">No se pudo enviar.</p>`; b.disabled = false;
+  });
+  document.querySelectorAll("[data-esc]").forEach(b => b.onclick = () => { const c = $(`[data-caja="${b.dataset.esc}"]`); c.hidden = !c.hidden; });
+  document.querySelectorAll("[data-env]").forEach(b => b.onclick = async () => {
+    const id = b.dataset.env, t = $("#m" + id).value.trim(); if (!t) return;
+    b.disabled = true; const r = await manda({ accion: "mensaje", para: id, texto: t }); b.disabled = false;
+    if (r.ok) { D.directos.find(d => d.id === id).mensajes.push({ texto: t, de: D.yo.id, fecha: new Date() }); pinta(); $(`[data-ok="${id}"]`).innerHTML = `<p class="ok">Enviado. Le llega un aviso por correo.</p>`; }
+    else $(`[data-ok="${id}"]`).innerHTML = `<p class="err">No se pudo enviar.</p>`;
+  });
+  document.querySelectorAll("[data-ag]").forEach(a => a.addEventListener("click", () => manda({ accion: "agendar", para: a.dataset.ag })));
+}
+function alertaPlan(t) { $("#okp").innerHTML = `<p class="err" style="color:#fff">${t}</p>`; }
+carga();
+</script>
+</body>
+</html>
