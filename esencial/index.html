@@ -52,13 +52,13 @@ h2{font-size:24px;margin:22px 0 4px}
 .ideas label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;cursor:pointer;font-size:14px}
 .ideas input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
 .adap{font-size:12px;color:var(--mute);margin-top:auto;padding-top:8px}
-.plan{background:var(--ink);color:#fff;margin-top:16px;padding:16px 18px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.plan{background:#F1FFC2;color:var(--ink);border-top:4px solid #C5EB3B;margin-top:16px;padding:16px 18px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
 .plan h3{font-size:21px;margin-bottom:6px}
-.plan p{margin:0;font-size:13.5px;color:#D1D5DB}
+.plan p{margin:0;font-size:13.5px;color:var(--ink2)}
 .plan ol{margin:6px 0 0;padding-left:20px;font-size:14px}
-.plan .vac{color:#9CA3AF;font-size:14px;margin-top:6px}
-.plan .rec{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#E5E7EB;margin-top:10px}
-.plan .hist{font-size:12.5px;color:#9CA3AF;margin-top:10px}
+.plan .vac{color:var(--mute);font-size:14px;margin-top:6px}
+.plan .rec{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink2);margin-top:10px}
+.plan .hist{font-size:12.5px;color:var(--mute);margin-top:10px}
 .prot{background:#fff;border:1px dashed var(--mute);padding:18px;margin-top:10px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
 .chips button{border:1px solid var(--ink);background:#fff;padding:7px 11px;font-size:13.5px;cursor:pointer}
@@ -93,7 +93,7 @@ h2{font-size:24px;margin:22px 0 4px}
 .mio{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;cursor:pointer}
 .mio input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
 .abajo{font-size:13px;color:var(--ink2);margin-top:12px}
-.plan textarea{width:100%;box-sizing:border-box;margin-top:8px;font:inherit;font-size:14px;padding:8px 10px;border:0;min-height:64px;resize:vertical}
+.plan textarea{width:100%;box-sizing:border-box;margin-top:8px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid #C9CFD8;background:#fff;min-height:64px;resize:vertical}
 .ia{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--ate);padding:14px 16px;margin-top:14px;font-size:14px}
 .ia b{display:block;font-family:"STK Serif",Georgia,serif;font-weight:300;font-size:20px;margin-bottom:4px}
 .ia p{margin:6px 0 0}
@@ -292,7 +292,7 @@ const OBJ=(nv,c)=>{const sig={ate:"Regular",reg:"Bien",bien:"Bien"}[nv[0]],baja=
   <p style="margin:2px 0 0;font-size:15.5px">Empezaste en <b style="color:${nv[2]}">${nv[1]}</b>. Objetivo sugerido: ${txt}</p>
   <div id="objR" style="margin-top:10px">${g?`<p class="okm" style="margin:0">${g==="acepto"?"Lo aceptaste. Tu jefe lo ve junto con tu plan.":"Lo vas a ajustar con tu jefe en su siguiente plática."}</p>`:`<div class="acc" style="margin-top:0"><button class="pri" data-obj="acepto">Lo acepto</button><button data-obj="ajusto">Lo quiero ajustar</button></div>`}</div></div>`};
 const PLAN=J=>`<div class="plan"><div><h3>Mi plan de esta semana</h3><p>Elige de 1 a 3 ideas. El lunes te escribimos para preguntarte cómo te fue y, si quieres, elegir otras.</p><div id="pl"></div>
-    ${J?`<p style="margin-top:14px;color:#fff">Tu plan lo verá ${esc(J.ver)}, ${J.rol}. Si quieres, cuéntale por qué elegiste estas ideas:</p><textarea id="ctx" maxlength="400" data-cnt placeholder="Una o dos líneas: qué pasó en tu equipo que te hizo elegirlas."></textarea><div class="cnt">0 / 400</div>`:""}</div>
+    ${J?`<p style="margin-top:14px;color:var(--ink)">Tu plan lo verá ${esc(J.ver)}, ${J.rol}. Si quieres, cuéntale por qué elegiste estas ideas:</p><textarea id="ctx" maxlength="400" data-cnt placeholder="Una o dos líneas: qué pasó en tu equipo que te hizo elegirlas."></textarea><div class="cnt">0 / 400</div>`:""}</div>
     <div><div class="rec">✉︎<span>Recordatorio cada lunes por correo, con liga directa a tu plan. Cada semana el plan empieza en blanco.</span></div><div class="hist">Tus semanas anteriores quedan guardadas durante un año. Así se ve el avance de lo que has probado.</div></div></div>`;
 function enlaza(K){document.querySelectorAll("[data-sub]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.sub||null;SUB=v===SUB?null:v;pinta();scrollTo(0,0)}));
   const P=$("#g").value==="dir"&&SUB?DIRECTOS[SUB]:null,ok=$(".okm");
