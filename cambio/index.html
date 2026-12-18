@@ -32,13 +32,21 @@ h2{font-size:24px;margin:26px 0 4px}
 .c{background:#fff;border:1px solid var(--rule);padding:16px 18px}
 .c .t,.t{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
 .fila{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
+.fila2{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}
+.pf{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0 8px}
+.pfc{height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;background:var(--paper);color:var(--mute)}
+.pfc b{font-size:14px;font-weight:600}
+.pfc.ok{background:var(--bienb);color:var(--bien)}.pfc.md{background:var(--regb);color:var(--reg)}.pfc.bj{background:var(--ateb);color:var(--ate)}
+.pfc.bq{background:var(--ate);color:#fff}
+.fila2 .acc{border-top:1px solid var(--rule);padding-top:10px;margin-top:10px;font-size:14px}.fila2 .acc b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:4px;font-weight:600}
+.esc.hal{border-top:1px dashed var(--rule);padding-top:8px}.esc.hal small{display:block;color:var(--mute);font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
 .lect{font-family:"STK Serif",Georgia,serif;font-weight:300;font-size:21px;line-height:1.25;margin:2px 0 4px}
 .nota{font-size:13px;color:var(--ink2);margin:6px 0 0}
 .nota small,.mut{color:var(--mute)}
 svg text{font-family:"STK Sans",system-ui,sans-serif}
 /* SWITCH */
 .sw{background:#fff;border:1px solid var(--rule);padding:4px 16px}
-.swr{display:grid;grid-template-columns:minmax(150px,1.1fr) repeat(6,minmax(0,1fr)) minmax(150px,1.2fr);gap:4px;align-items:center;padding:9px 0;border-top:1px solid var(--rule);font-size:13.5px}
+.swr{display:grid;grid-template-columns:minmax(150px,1.1fr) repeat(5,minmax(0,1fr)) minmax(150px,1.2fr);gap:4px;align-items:center;padding:9px 0;border-top:1px solid var(--rule);font-size:13.5px}
 .swr:first-child{border-top:0}
 .swr.h{font-size:11.5px;color:var(--mute);letter-spacing:.03em}
 .swr.h span{text-align:center}
@@ -59,7 +67,7 @@ svg text{font-family:"STK Sans",system-ui,sans-serif}
 .r p{margin:0 0 10px;font-size:13.5px;color:var(--ink2)}
 .r .acc{margin-top:auto;border-top:1px solid var(--rule);padding-top:10px;font-size:14px}
 .r .acc b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:400;margin-bottom:2px}
-.inc{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--ink);padding:14px 16px;margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.inc{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--ink);padding:14px 16px;margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
 .inc .lect{font-size:19px}
 .inc p{margin:4px 0 0;font-size:13.5px;color:var(--ink2)}
 .qw{background:#E9FF99;border-top:4px solid #809400;padding:16px 18px;margin-top:16px;display:grid;grid-template-columns:1fr 1.4fr;gap:18px}
@@ -123,7 +131,7 @@ svg text{font-family:"STK Sans",system-ui,sans-serif}
 .toca .chips button{border:1px solid var(--ink);background:#fff;padding:7px 11px;font-size:13.5px;cursor:pointer}
 .toca .chips button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.tg .d{border-left:3px solid var(--ink);padding:2px 0 2px 12px}
+.tg .d{border-top:2px solid var(--ink);padding:10px 0 2px}
 .tg .d .k{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .tg .d h3{font-size:19px;line-height:1.25;margin:3px 0 6px}
 .tg .d p{margin:0;font-size:13.5px;color:var(--ink2)}
@@ -137,12 +145,12 @@ svg text{font-family:"STK Sans",system-ui,sans-serif}
 .det2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:900px){.tg,.det2{grid-template-columns:minmax(0,1fr)}.tbw{overflow-x:auto}}
 footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;font-size:12px;color:var(--mute)}
-@media (max-width:900px){.fila,.ries,.plan,.qw{grid-template-columns:minmax(0,1fr)}.pasos{grid-template-columns:minmax(0,1fr)}.pasos>*,.fila>*,.tg>*{min-width:0}.idx{position:static;display:flex;overflow-x:auto}.idx button{border-top:0;border-left:1px solid var(--rule);white-space:nowrap;width:auto}.idx .min{display:none}}
+@media (max-width:900px){.fila,.fila2,.ries,.plan,.qw{grid-template-columns:minmax(0,1fr)}.pasos{grid-template-columns:minmax(0,1fr)}.pasos>*,.fila>*,.tg>*{min-width:0}.idx{position:static;display:flex;overflow-x:auto}.idx button{border-top:0;border-left:1px solid var(--rule);white-space:nowrap;width:auto}.idx .min{display:none}}
 @media (max-width:640px){main{padding:16px 14px 40px}.top{padding:10px 14px 0}nav.tabs{padding:0 8px}h1{font-size:25px}.dos{grid-template-columns:minmax(0,1fr)}
- .swr{grid-template-columns:minmax(0,1fr) repeat(6,26px);row-gap:6px}.swr .q{grid-column:1/-1;padding-left:0}.swr.h .hq{display:none}.swr .cel{height:26px;font-size:12px}.swr.h span.cl{font-size:0}.swr.h span.cl::after{content:attr(data-k);font-size:11.5px}
+ .swr{grid-template-columns:minmax(0,1fr) repeat(5,26px);row-gap:6px}.swr .q{grid-column:1/-1;padding-left:0}.swr.h .hq{display:none}.swr .cel{height:26px;font-size:12px}.swr.h span.cl{font-size:0}.swr.h span.cl::after{content:attr(data-k);font-size:11.5px}
  .esc{grid-template-columns:minmax(0,1fr)}.it .cab{grid-template-columns:minmax(0,1fr)}.inc{grid-template-columns:minmax(0,1fr)}}
 nav.tabs{position:sticky;top:0;z-index:5}
-.valor{display:flex;gap:18px;align-items:center;justify-content:space-between;border:1px solid var(--rule);border-left:4px solid var(--ink);background:#fff;padding:16px 18px;margin:14px 0 0}.valor .lect{margin:4px 0 2px}.valor .nota{margin:4px 0 0}.valor .btn{flex:none}.valor.vac p{margin:4px 0 0;color:var(--ink2);font-size:14px}
+.valor{display:flex;gap:18px;align-items:center;justify-content:space-between;border:1px solid var(--rule);border-top:3px solid var(--ink);background:#fff;padding:16px 18px;margin:14px 0 0}.valor .lect{margin:4px 0 2px}.valor .nota{margin:4px 0 0}.valor .btn{flex:none}.valor.vac p{margin:4px 0 0;color:var(--ink2);font-size:14px}
 .gente{border:1px solid var(--rule);background:#fff;padding:18px;margin-top:22px}.gente h3{font-family:'STK Serif',serif;font-weight:500;font-size:21px;margin:4px 0 6px}
 .voces{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}.voz{background:var(--paper);padding:14px}.voz q{display:block;font-family:'STK Serif',serif;font-size:19px;line-height:1.3;quotes:"«" "»"}.voz span{display:block;font-size:12.5px;color:var(--mute);margin-top:8px}
 .gente .acc{border-top:1px solid var(--rule);padding-top:10px;font-size:14.5px}.gente .acc b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
@@ -205,7 +213,14 @@ const PATAS=[
  ["proyecto","Proyecto",["Hay plan con responsables, fechas y presupuesto.","Se revisan avances y riesgos con regularidad."]],
  ["personas","Personas",["Sabemos a qué grupos les cambia el trabajo y cómo.","Cada grupo tiene comunicación, capacitación y acompañamiento planeados."]]
 ];
-const SW=[["S","Sight","¿Ven por qué?"],["W","Will","¿Lo quieren?"],["I","Involvement","¿Se sienten parte?"],["T","Taking actions","¿Ya actúan?"],["C","Constancy","¿Se sostiene?"],["H","Halo effect","¿Suma al siguiente?"]];
+/* SWITCH: S a C van en orden, como una escalera. H (efecto halo) va aparte: lo que este cambio le deja a la organización para el siguiente. */
+const SW=[["S","Sight","¿Ven por qué?"],["W","Will","¿Lo quieren?"],["I","Involvement","¿Se sienten parte?"],["T","Taking actions","¿Ya actúan?"],["C","Constancy","¿Se sostiene?"]];
+const HALO=["H","Halo effect","¿Le suma al siguiente cambio?"];
+const SW6=[...SW,HALO];
+const ROLSW={
+ patro:{S:"Cuenta tú el porqué: qué gana el negocio y qué pasa si no cambiamos. En persona, no en un correo.",W:"Antes de pedir que lo usen, contesta lo que temen: qué ganan, qué no cambia y qué pasa con su tiempo.",I:"Dales voz en el diseño: que un grupo lo pruebe y que algo de lo que digan se note en el lanzamiento.",T:"Quita estorbos: tiempo protegido para aprender y metas que no castiguen las primeras semanas.",C:"Pide cada mes el dato de uso y reconoce en público a quien ya lo adoptó."},
+ lider:{S:"Arma con quien lo encabeza el mensaje del porqué y prueba que se entienda con tres personas de fuera del proyecto.",W:"Organiza escuchas en grupos pequeños y lleva a quien lo encabeza las tres objeciones que más se repiten.",I:"Forma un grupo piloto que pruebe y opine, y cuenta qué cambió por lo que dijeron.",T:"Baja la capacitación a primeros pasos en el puesto y acompaña las primeras semanas.",C:"Mide el uso por grupo y corrige a tiempo donde se regresan a lo de antes."}
+};
 const SWACC={
  S:"Que el patrocinador cuente el porqué del negocio y qué pasa si no cambiamos, en una junta y no en un correo.",
  W:"Escuchar sus objeciones en grupos pequeños y contestar con honestidad qué ganan y qué les preocupa.",
@@ -263,12 +278,14 @@ function calc(d){
  const debil=patas.filter(p=>p.v>0).sort((a,b)=>a.v-b.v)[0];
  const imp=d.imp.filter(i=>i.n&&i.a).map(i=>{const comp=avg(i.c);const q=i.a>=4?(comp>=3.5?"aliado":"acomp"):(comp>=3.5?"conv":"riesgo");return {...i,comp,q}});
  const tot=d.grupos.reduce((s,g)=>s+(+g.p||0),0)||1;
- const gr=d.grupos.filter(g=>g.n).map(g=>{const ix=g.s.findIndex(v=>v>0&&v<=3);return {...g,bq:ix,share:(+g.p||0)/tot}});
+ const gr=d.grupos.filter(g=>g.n).map(g=>{const ix=g.s.slice(0,5).findIndex(v=>v>0&&v<=3);return {...g,bq:ix,share:(+g.p||0)/tot}});
+ const perfil=[0,1,2,3,4,5].map(j=>{let n=0,a=0;gr.forEach(g=>{const v=g.s[j],w=+g.p||0;if(v>0&&w>0){a+=v*w;n+=w}});return n?a/n:0});
+ const prim=perfil.slice(0,5).findIndex(v=>v>0&&v<3.5),halo=perfil[5];
  const t=d.t;let cum=0,eq=null;const serie=[];
  for(let w=1;w<=26;w++){cum+=(w<=t.sem?-t.costo:0)+(t.desde&&w>=t.desde?t.dev:0);serie.push(cum);if(eq===null&&w>1&&cum>=0&&t.costo)eq=w}
  const netas=serie[25]*(+d.personas||0);
  const listo=C>0&&S>0;
- return {C,S,m:S-C,patas,debil,imp,gr,serie,eq,netas,listo};
+ return {C,S,m:S-C,patas,debil,imp,gr,perfil,prim,halo,serie,eq,netas,listo};
 }
 const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const fM=x=>{x=Math.round(x);return Math.abs(x)>=1e6?"$"+(x/1e6).toLocaleString("es-MX",{maximumFractionDigits:1})+" M":"$"+fN(x)};
@@ -288,6 +305,17 @@ function vGente(d,R){
  if(!gs.length)return "";
  const miedo=d.ia&&d.carga.miedo>=4;
  return `<div class="gente"><div class="t">Cómo lo vive la gente</div><h3>Lo que probablemente se oye en los pasillos</h3><p class="nota" style="margin-top:0"><small>Es una hipótesis que sale de dónde se atora cada grupo. Se confirma escuchando, no en una encuesta.</small></p><div class="voces">${gs.map(g=>`<div class="voz"><q>${VOZ[SW[g.bq][0]].replace(/[«»]/g,"")}</q><span>${esc(g.n)} · ${fN(g.p)} personas</span></div>`).join("")}</div>${miedo?`<p class="miedo">El miedo a perder el puesto pesa ${d.carga.miedo} de 5. Mientras nadie hable de eso, las demás acciones rinden menos.</p>`:""}<div class="acc"><b>Esta semana · quien lo encabeza</b>Tres conversaciones de 15 minutos con personas del grupo de ${esc(gs[0].n.toLowerCase())}. Pregunta qué les preocupa y qué necesitarían para intentarlo; no qué opinan del proyecto.</div></div>`;
+}
+function vSwitch(d,R){
+ const k=R.prim>=0?SW[R.prim]:null,sig=k&&SW[R.prim+1];
+ const cel=R.perfil.slice(0,5).map((v,i)=>{const c=!v?"dsp":R.prim>=0&&i>R.prim?"dsp":i===R.prim?"bq":v>=4?"ok":v>=3?"md":"bj";return `<div class="pfc ${c}"><b>${SW[i][0]}</b><span>${v?f1(v):"–"}</span></div>`}).join("");
+ return `<div class="c"><div class="t">Por dónde empezar · SWITCH</div><div class="lect">${k?`Empieza por ${k[1]}: ${NOP[k[0]].toLowerCase()}`:"Ninguna etapa flaquea"}</div><div class="pf">${cel}</div><p class="nota">${k?`SWITCH va en orden, como una escalera${sig?`: no tiene caso pedir ${sig[1]} mientras ${k[1]} flaquee`:""}. `:"Toca sostener el ritmo. "}<small>Promedio de los grupos, ponderado por personas. Abajo, el detalle por grupo y lo que le toca a cada rol.</small></p></div>`;
+}
+function vHalo(d,R){
+ const h=R.halo,hi=d.carga.historia;
+ const est=!h?["Sin dato","var(--mute)"]:h>=3.5?["Le suma al siguiente cambio","var(--bien)"]:h>=2.75?["Queda neutro para el siguiente cambio","var(--reg)"]:["Le resta al siguiente cambio","var(--ate)"];
+ const her=hi?(hi>=4?"Arranca con desventaja: los cambios anteriores se abandonaron y la gente lo recuerda.":hi<=2?"Arranca con ventaja: los cambios anteriores salieron bien.":"Arranca con lo que dejaron los anteriores, que salieron a medias."):"";
+ return `<div class="c"><div class="t">Efecto halo · aparte de la escalera</div><div class="lect" style="color:${est[1]}">${est[0]}${h?` · ${f1(h)}`:""}</div><p class="nota" style="margin-top:4px">Lo que este cambio le deja a la organización. Si la gente lo vive mal, en la siguiente iniciativa va a anticipar que se abandona; si lo vive bien, queda vacunada y más abierta. ${her}</p><div class="acc"><b>Desde hoy · quien lo encabeza</b>${SWACC.H}</div></div>`;
 }
 function vValCard(d,R){
  const V=calcV(d,R);if(!V)return `<div class="valor vac"><div class="t">Valor en riesgo</div><p>Agrega tus supuestos de beneficio y verás cuánto cuesta cada mes que se atora.</p><button class="btn" data-go="val">Agregar supuestos</button></div>`;
@@ -391,6 +419,7 @@ function toca(d,R,L,rol){
   R.gr.filter(g=>g.bq>=0).sort((a,b)=>b.p-a.p).slice(0,3).forEach(g=>{const k=SW[g.bq][0];o.push({k:`Con ${g.n.toLowerCase()}`,t:`Se atoran en ${SW[g.bq][1]}: ${SW[g.bq][2].toLowerCase()}`,p:SWACC[k],pq:PREG[k]})});
   if(!o.length)o.push({k:"Con tu equipo",t:"Mantén el ritmo",p:"Reconoce a quien ya lo usa bien y pídele que lo enseñe a otro."});
  }
+ if(R.prim>=0&&ROLSW[rol]){const k=SW[R.prim];o.unshift({k:"Por dónde empezar · SWITCH",t:`${k[1]}: ${k[2].toLowerCase()}`,p:ROLSW[rol][k[0]],pq:PREG[k[0]]})}
  return o.slice(0,3);
 }
 function vToca(d,R,L){
@@ -407,7 +436,7 @@ function vDet(){
  <div class="c"><div class="t">La mesa · lo que tiene detrás</div>${R.patas.map(p=>bar(p.l,p.v)).join("")}<p class="nota"><small>El soporte pondera el promedio y la pata más baja.</small></p></div>
  <div class="c"><div class="t">Lo que pide el cambio · el piso</div>${CARGA.filter(x=>!x[4]||d.ia).map(x=>bar(x[1],d.carga[x[0]],true)).join("")}</div></div>
  <h2>Quién lo impulsa</h2><div class="tbw"><table class="tb"><tr><th>Persona</th><th>Papel</th><th>Apoyo</th><th>Se le ve</th><th>Suma a otros</th><th>Explica el porqué</th><th>Lectura</th></tr>${R.imp.map(i=>`<tr><td>${esc(i.n)}</td><td>${esc(i.r)}</td><td class="n">${i.a}</td>${i.c.map(v=>`<td class="n">${v||"–"}</td>`).join("")}<td>${Q[i.q]}</td></tr>`).join("")}</table></div>
- <h2>Grupos</h2><div class="tbw"><table class="tb"><tr><th>Grupo</th><th>Personas</th>${SW.map(s=>`<th>${s[0]}</th>`).join("")}<th>Punto de bloqueo</th></tr>${R.gr.map(g=>`<tr><td>${esc(g.n)}</td><td class="n">${fN(g.p)}</td>${g.s.map(v=>`<td class="n">${v||"–"}</td>`).join("")}<td>${g.bq>=0?SW[g.bq][1]:"Sin bloqueo"}</td></tr>`).join("")}</table></div>
+ <h2>Grupos</h2><div class="tbw"><table class="tb"><tr><th>Grupo</th><th>Personas</th>${SW.map(s=>`<th>${s[0]}</th>`).join("")}<th>Halo</th><th>Punto de bloqueo</th></tr>${R.gr.map(g=>`<tr><td>${esc(g.n)}</td><td class="n">${fN(g.p)}</td>${g.s.map(v=>`<td class="n">${v||"–"}</td>`).join("")}<td>${g.bq>=0?SW[g.bq][1]:"Sin bloqueo"}</td></tr>`).join("")}</table></div>
  <div class="prox"><b>En la versión final</b>Quien coordina varias iniciativas o equipos las verá lado a lado: dónde se atora cada una y a quién le toca moverse. Esa vista está pensada para computadora.</div><p class="priv">La metodología de cálculo y sus ponderaciones son propias de Opteamist y se calibran con cada organización.</p>`;
  return h;
 }
@@ -424,11 +453,12 @@ function vMin(){
  <div class="c"><div class="t">Quién lo impulsa</div><div class="lect">${R.imp.filter(i=>i.q==="aliado").length} de ${R.imp.length} lo impulsan de verdad</div>${puntos(R)}</div>
  <div class="c"><div class="t">Balance de tiempo${d.ia?" · IA":""}</div><div class="lect">${R.eq?`Recuperan su tiempo en la semana ${R.eq}`:"No recuperan su tiempo en el semestre"}</div>${curva(R,d)}<p class="nota">${R.netas>0?`<b>${fN(R.netas)} horas</b> devueltas a la organización en el semestre. `:""}<small>Cuesta ${d.t.costo} h a la semana por persona durante ${d.t.sem} semanas y devuelve ${d.t.dev} h desde la semana ${d.t.desde}.</small></p></div>
  </div>`;
+ h+=`<div class="fila2">${vSwitch(d,R)}${vHalo(d,R)}</div>`;
  h+=vValCard(d,R);
  h+=vToca(d,R,L);
  h+=vGente(d,R);
- h+=`<h2>Dónde se atora cada grupo</h2><p class="sub">Metodología SWITCH. El primer elemento en 3 o menos es el punto de bloqueo: ahí empieza la intervención.</p><div class="sw"><div class="swr h"><span></span>${SW.map(s=>`<span class="cl" data-k="${s[0]}">${s[2]}</span>`).join("")}<span class="hq">Qué hacer primero</span></div>`+
- R.gr.map(g=>`<div class="swr"><div class="g">${esc(g.n)}<small>${fN(g.p)} personas</small></div>${g.s.map((v,i)=>{let c=!v?"dsp":g.bq>=0&&i>g.bq?"dsp":i===g.bq?"bq":v>=4?"ok":v===3?"md":"bj";return `<div class="cel ${c}">${v||"–"}</div>`}).join("")}<div class="q">${g.bq>=0?`<b>${SW[g.bq][1]}.</b> ${SWACC[SW[g.bq][0]]}`:"Sin bloqueo: mantener el ritmo y usarlo de ejemplo."}</div></div>`).join("")+`</div>`;
+ h+=`<h2>Dónde se atora cada grupo</h2><p class="sub">Metodología SWITCH, en orden de la S a la C. El primer elemento en 3 o menos es el punto de bloqueo: ahí empieza la intervención. El efecto halo se lee aparte.</p><div class="sw"><div class="swr h"><span></span>${SW.map(s=>`<span class="cl" data-k="${s[0]}">${s[2]}</span>`).join("")}<span class="hq">Qué hacer primero</span></div>`+
+ R.gr.map(g=>`<div class="swr"><div class="g">${esc(g.n)}<small>${fN(g.p)} personas</small></div>${g.s.slice(0,5).map((v,i)=>{let c=!v?"dsp":g.bq>=0&&i>g.bq?"dsp":i===g.bq?"bq":v>=4?"ok":v===3?"md":"bj";return `<div class="cel ${c}">${v||"–"}</div>`}).join("")}<div class="q">${g.bq>=0?`<b>${SW[g.bq][1]}.</b> ${SWACC[SW[g.bq][0]]}`:"Sin bloqueo: mantener el ritmo y usarlo de ejemplo."}</div></div>`).join("")+`</div>`;
  h+=`<h2>Los tres riesgos que lo explican</h2><p class="sub">Ordenados por lo que más pesa en el resultado. Cada uno trae una acción para esta semana.</p><div class="ries">`+
  top.map((r,i)=>`<div class="r"><div class="n">Riesgo ${i+1}</div><h3>${esc(r.t)}</h3><p>${esc(r.p)}</p><div class="acc"><b>Esta semana · ${esc(r.quien)}</b>${esc(r.a)}</div></div>`).join("")+`</div>`;
  if(d.ia)h+=`<div class="qw"><div><div class="t">Primeras victorias · IA</div><h3>Que la IA devuelva tiempo antes de pedirlo</h3><p>Con gente saturada, la adopción se gana cuando la primera semana ya les ahorra algo. Lo grande puede esperar.</p></div><ol><li>Elegir la tarea más repetitiva y odiada del grupo más grande, y resolverla con la herramienta en la semana 1.</li><li>Medir las horas ahorradas desde el primer día y contarlas en voz alta.</li><li>Decir qué se hará con ese tiempo antes de que alguien lo pregunte.</li></ol></div>`;
@@ -454,9 +484,9 @@ function vEval(){
  d.imp.map((i,x)=>`<div class="it"><div class="cab"><div class="campo" style="margin:0"><label class="l">Nombre o puesto</label><input type="text" data-arr="imp.${x}.n" value="${esc(i.n)}"></div><div class="campo" style="margin:0"><label class="l">Papel</label><select data-arr="imp.${x}.r">${["Patrocinador","Patrocinadora","Coalición","Jefe que lo lleva a su equipo","Influenciador"].map(o=>`<option ${o===i.r?"selected":""}>${o}</option>`).join("")}</select></div><button class="btn x" data-del="imp.${x}" aria-label="Quitar">Quitar</button></div>
  <div class="mini"><div class="esc"><div class="e"><b>Apoyo</b></div>${seg(`imp.${x}.a`,i.a,"Apoyo")}</div>${["Se le ve","Suma a otros","Explica el porqué"].map((l,j)=>`<div class="esc"><div class="e"><b>${l}</b></div>${seg(`imp.${x}.c.${j}`,i.c[j],l)}</div>`).join("")}</div></div>`).join("")+
  `</div><div style="margin-top:10px"><button class="btn" data-add="imp">Agregar persona</button></div>`}
- if(p===4){h+=`<h2>Los grupos</h2><p class="sub">Para cada grupo al que le cambia el trabajo, qué tan presente está cada elemento de SWITCH, del 1 al 5.</p><div class="lista">`+
+ if(p===4){h+=`<h2>Los grupos</h2><p class="sub">Para cada grupo al que le cambia el trabajo, qué tan presente está cada elemento de SWITCH, del 1 al 5. De la S a la C van en orden; el efecto halo es lo que el cambio le deja al grupo para el siguiente.</p><div class="lista">`+
  d.grupos.map((g,x)=>`<div class="it"><div class="cab"><div class="campo" style="margin:0"><label class="l">Grupo</label><input type="text" data-arr="grupos.${x}.n" value="${esc(g.n)}"></div><div class="campo" style="margin:0"><label class="l">Personas</label><input type="number" min="0" data-arrn="grupos.${x}.p" value="${g.p||""}"></div><button class="btn x" data-del="grupos.${x}">Quitar</button></div>
- <div class="mini">${SW.map((s,j)=>`<div class="esc"><div class="e"><b>${s[0]} · ${s[2]}</b></div>${seg(`grupos.${x}.s.${j}`,g.s[j],s[1])}</div>`).join("")}</div></div>`).join("")+
+ <div class="mini">${SW6.map((s,j)=>`<div class="esc${j===5?" hal":""}"><div class="e">${j===5?"<small>Aparte · efecto halo</small>":""}<b>${s[0]} · ${s[2]}</b></div>${seg(`grupos.${x}.s.${j}`,g.s[j],s[1])}</div>`).join("")}</div></div>`).join("")+
  `</div><div style="margin-top:10px"><button class="btn" data-add="grupos">Agregar grupo</button></div>`}
  if(p===5){const t=d.t;h+=`<h2>Tiempo</h2><p class="sub">Cuánto le cuesta a cada persona aprender y cuánto le devuelve. Con gente saturada, este balance decide la adopción.</p>
  <div class="dos"><div class="campo"><label class="l">Horas a la semana que cuesta aprender</label><input type="number" min="0" step=".5" data-tn="costo" value="${t.costo||""}"></div><div class="campo"><label class="l">Durante cuántas semanas</label><input type="number" min="0" data-tn="sem" value="${t.sem||""}"></div>
