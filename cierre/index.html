@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tu cierre de año · Opteamist (maqueta)</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"STK Sans";src:url(../fonts/sans-400.woff) format("woff");font-weight:400}
+@font-face{font-family:"STK Sans";src:url(../fonts/sans-600.woff) format("woff");font-weight:600}
+@font-face{font-family:"STK Serif";src:url(../fonts/serif-300.woff) format("woff");font-weight:300}
+@font-face{font-family:"STK Serif";src:url(../fonts/serif-500.woff) format("woff");font-weight:500}
+:root{--ink:#111827;--ink2:#374151;--mute:#6B7280;--rule:#E5E7EB;--paper:#F9FAFB;--jq:#E9FF99;--jq9:#445000;--mv2:#E299FF;--mv6:#A700D3;--mv9:#640081;--pe2:#99B6FF;--pe6:#3357F4;--rf2:#B6FF99;--rf9:#215600;--gd2:#FFE299}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"STK Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:"STK Serif",Georgia,serif;font-weight:300;margin:0;color:#030712;letter-spacing:-.01em}
+button,input,textarea{font:inherit;color:inherit;border-radius:0}
+a{color:inherit}
+.maq{background:var(--jq);font-size:12.5px;padding:7px 16px;text-align:center;color:var(--jq9)}
+.maq button{background:none;border:0;border-bottom:1px solid var(--jq9);padding:0;margin-left:8px;cursor:pointer;color:var(--jq9);font-size:12.5px}
+header{background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:5}
+.hd{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 24px}
+.hd img{height:20px;display:block}
+.hd nav{display:flex;gap:2px;flex:1;justify-content:flex-end;flex-wrap:wrap}
+.hd nav button{background:none;border:0;padding:7px 11px;font-size:13.5px;cursor:pointer;color:var(--ink2)}
+.hd nav button[aria-current="step"]{background:var(--jq);color:var(--ink);font-weight:600}
+.hd nav button:disabled{cursor:default}
+.prog{display:none}
+main{max-width:1180px;margin:0 auto;padding:34px 24px 64px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:start}
+.kick{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+h1{font-size:40px;line-height:1.1;margin-bottom:14px}
+h2{font-size:24px;line-height:1.2;margin:28px 0 6px}
+.lead{font-size:17px;color:var(--ink2);max-width:620px;margin:0 0 6px}
+.ayuda{font-size:13.5px;color:var(--mute);margin:2px 0 10px}
+textarea,input[type=text],input[type=email]{width:100%;border:1px solid #D1D5DB;background:#fff;padding:12px 14px;font-size:16px;line-height:1.45;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--ink);outline-offset:-1px;border-color:var(--ink)}
+.campo{margin-top:12px}
+.campo label{display:block;font-size:13px;color:var(--ink2);margin-bottom:5px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
+.chip{border:1px solid #D1D5DB;background:#fff;padding:9px 13px;font-size:14px;cursor:pointer;min-height:42px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sug{font-size:13px;color:var(--mute);background:none;border:0;border-bottom:1px dashed #9CA3AF;padding:0;cursor:pointer;margin-right:12px}
+.esc{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:8px;max-width:560px}
+.esc button{height:46px;border:1px solid #D1D5DB;background:#fff;cursor:pointer;font-size:15px}
+.esc button.on{background:var(--pe2);border-color:var(--pe2);font-weight:600}
+.esc button.sel{background:var(--pe6);border-color:var(--pe6);color:#fff}
+.escl{display:flex;justify-content:space-between;max-width:560px;font-size:12px;color:var(--mute);margin-top:5px}
+.acciones{display:flex;gap:10px;margin-top:30px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:13px 20px;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;min-height:46px}
+.btn.sec{background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.privado{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--rf2);padding:14px 16px;margin-top:22px;font-size:14px;color:var(--ink2);max-width:620px}
+.privado b{color:var(--ink)}
+.firma{display:flex;gap:12px;align-items:center;margin-top:22px;font-size:14px;color:var(--ink2)}
+.firma .ini{width:44px;height:44px;background:var(--mv2);color:var(--mv9);display:flex;align-items:center;justify-content:center;font-family:"STK Serif",serif;font-size:19px;flex:none}
+.portada{background:url(../grad.jpg) center/cover;min-height:440px;display:flex;align-items:flex-end;padding:26px}
+.portada .cita{background:rgba(255,255,255,.86);padding:18px 20px;font-family:"STK Serif",serif;font-weight:300;font-size:22px;line-height:1.25;color:#030712}
+.portada .cita small{display:block;font-family:"STK Sans",sans-serif;font-size:12.5px;color:var(--ink2);margin-top:8px}
+/* vista previa */
+.prev{background:#fff;border:1px solid var(--rule);padding:22px 24px;position:sticky;top:84px}
+.prev .pt{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:6px}
+.prev .pt h3{font-size:22px}
+.prev .pt span{font-size:12px;color:var(--mute)}
+.pb{padding:10px 0;border-bottom:1px solid var(--rule)}
+.pb:last-child{border-bottom:0}
+.pb .l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.pb .v{font-size:14.5px;color:var(--ink)}
+.pb .v.vac{color:#9CA3AF}
+.pb ul{margin:0;padding-left:18px}
+.pb.meta{background:var(--jq);margin:6px -10px 0;padding:12px 10px;border-bottom:0}
+.prevd{display:flex;gap:14px;align-items:center}
+/* bravo */
+.bravo{background:url(../grad.jpg) center/cover;padding:40px 36px}
+.bravo h1{font-size:54px}
+.bravo .lista{background:rgba(255,255,255,.9);padding:18px 22px;margin-top:18px;max-width:640px}
+.bravo .lista div{padding:9px 0;border-top:1px solid var(--rule);font-size:16px}
+.bravo .lista div:first-child{border-top:0}
+.bravo .lista b{font-weight:600}
+.bravo .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;max-width:640px}
+.bravo .dos>div{background:rgba(255,255,255,.9);padding:14px 18px}
+.bravo .dos .l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.bravo .dos .v{font-family:"STK Serif",serif;font-weight:300;font-size:19px;line-height:1.25;margin-top:4px}
+/* daruma */
+.dar{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;background:#fff;border:1px solid var(--rule);padding:18px 20px;margin-top:22px}
+.dar svg{width:100%;height:auto;display:block}
+.dar h3{font-size:22px;line-height:1.2}
+.dar p{font-size:14px;color:var(--ink2);margin:6px 0 0}
+.dar .estado{display:inline-block;margin-top:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;background:var(--paper);color:var(--mute)}
+.dar .estado.ok{background:var(--rf2);color:var(--rf9)}
+.ojo{cursor:pointer}
+.ojo:focus{outline:none}
+.ojo:focus-visible .aro{stroke:var(--pe6);stroke-width:4}
+/* resumen */
+.res{background:#fff;border:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.res .izq{padding:28px 30px}
+.res .der{padding:28px 30px;background:var(--paper);border-left:1px solid var(--rule)}
+.res h2{margin:0 0 4px;font-size:32px}
+.res .fecha{font-size:13px;color:var(--mute)}
+.res .cierra{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
+.res .der .dmini{width:120px;margin:0 0 8px}
+.res .der .dmini svg{width:100%;height:auto}
+.tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.tj{background:#fff;border:1px solid var(--rule);padding:18px 20px;display:flex;flex-direction:column}
+.tj h3{font-size:20px;line-height:1.2;margin-bottom:6px}
+.tj p{font-size:14px;color:var(--ink2);margin:0 0 12px;flex:1}
+.tj.wa{border-top:3px solid var(--mv6)}
+.tj .msg{background:var(--paper);border:1px solid var(--rule);padding:10px 12px;font-size:13.5px;color:var(--ink2);margin-bottom:12px}
+.tj .nota{font-size:12.5px;color:var(--mute);margin-top:8px}
+.ok-msg{background:var(--rf2);color:var(--rf9);padding:10px 12px;font-size:13.5px;margin-top:10px;display:none}
+.correo{display:flex;gap:8px}
+.correo input{flex:1;min-width:0}
+.vence{font-size:12.5px;color:var(--mute);margin-top:18px}
+footer{max-width:1180px;margin:0 auto;padding:18px 24px 40px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--rule)}
+.barra{display:none}
+@media (max-width:900px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .prev{display:none}
+  .portada{min-height:220px}
+  .res{grid-template-columns:minmax(0,1fr)}
+  .res .der{border-left:0;border-top:1px solid var(--rule)}
+  .tarjetas{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .hd nav{display:none}
+  .prog{display:block;max-width:1180px;margin:0 auto;padding:0 16px 10px}
+  .prog .pl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);margin-bottom:6px}
+  .prog .pl b{font-weight:600;color:var(--ink)}
+  .prog .pbar{height:4px;background:var(--rule)}
+  .prog .pbar i{display:block;height:4px;background:var(--ink)}
+  .hd{padding:12px 16px 10px}
+  main{padding:22px 16px 110px}
+  h1{font-size:30px}
+  .bravo{padding:26px 18px;margin:0 -16px}
+  .bravo h1{font-size:40px}
+  .bravo .dos{grid-template-columns:minmax(0,1fr)}
+  .dar{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px}
+  .dar h3{font-size:19px}
+  .res .izq,.res .der{padding:20px 18px}
+  .res h2{font-size:26px}
+  .acciones.nav{display:none}
+  .barra{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:6}
+  .barra .btn{flex:1;text-align:center}
+  .barra .btn.sec{flex:0 0 auto}
+  .esc button{height:44px;font-size:14px}
+}
+@media print{
+  .maq,header,.prog,.barra,footer,.acciones,.tarjetas,.vence,.noprint{display:none!important}
+  body{background:#fff}
+  main{padding:0}
+  .res{border:0}
+}
+</style>
+</head>
+<body>
+<div class="maq">Maqueta con datos ficticios. Lo que escribas se queda en este navegador y no se envía a nadie.<button type="button" id="ejemplo">Llenar con un ejemplo</button><button type="button" id="limpiar">Empezar de cero</button></div>
+<header>
+  <div class="hd"><img src="../logo.png" alt="Opteamist"><nav id="nav" aria-label="Pasos"></nav></div>
+  <div class="prog" id="prog"></div>
+</header>
+<main id="app"></main>
+<footer>Un detalle de Enrique Sotomayor · Opteamist. Disponible hasta el 30 de abril de 2027.</footer>
+<div class="barra" id="barra"></div>
+<script>
+(function(){
+const Q=new URLSearchParams(location.search);
+const NOMBRE=(Q.get("n")||"Mariana").replace(/[<>&"]/g,"").slice(0,30)||"Mariana";
+const KEY="op-cierre-v1:"+NOMBRE.toLowerCase();
+const VACIO={logros:["","",""],orgullo:null,aprendi:"",dejo:"",escala:null,area:"",meta:"",ojo1:false,indicador:"",primera:"",habito:"",frecuencia:"Cada semana",ayuda:""};
+let S;try{S=Object.assign({},VACIO,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=Object.assign({},VACIO)}
+let paso=0;
+const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const logros=()=>S.logros.map(x=>x.trim()).filter(Boolean);
+
+const EJEMPLO={logros:["Integré dos equipos de ventas sin perder a los clientes clave","Armé con el equipo nuestro primer tablero de indicadores","Retomé el ejercicio tres veces por semana"],orgullo:0,aprendi:"Delegar a tiempo me deja pensar en lo importante.",dejo:"Revisar todo yo antes de que salga.",escala:8,area:"Mi equipo",meta:"Que mis tres gerentes lleven su junta semanal sin mí.",ojo1:true,indicador:"En marzo, tres juntas seguidas de cada gerente sin que yo intervenga.",primera:"Platicar con cada gerente qué necesita para llevar su junta.",habito:"Una conversación de 20 minutos con cada gerente.",frecuencia:"Cada semana",ayuda:"Mi jefe directo."};
+
+/* daruma: ilustración propia, en la paleta de Opteamist */
+function daruma(o1,o2,interactivo){
+  const ojo=(cx,lleno,id)=>{
+    const g=`<circle class="aro" cx="${cx}" cy="98" r="15" fill="#fff" stroke="#030712" stroke-width="2.5" ${(!lleno&&interactivo&&id)?'stroke-dasharray="4 3"':''}/>`+
+      (lleno?`<circle cx="${cx}" cy="98" r="10.5" fill="#030712"/>`:"");
+    return interactivo&&id?`<g class="ojo" id="${id}" role="button" tabindex="0" aria-label="${lleno?'Ojo pintado':'Pintar el primer ojo'}">${g}<circle cx="${cx}" cy="98" r="24" fill="transparent"/></g>`:g;
+  };
+  return `<svg viewBox="0 0 200 220" aria-hidden="${interactivo?'false':'true'}">
+  <path d="M100 8C150 8 186 48 188 112c2 62-34 100-88 100S10 174 12 112C14 48 50 8 100 8Z" fill="#A700D3"/>
+  <path d="M100 46c36 0 58 24 58 56 0 30-24 50-58 50s-58-20-58-50c0-32 22-56 58-56Z" fill="#FFF7E8"/>
+  <path d="M58 76c10-10 22-12 32-6M142 76c-10-10-22-12-32-6" fill="none" stroke="#030712" stroke-width="4" stroke-linecap="round"/>
+  ${ojo(76,o2,null)}${ojo(124,o1,"ojo1")}
+  <path d="M76 128c8 6 16 6 24 0 8 6 16 6 24 0" fill="none" stroke="#030712" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M100 116v6" stroke="#030712" stroke-width="3" stroke-linecap="round"/>
+  <rect x="78" y="166" width="44" height="22" fill="#E9FF99"/>
+  <text x="100" y="181.5" text-anchor="middle" font-size="11" font-family="STK Sans,sans-serif" fill="#445000">2027</text>
+  </svg>`;
+}
+
+const PASOS=[
+ {id:"inicio",nav:"Inicio",prog:"Bienvenida"},
+ {id:"anio",nav:"Tu 2026",prog:"Lo que lograste"},
+ {id:"aprendi",nav:"Lo que aprendiste",prog:"Lo que aprendiste"},
+ {id:"bravo",nav:"Bravo",prog:"Bravo"},
+ {id:"meta",nav:"Tu primer trimestre",prog:"Tu meta"},
+ {id:"aterriza",nav:"Aterrizarla",prog:"Aterrizarla"},
+ {id:"cierre",nav:"Tu cierre",prog:"Tu cierre"}];
+
+function vista(){
+  const L=logros();
+  const v=(x,ph)=>x&&String(x).trim()?`<div class="v">${esc(x)}</div>`:`<div class="v vac">${ph}</div>`;
+  return `<aside class="prev" aria-label="Tu cuaderno">
+   <div class="pt"><h3>Tu cierre de año</h3><span>${esc(NOMBRE)}</span></div>
+   <div class="pb"><div class="l">Lo que lograste</div>${L.length?`<ul>${L.map((x,i)=>`<li>${esc(x)}${S.orgullo===i?" ·<b> el que más te enorgullece</b>":""}</li>`).join("")}</ul>`:'<div class="v vac">Aún sin escribir</div>'}</div>
+   <div class="pb"><div class="l">Lo que te llevas</div>${v(S.aprendi,"Aún sin escribir")}</div>
+   <div class="pb"><div class="l">Lo que dejas en 2026</div>${v(S.dejo,"Aún sin escribir")}</div>
+   <div class="pb meta"><div class="prevd"><div style="width:58px;flex:none">${daruma(S.ojo1,false,false)}</div><div><div class="l">Tu meta de enero a marzo${S.area?" · "+esc(S.area):""}</div>${v(S.meta,"Aún sin escribir")}</div></div></div>
+   <div class="pb"><div class="l">La primera semana</div>${v(S.primera,"Aún sin escribir")}</div>
+   <div class="pb"><div class="l">El hábito que la sostiene</div>${v(S.habito?S.frecuencia+" · "+S.habito:"","Aún sin escribir")}</div>
+  </aside>`;
+}
+
+function render(){
+  const P=PASOS[paso];
+  document.getElementById("nav").innerHTML=PASOS.map((p,i)=>`<button type="button" data-ir="${i}" ${i===paso?'aria-current="step"':""}>${p.nav}</button>`).join("");
+  document.getElementById("prog").innerHTML=`<div class="pl"><b>${P.prog}</b><span>${paso+1} de ${PASOS.length}</span></div><div class="pbar"><i style="width:${(paso+1)/PASOS.length*100}%"></i></div>`;
+  const app=document.getElementById("app");
+  app.innerHTML=VISTAS[P.id]();
+  const ant=paso>0?`<button type="button" class="btn sec" data-ir="${paso-1}">← Atrás</button>`:"";
+  const sig=paso<PASOS.length-1?`<button type="button" class="btn" data-ir="${paso+1}">${SIG[P.id]||"Siguiente →"}</button>`:"";
+  document.getElementById("barra").innerHTML=ant+sig;
+  document.getElementById("barra").style.display=(paso===PASOS.length-1&&!ant)?"none":"";
+  window.scrollTo(0,0);
+}
+const SIG={inicio:"Empezar →",bravo:"Ahora, hacia adelante →",aterriza:"Ver mi cierre →"};
+const navDesk=()=>{const ant=paso>0?`<button type="button" class="btn sec" data-ir="${paso-1}">← Atrás</button>`:"";const sig=paso<PASOS.length-1?`<button type="button" class="btn" data-ir="${paso+1}">${SIG[PASOS[paso].id]||"Siguiente →"}</button>`:"";return `<div class="acciones nav">${ant}${sig}</div>`};
+
+const VISTAS={
+inicio:()=>`<div class="grid"><div>
+  <div class="kick">Un detalle de fin de año</div>
+  <h1>Hola, ${esc(NOMBRE)}.<br>Antes de que se acabe el año, date diez minutos para mirarlo con calma.</h1>
+  <p class="lead">Primero, lo que lograste y aprendiste en 2026. Después, una sola meta para enero, febrero y marzo, aterrizada hasta lo que harías la primera semana.</p>
+  <div class="privado"><b>Esto es solo para ti.</b> Lo que escribas se guarda en este navegador; nadie más lo ve, tampoco yo. Al final puedes bajarlo en PDF o, si quieres, mandártelo a tu correo.</div>
+  <div class="firma"><div class="ini">ES</div><div>Te lo dejo con gusto, <b>Enrique Sotomayor</b><br><span style="color:var(--mute);font-size:13px">Opteamist · Disponible hasta el 30 de abril</span></div></div>
+  ${navDesk()}
+ </div><div class="portada"><div class="cita">«Lo que se mira con calma se aprende dos veces.»<small>Diez minutos · siete pasos · sin registro</small></div></div></div>`,
+
+anio:()=>`<div class="grid"><div>
+  <div class="kick">Mirar atrás · 1 de 2</div>
+  <h1>¿Qué lograste este año?</h1>
+  <p class="lead">Hasta tres cosas. Grandes o pequeñas, de trabajo o personales: las que hoy te hacen decir «eso sí lo saqué».</p>
+  <div style="margin-top:6px"><button type="button" class="sug" data-sug="Un resultado que movió el negocio: ">Un resultado de negocio</button><button type="button" class="sug" data-sug="Algo que destrabé en mi equipo: ">Algo de tu equipo</button><button type="button" class="sug" data-sug="Algo personal que me costó y lo hice: ">Algo personal</button></div>
+  ${[0,1,2].map(i=>`<div class="campo"><label for="l${i}">Logro ${i+1}${i?" (opcional)":""}</label><textarea id="l${i}" rows="2" data-logro="${i}" placeholder="${["Por ejemplo: integré dos equipos sin perder clientes clave","",""][i]}">${esc(S.logros[i])}</textarea></div>`).join("")}
+  <h2>¿Cuál te enorgullece más?</h2>
+  <div class="chips" id="orgullo">${logros().length?S.logros.map((x,i)=>x.trim()?`<button type="button" class="chip" data-orgullo="${i}" aria-pressed="${S.orgullo===i}">Logro ${i+1}</button>`:"").join(""):'<span class="ayuda">Escribe al menos un logro.</span>'}</div>
+  ${navDesk()}
+ </div>${vista()}</div>`,
+
+aprendi:()=>`<div class="grid"><div>
+  <div class="kick">Mirar atrás · 2 de 2</div>
+  <h1>¿Qué aprendiste que quieres llevarte?</h1>
+  <p class="lead">Una sola idea, en tus palabras. La que te gustaría recordar en marzo.</p>
+  <div class="campo"><label for="ap">Lo que me llevo de 2026</label><textarea id="ap" rows="3" data-k="aprendi" placeholder="Por ejemplo: delegar a tiempo me deja pensar en lo importante">${esc(S.aprendi)}</textarea></div>
+  <div class="campo"><label for="dj">Lo que dejo en 2026</label><p class="ayuda">Un hábito, una carga o una creencia que ya no te sirve.</p><textarea id="dj" rows="2" data-k="dejo" placeholder="Por ejemplo: revisar todo yo antes de que salga">${esc(S.dejo)}</textarea></div>
+  <h2>Del 1 al 10, ¿cómo cierras el año?</h2>
+  <div class="esc" role="group" aria-label="Del 1 al 10">${Array.from({length:10},(_,i)=>`<button type="button" data-escala="${i+1}" class="${S.escala===i+1?"sel":(S.escala&&i+1<S.escala?"on":"")}" aria-pressed="${S.escala===i+1}">${i+1}</button>`).join("")}</div>
+  <div class="escl"><span>Me costó mucho</span><span>Muy bien</span></div>
+  ${navDesk()}
+ </div>${vista()}</div>`,
+
+bravo:()=>{const L=logros();const top=S.orgullo!=null&&S.logros[S.orgullo]&&S.logros[S.orgullo].trim()?S.logros[S.orgullo]:L[0];
+ return `<div class="bravo">
+  <div class="kick">Tu 2026</div>
+  <h1>Bravo, ${esc(NOMBRE)}.</h1>
+  <p class="lead" style="color:var(--ink)">${L.length?`Este año ${L.length===1?"sacaste algo que vale la pena reconocer":"sacaste "+(L.length===2?"dos":"tres")+" cosas que valen la pena reconocer"}. Date un momento con eso antes de pensar en lo que sigue.`:"Cada año deja algo, aunque no lo hayas escrito todavía. Puedes regresar al paso anterior cuando quieras."}</p>
+  ${L.length?`<div class="lista">${L.map(x=>`<div>${x===top&&L.length>1?"<b>"+esc(x)+"</b> · el que más te enorgullece":esc(x)}</div>`).join("")}</div>`:""}
+  <div class="dos"><div><div class="l">Lo que te llevas</div><div class="v">${esc(S.aprendi)||"—"}</div></div><div><div class="l">Lo que dejas en 2026</div><div class="v">${esc(S.dejo)||"—"}</div></div></div>
+  ${S.escala?`<p style="margin:16px 0 0;font-size:14px;color:var(--ink2)">Cierras el año en <b>${S.escala} de 10</b>.</p>`:""}
+ </div>${navDesk()}`},
+
+meta:()=>`<div class="grid"><div>
+  <div class="kick">Hacia adelante</div>
+  <h1>Una meta para enero, febrero y marzo.</h1>
+  <p class="lead">No es un propósito de año nuevo. Es una sola meta, lo bastante concreta para que a finales de marzo sepas si la lograste.</p>
+  <h2 style="font-size:20px">¿En qué terreno?</h2>
+  <div class="chips">${["Mi equipo","Mi liderazgo","El negocio","Mi carrera","Yo"].map(a=>`<button type="button" class="chip" data-area="${a}" aria-pressed="${S.area===a}">${a}</button>`).join("")}</div>
+  <div class="campo"><label for="mt">Mi meta para el primer trimestre</label><textarea id="mt" rows="3" data-k="meta" placeholder="Por ejemplo: que mis tres gerentes lleven su junta semanal sin mí">${esc(S.meta)}</textarea></div>
+  <div class="dar"><div id="darw">${daruma(S.ojo1,false,true)}</div><div>
+    <h3>${S.ojo1?"Pintaste el primer ojo.":"Pinta el primer ojo de tu daruma."}</h3>
+    <p>${S.ojo1?"El segundo se pinta cuando logres tu meta. Te espera aquí, en tu página, el 31 de marzo.":"En Japón, el daruma se pinta con un ojo al fijar una meta y con el otro al lograrla. "+(S.meta.trim()?"Toca su ojo para hacerlo tuyo.":"Escribe tu meta y luego toca su ojo.")}</p>
+    <span class="estado${S.ojo1?" ok":""}">${S.ojo1?"Meta fijada":"Primer ojo sin pintar"}</span>
+  </div></div>
+  ${navDesk()}
+ </div>${vista()}</div>`,
+
+aterriza:()=>`<div class="grid"><div>
+  <div class="kick">Hacia adelante</div>
+  <h1>Bájala a tierra.</h1>
+  <p class="lead">${S.meta.trim()?"Tu meta: <b>"+esc(S.meta)+"</b>":"Tres preguntas para que tu meta no se quede en una buena intención."}</p>
+  <div class="campo"><label for="in">¿Cómo sabrás a finales de marzo que la lograste?</label><textarea id="in" rows="2" data-k="indicador" placeholder="Algo que se pueda ver o contar">${esc(S.indicador)}</textarea></div>
+  <div class="campo"><label for="pr">¿Qué harás la primera semana de enero?</label><textarea id="pr" rows="2" data-k="primera" placeholder="Una acción pequeña, con fecha">${esc(S.primera)}</textarea></div>
+  <div class="campo"><label for="hb">¿Qué hábito la sostiene?</label><textarea id="hb" rows="2" data-k="habito" placeholder="Algo que repitas, aunque sea pequeño">${esc(S.habito)}</textarea>
+   <div class="chips">${["Cada día","Cada semana","Cada quince días"].map(f=>`<button type="button" class="chip" data-frec="${f}" aria-pressed="${S.frecuencia===f}">${f}</button>`).join("")}</div></div>
+  <div class="campo"><label for="ay">¿Quién te puede ayudar? (opcional)</label><input type="text" id="ay" data-k="ayuda" value="${esc(S.ayuda)}" placeholder="Una persona, no un área"></div>
+  ${navDesk()}
+ </div>${vista()}</div>`,
+
+cierre:()=>{const L=logros();const hoy=new Date().toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"});
+ const fila=(l,x)=>`<div class="pb"><div class="l">${l}</div><div class="v${x?"":" vac"}">${x?esc(x):"Sin escribir"}</div></div>`;
+ return `<div class="kick noprint">Tu cierre</div>
+ <div class="res" id="resumen">
+  <div class="izq">
+   <h2>Tu cierre de año</h2><div class="fecha">${esc(NOMBRE)} · ${hoy}</div>
+   <div class="pb" style="margin-top:14px"><div class="l">Lo que lograste en 2026</div>${L.length?`<ul style="margin:0;padding-left:18px">${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<div class="v vac">Sin escribir</div>'}</div>
+   ${fila("Lo que te llevas",S.aprendi)}${fila("Lo que dejas en 2026",S.dejo)}
+   ${S.escala?fila("Cómo cierras el año",S.escala+" de 10"):""}
+   <div class="cierra">Un detalle de Enrique Sotomayor · Opteamist</div>
+  </div>
+  <div class="der">
+   <div class="dmini">${daruma(S.ojo1,false,false)}</div>
+   <div class="pb" style="padding-top:0"><div class="l">Tu meta de enero a marzo${S.area?" · "+esc(S.area):""}</div><div class="v" style="font-family:'STK Serif',serif;font-size:21px;line-height:1.25">${S.meta.trim()?esc(S.meta):'<span style="color:#9CA3AF">Sin escribir</span>'}</div></div>
+   ${fila("Sabrás que la lograste cuando",S.indicador)}${fila("La primera semana",S.primera)}${fila("El hábito que la sostiene",S.habito?S.frecuencia+" · "+S.habito:"")}${S.ayuda?fila("Quién te puede ayudar",S.ayuda):""}
+   <div class="pb" style="background:var(--jq);padding:10px 12px;margin-top:8px"><div class="v"><b>31 de marzo:</b> regresa a pintar el segundo ojo.</div></div>
+  </div>
+ </div>
+ <div class="tarjetas">
+  <div class="tj"><h3>Llévatelo</h3><p>Bájalo en PDF o ponte un recordatorio para el 31 de marzo en tu calendario.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="pdf">Bajar en PDF</button><button type="button" class="btn sec" id="ics">Recordatorio</button></div></div>
+  <div class="tj"><h3>¿Te lo mando a tu correo?</h3><p>Solo si quieres. Con tu correo basta; no hace falta contraseña ni cuenta.</p>
+   <div class="correo"><input type="email" id="mail" placeholder="tu@correo.com" autocomplete="email"><button type="button" class="btn" id="mand">Mándamelo</button></div>
+   <div class="ok-msg" id="okmail">En la maqueta no se envía nada. En la versión final, te llega en un minuto con tu cierre en PDF.</div></div>
+  <div class="tj wa"><h3>Si quieres, lo platicamos en enero.</h3><p>Una llamada de 30 minutos para ver cómo llevar tu meta a tu equipo.</p>
+   <div class="msg">«Hola Enrique, hice mi cierre de año y me gustaría platicar en enero cómo aterrizar mi meta.»</div>
+   <button type="button" class="btn sec" id="wa">Escríbeme por WhatsApp</button><div class="nota" id="wanota">En la maqueta, este botón no abre WhatsApp.</div></div>
+ </div>
+ <p class="vence">Tu página está disponible hasta el 30 de abril de 2027. Después, lo que escribiste deja de mostrarse aquí; tu PDF es tuyo.</p>
+ <div class="acciones nav"><button type="button" class="btn sec" data-ir="${paso-1}">← Atrás</button></div>`}
+};
+
+/* eventos */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,[data-ir],.ojo");if(!t)return;
+  if(t.dataset.ir!=null){paso=+t.dataset.ir;render();return}
+  if(t.dataset.orgullo!=null){S.orgullo=+t.dataset.orgullo;guarda();render();return}
+  if(t.dataset.escala){S.escala=+t.dataset.escala;guarda();render();return}
+  if(t.dataset.area){S.area=t.dataset.area;guarda();render();return}
+  if(t.dataset.frec){S.frecuencia=t.dataset.frec;guarda();render();return}
+  if(t.dataset.sug!=null){const i=S.logros.findIndex(x=>!x.trim());const k=i<0?2:i;S.logros[k]=t.dataset.sug;guarda();render();const ta=document.getElementById("l"+k);if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}return}
+  if(t.classList.contains("ojo")){pintar();return}
+  if(t.id==="ejemplo"){S=JSON.parse(JSON.stringify(EJEMPLO));guarda();render();return}
+  if(t.id==="limpiar"){S=JSON.parse(JSON.stringify(VACIO));guarda();paso=0;render();return}
+  if(t.id==="pdf"){window.print();return}
+  if(t.id==="ics"){ics();return}
+  if(t.id==="mand"){document.getElementById("okmail").style.display="block";return}
+  if(t.id==="wa"){document.getElementById("wanota").style.color="var(--ink)";return}
+});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("ojo")){e.preventDefault();pintar()}});
+function pintar(){
+  if(S.ojo1){return}
+  if(!S.meta.trim()){const ta=document.getElementById("mt");if(ta){ta.focus();ta.placeholder="Escribe aquí tu meta y luego pinta el ojo"}return}
+  S.ojo1=true;guarda();render();
+}
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.logro!=null){S.logros[+t.dataset.logro]=t.value;guarda();refrescaLado();refrescaOrgullo();return}
+  if(t.dataset.k){S[t.dataset.k]=t.value;guarda();refrescaLado();
+    if(t.dataset.k==="meta"&&!S.meta.trim()&&S.ojo1){S.ojo1=false;guarda();render();document.getElementById("mt").focus()}}
+});
+function refrescaLado(){const a=document.querySelector(".prev");if(a){const d=document.createElement("div");d.innerHTML=vista();a.replaceWith(d.firstElementChild)}}
+function refrescaOrgullo(){const o=document.getElementById("orgullo");if(!o)return;
+  o.innerHTML=logros().length?S.logros.map((x,i)=>x.trim()?`<button type="button" class="chip" data-orgullo="${i}" aria-pressed="${S.orgullo===i}">Logro ${i+1}</button>`:"").join(""):'<span class="ayuda">Escribe al menos un logro.</span>'}
+function ics(){
+  const txt="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Opteamist//Cierre de anio//ES\r\nBEGIN:VEVENT\r\nUID:cierre-"+Date.now()+"@opteam.ist\r\nDTSTAMP:20261218T000000Z\r\nDTSTART;VALUE=DATE:20270331\r\nDTEND;VALUE=DATE:20270401\r\nSUMMARY:Pinta el segundo ojo de tu daruma\r\nDESCRIPTION:"+("Mi meta de enero a marzo: "+S.meta).replace(/[\r\n,;]/g," ")+"\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/calendar"}));a.download="segundo-ojo.ics";document.body.appendChild(a);a.click();a.remove();
+}
+render();
+})();
+</script>
+</body>
+</html>
