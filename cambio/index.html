@@ -142,12 +142,21 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;font-size:12px;color:v
  .swr{grid-template-columns:minmax(0,1fr) repeat(6,26px);row-gap:6px}.swr .q{grid-column:1/-1;padding-left:0}.swr.h .hq{display:none}.swr .cel{height:26px;font-size:12px}.swr.h span.cl{font-size:0}.swr.h span.cl::after{content:attr(data-k);font-size:11.5px}
  .esc{grid-template-columns:minmax(0,1fr)}.it .cab{grid-template-columns:minmax(0,1fr)}.inc{grid-template-columns:minmax(0,1fr)}}
 nav.tabs{position:sticky;top:0;z-index:5}
+.valor{display:flex;gap:18px;align-items:center;justify-content:space-between;border:1px solid var(--rule);border-left:4px solid var(--ink);background:#fff;padding:16px 18px;margin:14px 0 0}.valor .lect{margin:4px 0 2px}.valor .nota{margin:4px 0 0}.valor .btn{flex:none}.valor.vac p{margin:4px 0 0;color:var(--ink2);font-size:14px}
+.gente{border:1px solid var(--rule);background:#fff;padding:18px;margin-top:22px}.gente h3{font-family:'STK Serif',serif;font-weight:500;font-size:21px;margin:4px 0 6px}
+.voces{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}.voz{background:var(--paper);padding:14px}.voz q{display:block;font-family:'STK Serif',serif;font-size:19px;line-height:1.3;quotes:"«" "»"}.voz span{display:block;font-size:12.5px;color:var(--mute);margin-top:8px}
+.gente .acc{border-top:1px solid var(--rule);padding-top:10px;font-size:14.5px}.gente .acc b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.miedo{background:var(--ateb);color:#5B0073;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.cab.vl{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto}
+table.pyl{width:100%;border-collapse:collapse;margin:14px 0 10px;font-size:14.5px}table.pyl td{padding:8px 0;border-top:1px solid var(--rule)}table.pyl td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}table.pyl tr.tot td{border-top:2px solid var(--ink);font-size:16px}
+.bv div{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;margin:6px 0;font-size:12.5px;color:var(--mute)}.bv i{display:block;height:14px;background:var(--ink)}.bv div+div i{background:var(--ate)}
 .prox{border:1px dashed #9CA3AF;padding:14px 16px;margin:22px 0 10px;font-size:14px;color:var(--ink2)}.prox b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
 .solo-movil{display:none}.nota-m{font-size:13.5px;color:var(--ink2);align-self:center}.aviso-m{display:none;background:#F3F4F6;padding:10px 12px;font-size:13.5px;margin-bottom:14px}
 @media (max-width:640px){.top .prod{display:none}.top select{flex:1 1 100%;font-size:16px;padding:10px}
  .top img{height:18px}nav.tabs{justify-content:space-between}nav.tabs button{padding:12px 8px 10px;font-size:14px;flex:1}
  .seg{display:flex;width:100%}.seg button{flex:1;width:auto;height:44px;font-size:16px}.it .mini .seg button{width:auto;height:40px}
  .campo input[type=text],.campo input[type=number],.campo textarea,.campo select{font-size:16px;padding:11px 10px}
+ .valor{flex-direction:column;align-items:flex-start}.cab.vl{grid-template-columns:minmax(0,1fr)}
  .solo-desk{display:none}.solo-movil{display:inline}.aviso-m{display:block}
  .pl input{width:22px;height:22px}.btn{min-height:44px}
  .nav2{position:sticky;bottom:0;background:var(--paper);padding:10px 0;margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px;border-top:1px solid var(--rule);z-index:4}}
@@ -169,6 +178,7 @@ nav.tabs{position:sticky;top:0;z-index:5}
   <button data-v="min" aria-current="page">En un minuto</button>
   <button data-v="eval">Evaluar</button>
   <button data-v="plan">Mi plan</button>
+  <button data-v="val">Valor</button>
   <button data-v="det">A detalle</button>
 </nav>
 <main id="m"></main>
@@ -228,13 +238,14 @@ const EJ={
   {n:"Gerentes de zona",p:12,s:[3,3,2,2,2,3]},
   {n:"Soporte comercial",p:28,s:[4,4,4,3,2,4]}
  ],
- t:{costo:3,sem:4,dev:5,desde:5,dicho:"no"}
+ t:{costo:3,sem:4,dev:5,desde:5,dicho:"no"},
+ v:{inicio:4,lineas:[{n:"Ingreso por más propuestas enviadas",m:18000000},{n:"Horas extra que dejan de pagarse",m:2400000}],retraso:0,fuera:[]}
 };
 const VACIO=()=>({nombre:"",queCambia:"",patrocinador:"",personas:0,ia:true,
  carga:{alcance:0,profundidad:0,claridad:0,tiempo:0,saturacion:0,historia:0,miedo:0},
  mesa:{proposito:[0,0],patrocinio:[0,0],proyecto:[0,0],personas:[0,0]},
  imp:[{n:"",r:"Patrocinador",a:0,c:[0,0,0]}],grupos:[{n:"",p:0,s:[0,0,0,0,0,0]}],
- t:{costo:0,sem:0,dev:0,desde:0,dicho:""}});
+ t:{costo:0,sem:0,dev:0,desde:0,dicho:""},v:{inicio:0,lineas:[{n:"",m:0}],retraso:0,fuera:[]}});
 
 const K="op-cambio-v1";
 let st={vista:"min",caso:"ej",paso:0,rol:"patro",ej:structuredClone(EJ),mia:VACIO(),hechos:{}};
@@ -258,6 +269,50 @@ function calc(d){
  const netas=serie[25]*(+d.personas||0);
  const listo=C>0&&S>0;
  return {C,S,m:S-C,patas,debil,imp,gr,serie,eq,netas,listo};
+}
+const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fM=x=>{x=Math.round(x);return Math.abs(x)>=1e6?"$"+(x/1e6).toLocaleString("es-MX",{maximumFractionDigits:1})+" M":"$"+fN(x)};
+function Vd(d){return d.v??={inicio:0,lineas:[{n:"",m:0}],retraso:0,fuera:[]}}
+function calcV(d,R){
+ const v=Vd(d),tot=v.lineas.reduce((s,l)=>s+(+l.m||0),0);
+ if(!tot||!v.inicio)return null;
+ const mp=Math.max(0,13-v.inicio),plan=tot*mp/12,porMes=tot/12;
+ const fuera=R.gr.filter(g=>v.fuera.includes(g.n)).reduce((s,g)=>s+g.share,0);
+ const me=Math.max(0,mp-v.retraso),esc=tot*(1-fuera)*me/12;
+ const g0=R.gr.slice().sort((a,b)=>b.p-a.p)[0];
+ return {tot,mp,plan,porMes,esc,riesgo:plan-esc,g0,g0v:g0?plan*g0.share:0};
+}
+const VOZ={S:"«¿Y esto para qué? Así funcionaba bien.»",W:"«¿Y esto qué me va a quitar?»",I:"«Nadie nos preguntó.»",T:"«No sé por dónde empezar y no tengo tiempo.»",C:"«Ya lo usé, pero vuelvo a lo de antes.»",H:"«A mí me sirve, pero no lo platico.»"};
+function vGente(d,R){
+ const gs=R.gr.filter(g=>g.bq>=0).sort((a,b)=>b.p-a.p);
+ if(!gs.length)return "";
+ const miedo=d.ia&&d.carga.miedo>=4;
+ return `<div class="gente"><div class="t">Cómo lo vive la gente</div><h3>Lo que probablemente se oye en los pasillos</h3><p class="nota" style="margin-top:0"><small>Es una hipótesis que sale de dónde se atora cada grupo. Se confirma escuchando, no en una encuesta.</small></p><div class="voces">${gs.map(g=>`<div class="voz"><q>${VOZ[SW[g.bq][0]].replace(/[«»]/g,"")}</q><span>${esc(g.n)} · ${fN(g.p)} personas</span></div>`).join("")}</div>${miedo?`<p class="miedo">El miedo a perder el puesto pesa ${d.carga.miedo} de 5. Mientras nadie hable de eso, las demás acciones rinden menos.</p>`:""}<div class="acc"><b>Esta semana · quien lo encabeza</b>Tres conversaciones de 15 minutos con personas del grupo de ${esc(gs[0].n.toLowerCase())}. Pregunta qué les preocupa y qué necesitarían para intentarlo; no qué opinan del proyecto.</div></div>`;
+}
+function vValCard(d,R){
+ const V=calcV(d,R);if(!V)return `<div class="valor vac"><div class="t">Valor en riesgo</div><p>Agrega tus supuestos de beneficio y verás cuánto cuesta cada mes que se atora.</p><button class="btn" data-go="val">Agregar supuestos</button></div>`;
+ return `<div class="valor"><div><div class="t">Valor en riesgo${st.caso==="ej"?" · ejemplo con supuestos ficticios":""}</div><div class="lect">Cada mes que se atora cuesta ${fM(V.porMes)}</div><p class="nota">Según los supuestos de beneficio del propio equipo: ${fM(V.tot)} al año, desde ${MES[Vd(d).inicio-1]}.${V.g0?` Si el grupo de ${esc(V.g0.n.toLowerCase())} no lo adopta en el año, se quedan sin capturar <b>${fM(V.g0v)}</b> de ${fM(V.plan)}.`:""}</p></div><button class="btn" data-go="val">Mover los supuestos</button></div>`;
+}
+function valInputs(d){
+ const v=Vd(d);
+ return `<div class="lista">${v.lineas.map((l,x)=>`<div class="it"><div class="cab vl"><div class="campo" style="margin:0"><label class="l">Beneficio esperado</label><input type="text" data-vl="${x}.n" value="${esc(l.n)}" placeholder="Ej. ingreso por más propuestas"></div><div class="campo" style="margin:0"><label class="l">Monto al año (pesos)</label><input type="number" min="0" step="100000" inputmode="numeric" data-vl="${x}.m" value="${l.m||""}"></div><button class="btn x" data-delv="${x}">Quitar</button></div></div>`).join("")}</div>
+ <div style="margin:10px 0 14px"><button class="btn" data-addv="1">Agregar beneficio</button></div>
+ <div class="campo"><label class="l" for="f-ini">¿Desde qué mes de 2027 empieza a dar valor, si todo sale en plan?</label><select id="f-ini" data-vi="1"><option value="0">Elegir mes</option>${MES.map((m,i)=>`<option value="${i+1}" ${v.inicio===i+1?"selected":""}>${m[0].toUpperCase()+m.slice(1)}</option>`).join("")}</select></div>`;
+}
+function vVal(){
+ const d=D(),R=calc(d),v=Vd(d);
+ if(!R.listo)return vMin();
+ const V=calcV(d,R);
+ let h=`<p class="quien">${esc(d.nombre)} · Valor</p><h1>${V?`Con estos supuestos, ${V.riesgo>0?`el año pierde ${fM(V.riesgo)} de ${fM(V.plan)}`:`el año captura los ${fM(V.plan)} del plan`}.`:"Pon tus supuestos de beneficio y mueve lo que puede fallar."}</h1>`;
+ h+=`<p class="sub" style="max-width:760px">Como en un estado de resultados: el equipo pone lo que espera ganar y aquí se mueve lo que puede salir mal, para ver cuánto le pega al año.${st.caso==="ej"?" <b>Las cifras del ejemplo son ficticias.</b>":""}</p>`;
+ h+=`<div class="det2"><div class="c"><div class="t">Tus supuestos</div>${valInputs(d)}</div>`;
+ h+=`<div class="c"><div class="t">¿Y si…?</div>${V?`<div class="campo"><span class="l" style="display:block;margin-bottom:6px">La adopción se retrasa</span><div class="seg">${[0,1,2,3,4,6].map(n=>`<button aria-pressed="${v.retraso===n}" data-ret="${n}">${n?n+" m":"0"}</button>`).join("")}</div></div>
+ <div class="campo"><span class="l" style="display:block;margin-bottom:6px">Grupos que lo adoptan en el año</span><div class="pl">${R.gr.map(g=>`<label><input type="checkbox" data-fuera="${esc(g.n)}" ${v.fuera.includes(g.n)?"":"checked"}><span><b>${esc(g.n)}</b><small>${fN(g.p)} personas · ${Math.round(g.share*100)} % del valor</small></span></label>`).join("")}</div></div>
+ <table class="pyl"><tr><td>Beneficio esperado al año</td><td>${fM(V.tot)}</td></tr><tr><td>Plan 2027 · desde ${MES[v.inicio-1]}</td><td>${fM(V.plan)}</td></tr><tr><td>Con lo que moviste</td><td>${fM(V.esc)}</td></tr><tr class="tot"><td>Valor en riesgo en 2027</td><td style="color:${V.riesgo>0?"var(--ate)":"var(--bien)"}">${fM(V.riesgo)}</td></tr></table>
+ <div class="bv"><div><span>Plan</span><i style="width:100%"></i></div><div><span>Escenario</span><i style="width:${V.plan?V.esc/V.plan*100:0}%"></i></div></div>
+ <p class="nota"><small>Cada mes de retraso cuesta ${fM(V.porMes)}. Supuesto de la maqueta: el valor se reparte en proporción a las personas de cada grupo y llega completo desde el mes de arranque. En la versión final, cada beneficio se liga al grupo que lo produce.</small></p>`:`<p>Con al menos un beneficio y su mes de arranque aparece el escenario.</p>`}</div></div>`;
+ h+=`<div class="acc2"><button class="btn neg" data-go="min">Volver a la lectura</button></div>`;
+ return h;
 }
 function riesgos(d,R){
  const L=[];
@@ -320,7 +375,7 @@ const PREG={S:"¿Qué nos pasa si seguimos haciéndolo como hoy?",W:"¿Qué es l
 function toca(d,R,L,rol){
  const o=[],has=id=>L.find(r=>r.id===id);
  if(rol==="patro"){
-  if(R.m<-.3)o.push({k:"Decide",t:"¿Lanzas en la fecha con menos grupos, o mueves la fecha?",p:`El cambio pide ${f1(R.C)} y hoy tiene detrás ${f1(R.S)}. Arrancar con un grupo piloto baja el listón sin perder la fecha; moverla da tiempo de subir el soporte.`});
+  if(R.m<-.3)o.push({k:"Decide",t:"¿Lanzas en la fecha con menos grupos, o mueves la fecha?",p:`El cambio pide ${f1(R.C)} y hoy tiene detrás ${f1(R.S)}. Arrancar con un grupo piloto baja el listón sin perder la fecha; moverla da tiempo de subir el soporte.${(V=>V?` Con los supuestos del equipo, cada mes de retraso cuesta ${fM(V.porMes)}.`:"")(calcV(d,R))}`});
   const t=has("tiempo");if(t)o.push({k:"Decide",t:"Qué vas a decir del tiempo que libera la IA",p:"Dilo tú y con la verdad: si habrá ajustes, dilo junto con lo que no cambia. El silencio se lee como recorte.",pq:"«Lo que ahorremos se va a usar en…, y esto es lo que no cambia.»"});
   const r=has("riesgo");if(r)o.push({k:"Esta semana",t:`Habla 1 a 1 con ${R.imp.filter(i=>i.q==="riesgo").map(i=>i.n).join(" y ")}`,p:"Antes del lanzamiento. Escucha sus objeciones y acuerda qué necesita para no frenarlo."});
   const a=has("acomp");if(a&&o.length<3)o.push({k:"Esta semana",t:"Pide a tus aliados que se vean",p:a.a});
@@ -360,7 +415,7 @@ function vDet(){
 /* ---------- Vistas ---------- */
 function vMin(){
  const d=D(),R=calc(d),L=riesgos(d,R);
- if(!R.listo)return `<p class="quien">${esc(d.nombre||"Mi iniciativa")}</p><h1>Todavía no hay lectura.</h1><div class="c"><p style="margin:0 0 12px">Evalúa tu iniciativa en seis pasos, unos 20 minutos. La lectura aparece aquí en cuanto contestes lo que pide el cambio y la mesa.</p><button class="btn neg" data-go="eval">Empezar a evaluar</button></div>`;
+ if(!R.listo)return `<p class="quien">${esc(d.nombre||"Mi iniciativa")}</p><h1>Todavía no hay lectura.</h1><div class="c"><p style="margin:0 0 12px">Evalúa tu iniciativa en siete pasos, unos 20 minutos. La lectura aparece aquí en cuanto contestes lo que pide el cambio y la mesa.</p><button class="btn neg" data-go="eval">Empezar a evaluar</button></div>`;
  const m=R.m,est=m>=.3?["Salta el listón","var(--bien)"]:m>-.3?["Va justo","var(--reg)"]:["No alcanza el listón","var(--ate)"];
  const top=L.slice(0,3);
  let h=`<p class="quien">${esc(d.nombre)} · ${fN(d.personas)} personas · encabeza ${esc(d.patrocinador||"—")}</p><h1>${esc(veredicto(d,R,L))}</h1>`;
@@ -369,7 +424,9 @@ function vMin(){
  <div class="c"><div class="t">Quién lo impulsa</div><div class="lect">${R.imp.filter(i=>i.q==="aliado").length} de ${R.imp.length} lo impulsan de verdad</div>${puntos(R)}</div>
  <div class="c"><div class="t">Balance de tiempo${d.ia?" · IA":""}</div><div class="lect">${R.eq?`Recuperan su tiempo en la semana ${R.eq}`:"No recuperan su tiempo en el semestre"}</div>${curva(R,d)}<p class="nota">${R.netas>0?`<b>${fN(R.netas)} horas</b> devueltas a la organización en el semestre. `:""}<small>Cuesta ${d.t.costo} h a la semana por persona durante ${d.t.sem} semanas y devuelve ${d.t.dev} h desde la semana ${d.t.desde}.</small></p></div>
  </div>`;
+ h+=vValCard(d,R);
  h+=vToca(d,R,L);
+ h+=vGente(d,R);
  h+=`<h2>Dónde se atora cada grupo</h2><p class="sub">Metodología SWITCH. El primer elemento en 3 o menos es el punto de bloqueo: ahí empieza la intervención.</p><div class="sw"><div class="swr h"><span></span>${SW.map(s=>`<span class="cl" data-k="${s[0]}">${s[2]}</span>`).join("")}<span class="hq">Qué hacer primero</span></div>`+
  R.gr.map(g=>`<div class="swr"><div class="g">${esc(g.n)}<small>${fN(g.p)} personas</small></div>${g.s.map((v,i)=>{let c=!v?"dsp":g.bq>=0&&i>g.bq?"dsp":i===g.bq?"bq":v>=4?"ok":v===3?"md":"bj";return `<div class="cel ${c}">${v||"–"}</div>`}).join("")}<div class="q">${g.bq>=0?`<b>${SW[g.bq][1]}.</b> ${SWACC[SW[g.bq][0]]}`:"Sin bloqueo: mantener el ritmo y usarlo de ejemplo."}</div></div>`).join("")+`</div>`;
  h+=`<h2>Los tres riesgos que lo explican</h2><p class="sub">Ordenados por lo que más pesa en el resultado. Cada uno trae una acción para esta semana.</p><div class="ries">`+
@@ -378,7 +435,7 @@ function vMin(){
  h+=`<div class="acc2"><button class="btn neg" data-go="plan">Armar mi plan</button><button class="btn" data-go="eval">Ajustar la evaluación</button></div>`;
  return h;
 }
-const PASOS=[["Tu iniciativa","3 min"],["Lo que pide el cambio","3 min"],["La mesa","3 min"],["Quién lo impulsa","4 min"],["Los grupos","5 min"],["Tiempo","2 min"]];
+const PASOS=[["Tu iniciativa","3 min"],["Lo que pide el cambio","3 min"],["La mesa","3 min"],["Quién lo impulsa","4 min"],["Los grupos","5 min"],["Tiempo","2 min"],["Valor","2 min"]];
 function seg(path,v,lab){return `<div class="seg" role="group" aria-label="${esc(lab)}">${[1,2,3,4,5].map(n=>`<button aria-pressed="${v===n}" data-set="${path}" data-val="${n}">${n}</button>`).join("")}</div>`}
 function vEval(){
  const d=D(),p=st.paso;
@@ -405,7 +462,8 @@ function vEval(){
  <div class="dos"><div class="campo"><label class="l">Horas a la semana que cuesta aprender</label><input type="number" min="0" step=".5" data-tn="costo" value="${t.costo||""}"></div><div class="campo"><label class="l">Durante cuántas semanas</label><input type="number" min="0" data-tn="sem" value="${t.sem||""}"></div>
  <div class="campo"><label class="l">Horas a la semana que devuelve</label><input type="number" min="0" step=".5" data-tn="dev" value="${t.dev||""}"></div><div class="campo"><label class="l">A partir de la semana</label><input type="number" min="1" data-tn="desde" value="${t.desde||""}"></div></div>
  ${d.ia?`<div class="campo"><span style="display:block;font-size:13px;color:#374151;margin-bottom:5px">¿La dirección ya dijo qué se hará con el tiempo que libera la IA?</span><div class="chk">${[["si","Sí, con claridad"],["medias","A medias"],["no","No se ha dicho"]].map(([v,l])=>`<button data-dicho="${v}" aria-pressed="${t.dicho===v}">${l}</button>`).join("")}</div></div>`:""}`}
- h+=`<div class="nav2"><span>${p>0?`<button class="btn" data-paso="${p-1}">← Anterior</button>`:""}</span><span>${p<5?`<button class="btn neg" data-paso="${p+1}">Siguiente →</button>`:`<button class="btn neg" data-go="min">Ver mi lectura</button>`}</span></div>`;
+ if(p===6){h+=`<h2>Valor</h2><p class="sub">Lo que el equipo espera ganar con esta iniciativa en un año, en sus propios supuestos. Con esto la lectura muestra cuánto cuesta cada mes que se atora.</p>`+valInputs(d)}
+ h+=`<div class="nav2"><span>${p>0?`<button class="btn" data-paso="${p-1}">← Anterior</button>`:""}</span><span>${p<PASOS.length-1?`<button class="btn neg" data-paso="${p+1}">Siguiente →</button>`:`<button class="btn neg" data-go="min">Ver mi lectura</button>`}</span></div>`;
  h+=`<p class="priv">En la versión final, cada persona entraría con su cuenta y aceptaría términos de uso de sus datos. Esta maqueta no guarda nada fuera de tu navegador.${st.caso==="mia"?` <button class="btn x" data-reset="1" style="padding:3px 8px;font-size:12px">Borrar y empezar de nuevo</button>`:""}</p></div></div>`;
  return h;
 }
@@ -426,7 +484,7 @@ function vPlan(){
 function pinta(){
  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===st.vista?"page":"false"));
  $("#caso").value=st.caso;
- $("#m").innerHTML=st.vista==="min"?vMin():st.vista==="eval"?vEval():st.vista==="det"?vDet():vPlan();
+ $("#m").innerHTML=st.vista==="min"?vMin():st.vista==="eval"?vEval():st.vista==="det"?vDet():st.vista==="val"?vVal():vPlan();
 }
 function setPath(path,val){const ks=path.split(".");let o=D();for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks.at(-1)]=val;}
 document.addEventListener("click",e=>{
@@ -442,10 +500,14 @@ document.addEventListener("click",e=>{
  else if(ds.hecho){(st.hechos[st.caso]??={})[ds.hecho]=b.checked;guarda();pinta()}
  else if(ds.print)print();
  else if(ds.rol){st.rol=ds.rol;pinta()}
+ else if(ds.ret!==undefined){Vd(D()).retraso=+ds.ret;guarda();pinta()}
+ else if(ds.fuera!==undefined){const v=Vd(D());v.fuera=b.checked?v.fuera.filter(x=>x!==ds.fuera):[...v.fuera,ds.fuera];guarda();pinta()}
+ else if(ds.addv){Vd(D()).lineas.push({n:"",m:0});guarda();pinta()}
+ else if(ds.delv!==undefined){Vd(D()).lineas.splice(+ds.delv,1);guarda();pinta()}
  else if(ds.reset){if(confirm("¿Borrar tu iniciativa de este navegador?")){st.mia=VACIO();st.hechos.mia={};guarda();st.paso=0;pinta()}}
 });
 document.addEventListener("change",e=>{const t=e.target,ds=t.dataset;
- if(ds.txt){D()[ds.txt]=t.value}else if(ds.num){D()[ds.num]=+t.value||0}else if(ds.arr){setPath(ds.arr,t.value)}else if(ds.arrn){setPath(ds.arrn,+t.value||0)}else if(ds.tn){D().t[ds.tn]=+t.value||0}else return;guarda()});
+ if(ds.txt){D()[ds.txt]=t.value}else if(ds.num){D()[ds.num]=+t.value||0}else if(ds.arr){setPath(ds.arr,t.value)}else if(ds.arrn){setPath(ds.arrn,+t.value||0)}else if(ds.tn){D().t[ds.tn]=+t.value||0}else if(ds.vl){const [i,k]=ds.vl.split(".");Vd(D()).lineas[+i][k]=k==="m"?(+t.value||0):t.value}else if(ds.vi){Vd(D()).inicio=+t.value;guarda();pinta();return}else return;guarda();if(ds.vl&&st.vista==="val")pinta()});
 $("#caso").addEventListener("change",e=>{st.caso=e.target.value;st.paso=0;if(st.caso==="mia"&&!calc(st.mia).listo)st.vista="eval";guarda();pinta()});
 pinta();
 </script>
