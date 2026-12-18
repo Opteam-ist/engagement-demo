@@ -10,10 +10,10 @@
 @font-face{font-family:"STK Sans";src:url(../fonts/sans-600.woff) format("woff");font-weight:600}
 @font-face{font-family:"STK Serif";src:url(../fonts/serif-300.woff) format("woff");font-weight:300}
 @font-face{font-family:"STK Serif";src:url(../fonts/serif-500.woff) format("woff");font-weight:500}
-:root{--ink:#111827;--ink2:#374151;--mute:#6B7280;--rule:#E5E7EB;--paper:#F9FAFB;--lime:#E9FF99;--bien:#439B00;--bienb:#ECFFE3;--reg:#C99A00;--regb:#FFF6CC;--ate:#A700D3;--ateb:#F6E6FC;--g:linear-gradient(90deg,#34D399 0%,#22D3EE 48%,#818CF8 100%)}
+:root{--ink:#111827;--ink2:#374151;--mute:#6B7280;--rule:#E5E7EB;--paper:#F9FAFB;--lime:#E9FF99;--bien:#439B00;--bienb:#ECFFE3;--reg:#A07D00;--regb:#FFF6CC;--ate:#A700D3;--ateb:#F6E6FC}
 *{box-sizing:border-box}
 body{margin:0;font-family:"STK Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-size:15px;line-height:1.45}
-h1,h2,h3{font-family:"STK Serif",Georgia,serif;font-weight:300;margin:0}
+h1,h2,h3{font-family:"STK Serif",Georgia,serif;font-weight:300;margin:0;color:#030712}
 button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
 .maq{background:var(--lime);font-size:12.5px;padding:6px 16px;text-align:center}
 .top{display:flex;align-items:center;gap:14px;padding:12px 24px 0;background:#fff;flex-wrap:wrap}
@@ -47,7 +47,7 @@ svg text{font-family:"STK Sans",system-ui,sans-serif}
 .swr .cel.md{background:var(--regb);color:var(--reg)}
 .swr .cel.bj{background:var(--ateb);color:var(--ate)}
 .swr .cel.bq{background:var(--ate);color:#fff}
-.swr .cel.dsp{background:#F3F4F6;color:#B6BBC4}
+.swr .cel.dsp{background:#F9FAFB;color:#6B7280}
 .swr .g small{display:block;color:var(--mute);font-size:12px}
 .swr .q{font-size:13px;color:var(--ink2);padding-left:8px}
 .swr .q b{color:var(--ate)}
@@ -62,7 +62,7 @@ svg text{font-family:"STK Sans",system-ui,sans-serif}
 .inc{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--ink);padding:14px 16px;margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
 .inc .lect{font-size:19px}
 .inc p{margin:4px 0 0;font-size:13.5px;color:var(--ink2)}
-.qw{background:#F1FFC2;border-top:4px solid #C5EB3B;padding:16px 18px;margin-top:16px;display:grid;grid-template-columns:1fr 1.4fr;gap:18px}
+.qw{background:#E9FF99;border-top:4px solid #809400;padding:16px 18px;margin-top:16px;display:grid;grid-template-columns:1fr 1.4fr;gap:18px}
 .qw h3{font-size:21px;margin-bottom:4px}
 .qw p{margin:0;font-size:13.5px;color:var(--ink2)}
 .qw ol{margin:0;padding-left:20px;font-size:14px}
@@ -76,12 +76,12 @@ svg text{font-family:"STK Sans",system-ui,sans-serif}
 .idx button[aria-current="step"]{background:var(--ink);color:#fff}
 .idx button[aria-current="step"] i{color:#fff}
 .idx .min{display:block;font-size:11.5px;color:var(--mute)}
-.idx button[aria-current="step"] .min{color:#D1D5DB}
+.idx button[aria-current="step"] .min{color:#E5E7EB}
 .paso{background:#fff;border:1px solid var(--rule);padding:20px 22px}
 .paso h2{margin:0 0 4px}
 .campo{margin:14px 0}
 .campo label.l{display:block;font-size:13px;color:var(--ink2);margin-bottom:5px}
-.campo input[type=text],.campo input[type=number],.campo textarea,.campo select{width:100%;border:1px solid #9CA3AF;background:#fff;padding:9px 10px;font-size:15px}
+.campo input[type=text],.campo input[type=number],.campo textarea,.campo select{width:100%;border:1px solid #6B7280;background:#fff;padding:9px 10px;font-size:15px}
 .campo textarea{min-height:64px;resize:vertical}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .esc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--rule)}
@@ -102,7 +102,7 @@ svg text{font-family:"STK Sans",system-ui,sans-serif}
 .it .mini .seg button{width:32px;height:32px}
 .btn{border:1px solid var(--ink);background:#fff;padding:8px 13px;cursor:pointer;font-size:14px}
 .btn.neg{background:var(--ink);color:#fff}
-.btn.x{border-color:#D1D5DB;color:var(--mute);padding:8px 10px}
+.btn.x{border-color:#E5E7EB;color:var(--mute);padding:8px 10px}
 .nav2{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
 .priv{font-size:12.5px;color:var(--mute);margin-top:14px}
 .chk{display:flex;gap:8px;flex-wrap:wrap}
@@ -133,7 +133,7 @@ svg text{font-family:"STK Sans",system-ui,sans-serif}
 .tb td{padding:9px 10px;border-top:1px solid var(--rule)}
 .tb td.n{text-align:center}
 .barra{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr) 36px;gap:10px;align-items:center;padding:7px 0;font-size:13.5px}
-.barra .b{height:10px;background:#EEF0F3;position:relative}.barra .b i{position:absolute;left:0;top:0;bottom:0}
+.barra .b{height:10px;background:#E5E7EB;position:relative}.barra .b i{position:absolute;left:0;top:0;bottom:0}
 .det2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:900px){.tg,.det2{grid-template-columns:minmax(0,1fr)}.tbw{overflow-x:auto}}
 footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;font-size:12px;color:var(--mute)}
@@ -146,12 +146,12 @@ nav.tabs{position:sticky;top:0;z-index:5}
 .gente{border:1px solid var(--rule);background:#fff;padding:18px;margin-top:22px}.gente h3{font-family:'STK Serif',serif;font-weight:500;font-size:21px;margin:4px 0 6px}
 .voces{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}.voz{background:var(--paper);padding:14px}.voz q{display:block;font-family:'STK Serif',serif;font-size:19px;line-height:1.3;quotes:"«" "»"}.voz span{display:block;font-size:12.5px;color:var(--mute);margin-top:8px}
 .gente .acc{border-top:1px solid var(--rule);padding-top:10px;font-size:14.5px}.gente .acc b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
-.miedo{background:var(--ateb);color:#5B0073;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.miedo{background:var(--ateb);color:#640081;padding:10px 12px;font-size:14px;margin:0 0 12px}
 .cab.vl{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto}
 table.pyl{width:100%;border-collapse:collapse;margin:14px 0 10px;font-size:14.5px}table.pyl td{padding:8px 0;border-top:1px solid var(--rule)}table.pyl td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}table.pyl tr.tot td{border-top:2px solid var(--ink);font-size:16px}
 .bv div{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;margin:6px 0;font-size:12.5px;color:var(--mute)}.bv i{display:block;height:14px;background:var(--ink)}.bv div+div i{background:var(--ate)}
-.prox{border:1px dashed #9CA3AF;padding:14px 16px;margin:22px 0 10px;font-size:14px;color:var(--ink2)}.prox b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
-.solo-movil{display:none}.nota-m{font-size:13.5px;color:var(--ink2);align-self:center}.aviso-m{display:none;background:#F3F4F6;padding:10px 12px;font-size:13.5px;margin-bottom:14px}
+.prox{border:1px dashed #6B7280;padding:14px 16px;margin:22px 0 10px;font-size:14px;color:var(--ink2)}.prox b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.solo-movil{display:none}.nota-m{font-size:13.5px;color:var(--ink2);align-self:center}.aviso-m{display:none;background:#F9FAFB;padding:10px 12px;font-size:13.5px;margin-bottom:14px}
 @media (max-width:640px){.top .prod{display:none}.top select{flex:1 1 100%;font-size:16px;padding:10px}
  .top img{height:18px}nav.tabs{justify-content:space-between}nav.tabs button{padding:12px 8px 10px;font-size:14px;flex:1}
  .seg{display:flex;width:100%}.seg button{flex:1;width:auto;height:44px;font-size:16px}.it .mini .seg button{width:auto;height:40px}
@@ -325,7 +325,7 @@ function riesgos(d,R){
  bl.slice(0,2).forEach((g,i)=>{const k=SW[g.bq][0];L.push({id:"g"+i,sev:g.share*3+(5-g.bq)*.55,t:`${g.n} se atoran en ${SW[g.bq][1]}`,p:`${fN(g.p)} personas. ${NOP[k]}, y no tiene caso pedirles el paso siguiente antes de resolver esto.`,a:SWACC[k],quien:k==="S"?"Patrocinador":"Jefes directos",fase:g.bq<=2?"Preparar":"Lanzar",pata:"personas",sube:.25+g.share*.3})});
  if(d.ia&&d.t.dicho&&d.t.dicho!=="si")L.push({id:"tiempo",sev:d.t.dicho==="no"?4.1:2.6,t:"Nadie ha dicho qué pasa con el tiempo liberado",p:"Si la dirección no dice qué se hará con las horas que libera la IA, la gente lo va a leer como recorte, y las ganas caen en todos los grupos.",a:"Que el patrocinador diga qué se hará con el tiempo liberado, con la verdad: si habrá ajustes, decirlo junto con lo que no cambia.",quien:"Patrocinador",fase:"Preparar",pata:"proposito",sube:.35});
  if(R.eq&&R.eq>8)L.push({id:"eq",sev:1.5+(R.eq-8)*.2,t:"La gente paga mucho antes de recibir",p:`Recuperan su tiempo hasta la semana ${R.eq}. Con la saturación actual, es mucho pedir.`,a:"Arrancar por la tarea que más tiempo devuelve en la primera semana, aunque no sea la más vistosa.",quien:"Líder del proyecto",fase:"Lanzar",pata:"personas",sube:.2});
- if(R.listo&&R.m<-.3&&!L.find(x=>x.id==="pata"))L.push({id:"liston",sev:2+Math.abs(R.m),t:"El cambio pide más de lo que tiene detrás",p:`La exigencia del cambio está en ${f1(R.C)} y el soporte en ${f1(R.S)}.`,a:"Bajar la exigencia (fases, menos grupos a la vez) o subir el soporte antes de la fecha de lanzamiento.",quien:"Patrocinador",fase:"Preparar",pata:"proyecto",sube:.3});
+ if(R.listo&&R.m<-.3&&!L.find(x=>x.id==="pata"))L.push({id:"piso",sev:2+Math.abs(R.m),t:"El cambio pide más de lo que tiene detrás",p:`La exigencia del cambio está en ${f1(R.C)} y el soporte en ${f1(R.S)}.`,a:"Bajar la exigencia (fases, menos grupos a la vez) o subir el soporte antes de la fecha de lanzamiento.",quien:"Patrocinador",fase:"Preparar",pata:"proyecto",sube:.3});
  return L.sort((a,b)=>b.sev-a.sev);
 }
 function veredicto(d,R,L){
@@ -339,17 +339,17 @@ function veredicto(d,R,L){
 }
 
 /* ---------- Gráficas ---------- */
-function liston(R,proy){
+function piso(R,proy){
  const W=360,H=170,x0=40,x1=W-14,y=v=>H-26-(v-1)/4*(H-46);
  const yl=y(R.C),ys=y(R.S),yp=proy?y(Math.min(5,proy)):null;
  const ok=R.m>=0;
- let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="El listón: exigencia ${f1(R.C)}, soporte ${f1(R.S)}"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#34D399"/><stop offset=".5" stop-color="#22D3EE"/><stop offset="1" stop-color="#818CF8"/></linearGradient></defs>`;
- for(let v=1;v<=5;v++)s+=`<line x1="${x0}" x2="${x1}" y1="${y(v)}" y2="${y(v)}" stroke="#EEF0F3"/><text x="${x0-10}" y="${y(v)+4}" font-size="11" fill="#9CA3AF" text-anchor="end">${v}</text>`;
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="El piso: exigencia ${f1(R.C)}, soporte ${f1(R.S)}"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#99B6FF"/><stop offset="1" stop-color="#3357F4"/></linearGradient></defs>`;
+ for(let v=1;v<=5;v++)s+=`<line x1="${x0}" x2="${x1}" y1="${y(v)}" y2="${y(v)}" stroke="#E5E7EB"/><text x="${x0-10}" y="${y(v)+4}" font-size="11" fill="#6B7280" text-anchor="end">${v}</text>`;
  s+=`<rect x="${x0+30}" y="${ys}" width="56" height="${H-26-ys}" fill="url(#lg)"/>`;
  if(yp&&yp<ys-1)s+=`<rect x="${x0+30}" y="${yp}" width="56" height="${ys-yp}" fill="none" stroke="#111827" stroke-dasharray="4 3"/>`;
- s+=`<line x1="${x0+6}" x2="${x1}" y1="${yl}" y2="${yl}" stroke="#111827" stroke-width="3"/><circle cx="${x0+6}" cy="${yl}" r="4" fill="#111827"/><circle cx="${x1}" cy="${yl}" r="4" fill="#111827"/>`;
- s+=`<text x="${x0+100}" y="${yl-8}" font-size="12" fill="#111827">Listón · lo que pide el cambio ${f1(R.C)}</text>`;
- s+=`<text x="${x0+100}" y="${Math.max(ys,yl+18)+6}" font-size="12" fill="#374151">Salto · lo que tiene detrás ${f1(R.S)}</text>`;
+ s+=`<line x1="${x0+6}" x2="${x1}" y1="${yl}" y2="${yl}" stroke="#111827" stroke-width="3"/><rect x="${x0+2}" y="${yl-4}" width="8" height="8" fill="#111827"/><rect x="${x1-8}" y="${yl-4}" width="8" height="8" fill="#111827"/>`;
+ s+=`<text x="${x0+100}" y="${yl-8}" font-size="12" fill="#111827">Piso · lo que pide el cambio ${f1(R.C)}</text>`;
+ s+=`<text x="${x0+100}" y="${Math.max(ys,yl+18)+6}" font-size="12" fill="#374151">Soporte · lo que tiene detrás ${f1(R.S)}</text>`;
  s+=`<text x="${x0+58}" y="${H-8}" font-size="11" fill="#6B7280" text-anchor="middle">Soporte</text></svg>`;
  return s;
 }
@@ -357,14 +357,14 @@ function curva(R,d){
  const W=300,H=130,x0=8,x1=W-8,s=R.serie,mn=Math.min(0,...s),mx=Math.max(1,...s);
  const X=i=>x0+i/25*(x1-x0),Y=v=>10+(mx-v)/(mx-mn)*(H-34);
  let p=s.map((v,i)=>`${i?"L":"M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(" ");
- let o=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Balance de tiempo por persona"><line x1="${x0}" x2="${x1}" y1="${Y(0)}" y2="${Y(0)}" stroke="#D1D5DB"/>`;
+ let o=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Balance de tiempo por persona"><line x1="${x0}" x2="${x1}" y1="${Y(0)}" y2="${Y(0)}" stroke="#E5E7EB"/>`;
  o+=`<path d="${p} L${X(25)} ${Y(0)} L${X(0)} ${Y(0)} Z" fill="#ECFFE3" opacity=".7"/><path d="${p}" fill="none" stroke="#111827" stroke-width="2"/>`;
  if(R.eq){o+=`<line x1="${X(R.eq-1)}" x2="${X(R.eq-1)}" y1="6" y2="${H-24}" stroke="#439B00" stroke-dasharray="3 3"/><text x="${X(R.eq-1)+5}" y="16" font-size="11" fill="#439B00">semana ${R.eq}</text>`}
- o+=`<text x="${x0}" y="${H-6}" font-size="11" fill="#9CA3AF">Semana 1</text><text x="${x1}" y="${H-6}" font-size="11" fill="#9CA3AF" text-anchor="end">26</text></svg>`;
+ o+=`<text x="${x0}" y="${H-6}" font-size="11" fill="#6B7280">Semana 1</text><text x="${x1}" y="${H-6}" font-size="11" fill="#6B7280" text-anchor="end">26</text></svg>`;
  return o;
 }
 function puntos(R){
- const Q=[["aliado",["lo impulsa","lo impulsan"],"#439B00"],["acomp",["apoya, sin saber cómo","apoyan, sin saber cómo"],"#C99A00"],["conv",["es capaz, falta convencerlo","son capaces, falta convencerlos"],"#9CA3AF"],["riesgo",["puede frenarlo","pueden frenarlo"],"#A700D3"]];
+ const Q=[["aliado",["lo impulsa","lo impulsan"],"#439B00"],["acomp",["apoya, sin saber cómo","apoyan, sin saber cómo"],"#A07D00"],["conv",["es capaz, falta convencerlo","son capaces, falta convencerlos"],"#6B7280"],["riesgo",["puede frenarlo","pueden frenarlo"],"#A700D3"]];
  return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px">${R.imp.map(i=>{const c=Q.find(q=>q[0]===i.q)[2];return `<span title="${esc(i.n)}" style="width:28px;height:28px;background:${i.q==="conv"?"#fff":c};border:2px solid ${c};display:inline-block"></span>`}).join("")}</div>`+
  Q.map(q=>{const n=R.imp.filter(i=>i.q===q[0]);return n.length?`<div style="font-size:13px;color:#374151;margin:2px 0"><span style="display:inline-block;width:9px;height:9px;background:${q[0]==="conv"?"#fff":q[2]};border:1.5px solid ${q[2]};margin-right:6px"></span><b style="font-weight:600">${n.length}</b> ${q[1][n.length>1?1:0]} <span class="mut">· ${n.map(i=>esc(i.n)).join(", ")}</span></div>`:""}).join("");
 }
@@ -375,7 +375,7 @@ const PREG={S:"¿Qué nos pasa si seguimos haciéndolo como hoy?",W:"¿Qué es l
 function toca(d,R,L,rol){
  const o=[],has=id=>L.find(r=>r.id===id);
  if(rol==="patro"){
-  if(R.m<-.3)o.push({k:"Decide",t:"¿Lanzas en la fecha con menos grupos, o mueves la fecha?",p:`El cambio pide ${f1(R.C)} y hoy tiene detrás ${f1(R.S)}. Arrancar con un grupo piloto baja el listón sin perder la fecha; moverla da tiempo de subir el soporte.${(V=>V?` Con los supuestos del equipo, cada mes de retraso cuesta ${fM(V.porMes)}.`:"")(calcV(d,R))}`});
+  if(R.m<-.3)o.push({k:"Decide",t:"¿Lanzas en la fecha con menos grupos, o mueves la fecha?",p:`El cambio pide ${f1(R.C)} y hoy tiene detrás ${f1(R.S)}. Arrancar con un grupo piloto baja el piso sin perder la fecha; moverla da tiempo de subir el soporte.${(V=>V?` Con los supuestos del equipo, cada mes de retraso cuesta ${fM(V.porMes)}.`:"")(calcV(d,R))}`});
   const t=has("tiempo");if(t)o.push({k:"Decide",t:"Qué vas a decir del tiempo que libera la IA",p:"Dilo tú y con la verdad: si habrá ajustes, dilo junto con lo que no cambia. El silencio se lee como recorte.",pq:"«Lo que ahorremos se va a usar en…, y esto es lo que no cambia.»"});
   const r=has("riesgo");if(r)o.push({k:"Esta semana",t:`Habla 1 a 1 con ${R.imp.filter(i=>i.q==="riesgo").map(i=>i.n).join(" y ")}`,p:"Antes del lanzamiento. Escucha sus objeciones y acuerda qué necesita para no frenarlo."});
   const a=has("acomp");if(a&&o.length<3)o.push({k:"Esta semana",t:"Pide a tus aliados que se vean",p:a.a});
@@ -385,7 +385,7 @@ function toca(d,R,L,rol){
   const pt=has("pata");if(pt)o.push({k:"Esta semana",t:pt.t,p:pt.a});
   if(d.ia)o.push({k:"Semana 1",t:"Asegura una primera victoria",p:`Que la herramienta resuelva la tarea más repetitiva de ${(R.gr.slice().sort((a,b)=>b.p-a.p)[0]||{n:"el grupo más grande"}).n.toLowerCase()} desde la primera semana${R.eq?`, para que recuperen su tiempo antes de la semana ${R.eq}`:""}.`});
   const a=has("acomp");if(a)o.push({k:"Primeras 4 semanas",t:"Dale guion a quien apoya sin saber cómo",p:R.imp.filter(i=>i.q==="acomp").map(i=>i.n).join(", ")+": qué decir, a quién y cuándo."});
-  o.push({k:"En 4 semanas",t:"Vuelve a evaluar con los mismos líderes",p:"Para ver si el salto subió y si cada grupo ya pasó su punto de bloqueo."});
+  o.push({k:"En 4 semanas",t:"Vuelve a evaluar con los mismos líderes",p:"Para ver si el soporte subió y si cada grupo ya pasó su punto de bloqueo."});
  }
  if(rol==="jefe"){
   R.gr.filter(g=>g.bq>=0).sort((a,b)=>b.p-a.p).slice(0,3).forEach(g=>{const k=SW[g.bq][0];o.push({k:`Con ${g.n.toLowerCase()}`,t:`Se atoran en ${SW[g.bq][1]}: ${SW[g.bq][2].toLowerCase()}`,p:SWACC[k],pq:PREG[k]})});
@@ -404,8 +404,8 @@ function vDet(){
  const bar=(l,v,inv)=>`<div class="barra"><span>${esc(l)}</span><span class="b"><i style="width:${v/5*100}%;background:${inv?(v>=4?"var(--ate)":v>=3?"var(--reg)":"var(--bien)"):col(v)}"></i></span><b style="font-weight:600">${v?f1(v):"–"}</b></div>`;
  const Q={aliado:"Lo impulsa",acomp:"Apoya, sin saber cómo",conv:"Capaz, falta convencerlo",riesgo:"Puede frenarlo"};
  let h=`<p class="quien">${esc(d.nombre)} · Para el equipo de cambio</p><h1>Los datos detrás de la lectura</h1><p class="aviso-m">Esta vista se lee mejor en computadora. En el celular puedes consultarla y deslizar las tablas hacia los lados.</p><div class="det2">
- <div class="c"><div class="t">La mesa · lo que tiene detrás</div>${R.patas.map(p=>bar(p.l,p.v)).join("")}<p class="nota"><small>El salto pondera el promedio y la pata más baja.</small></p></div>
- <div class="c"><div class="t">Lo que pide el cambio · el listón</div>${CARGA.filter(x=>!x[4]||d.ia).map(x=>bar(x[1],d.carga[x[0]],true)).join("")}</div></div>
+ <div class="c"><div class="t">La mesa · lo que tiene detrás</div>${R.patas.map(p=>bar(p.l,p.v)).join("")}<p class="nota"><small>El soporte pondera el promedio y la pata más baja.</small></p></div>
+ <div class="c"><div class="t">Lo que pide el cambio · el piso</div>${CARGA.filter(x=>!x[4]||d.ia).map(x=>bar(x[1],d.carga[x[0]],true)).join("")}</div></div>
  <h2>Quién lo impulsa</h2><div class="tbw"><table class="tb"><tr><th>Persona</th><th>Papel</th><th>Apoyo</th><th>Se le ve</th><th>Suma a otros</th><th>Explica el porqué</th><th>Lectura</th></tr>${R.imp.map(i=>`<tr><td>${esc(i.n)}</td><td>${esc(i.r)}</td><td class="n">${i.a}</td>${i.c.map(v=>`<td class="n">${v||"–"}</td>`).join("")}<td>${Q[i.q]}</td></tr>`).join("")}</table></div>
  <h2>Grupos</h2><div class="tbw"><table class="tb"><tr><th>Grupo</th><th>Personas</th>${SW.map(s=>`<th>${s[0]}</th>`).join("")}<th>Punto de bloqueo</th></tr>${R.gr.map(g=>`<tr><td>${esc(g.n)}</td><td class="n">${fN(g.p)}</td>${g.s.map(v=>`<td class="n">${v||"–"}</td>`).join("")}<td>${g.bq>=0?SW[g.bq][1]:"Sin bloqueo"}</td></tr>`).join("")}</table></div>
  <div class="prox"><b>En la versión final</b>Quien coordina varias iniciativas o equipos las verá lado a lado: dónde se atora cada una y a quién le toca moverse. Esa vista está pensada para computadora.</div><p class="priv">La metodología de cálculo y sus ponderaciones son propias de Opteamist y se calibran con cada organización.</p>`;
@@ -416,11 +416,11 @@ function vDet(){
 function vMin(){
  const d=D(),R=calc(d),L=riesgos(d,R);
  if(!R.listo)return `<p class="quien">${esc(d.nombre||"Mi iniciativa")}</p><h1>Todavía no hay lectura.</h1><div class="c"><p style="margin:0 0 12px">Evalúa tu iniciativa en siete pasos, unos 20 minutos. La lectura aparece aquí en cuanto contestes lo que pide el cambio y la mesa.</p><button class="btn neg" data-go="eval">Empezar a evaluar</button></div>`;
- const m=R.m,est=m>=.3?["Salta el listón","var(--bien)"]:m>-.3?["Va justo","var(--reg)"]:["No alcanza el listón","var(--ate)"];
+ const m=R.m,est=m>=.3?["Supera el piso","var(--bien)"]:m>-.3?["Va justo","var(--reg)"]:["Por debajo del piso","var(--ate)"];
  const top=L.slice(0,3);
  let h=`<p class="quien">${esc(d.nombre)} · ${fN(d.personas)} personas · encabeza ${esc(d.patrocinador||"—")}</p><h1>${esc(veredicto(d,R,L))}</h1>`;
  h+=`<div class="fila">
- <div class="c"><div class="t">El listón</div><div class="lect" style="color:${est[1]}">${est[0]}${m<-.3?` · le faltan ${f1(-m)}`:m>=.3?` por ${f1(m)}`:""}</div>${liston(R)}<p class="nota">El listón lo pone lo que el cambio le pide a la gente. El salto, lo que la organización tiene detrás para lograrlo. <small>La pata más baja pesa más que el promedio.</small></p></div>
+ <div class="c"><div class="t">El piso</div><div class="lect" style="color:${est[1]}">${est[0]}${m<-.3?` · le faltan ${f1(-m)}`:m>=.3?` por ${f1(m)}`:""}</div>${piso(R)}<p class="nota">El piso lo pone lo que el cambio le pide a la gente. El soporte, lo que la organización tiene detrás para lograrlo; tiene que quedar arriba del piso. <small>La pata más baja pesa más que el promedio.</small></p></div>
  <div class="c"><div class="t">Quién lo impulsa</div><div class="lect">${R.imp.filter(i=>i.q==="aliado").length} de ${R.imp.length} lo impulsan de verdad</div>${puntos(R)}</div>
  <div class="c"><div class="t">Balance de tiempo${d.ia?" · IA":""}</div><div class="lect">${R.eq?`Recuperan su tiempo en la semana ${R.eq}`:"No recuperan su tiempo en el semestre"}</div>${curva(R,d)}<p class="nota">${R.netas>0?`<b>${fN(R.netas)} horas</b> devueltas a la organización en el semestre. `:""}<small>Cuesta ${d.t.costo} h a la semana por persona durante ${d.t.sem} semanas y devuelve ${d.t.dev} h desde la semana ${d.t.desde}.</small></p></div>
  </div>`;
@@ -446,7 +446,7 @@ function vEval(){
  <div class="dos"><div class="campo"><label class="l" for="f-p">¿Quién la encabeza? (puesto)</label><input type="text" id="f-p" data-txt="patrocinador" value="${esc(d.patrocinador)}"></div>
  <div class="campo"><label class="l" for="f-np">Personas a las que les cambia el trabajo</label><input type="number" min="0" id="f-np" data-num="personas" value="${d.personas||""}"></div></div>
  <div class="campo"><span class="l" style="display:block;font-size:13px;color:#374151;margin-bottom:5px">¿Implica IA?</span><div class="chk"><button data-ia="1" aria-pressed="${d.ia}">Sí, es un cambio con IA</button><button data-ia="0" aria-pressed="${!d.ia}">No</button></div></div>`}
- if(p===1){h+=`<h2>Lo que pide el cambio</h2><p class="sub">Del 1 al 5: entre más alto, más exigente. Esto pone la altura del listón.</p>`+
+ if(p===1){h+=`<h2>Lo que pide el cambio</h2><p class="sub">Del 1 al 5: entre más alto, más exigente. Esto pone la altura del piso.</p>`+
  CARGA.filter(x=>!x[4]||d.ia).map(([k,l,a,b])=>`<div class="esc"><div class="e"><b>${l}</b><small>1 · ${a} — 5 · ${b}</small></div>${seg("carga."+k,d.carga[k],l)}</div>`).join("")}
  if(p===2){h+=`<h2>La mesa</h2><p class="sub">Cuatro patas sostienen un cambio. Del 1 (nada de acuerdo) al 5 (totalmente). Sé honesto: se trata de encontrar a tiempo la pata que cojea.</p>`+
  PATAS.map(([k,l,af])=>`<div class="pata"><div class="t">${l}</div>${af.map((a,i)=>`<div class="esc"><div class="e">${a}</div>${seg(`mesa.${k}.${i}`,d.mesa[k][i],a)}</div>`).join("")}</div>`).join("")}
@@ -475,9 +475,9 @@ function vPlan(){
  L.forEach(r=>{if(H[r.id]){mesa[r.pata]=mesa[r.pata].map(v=>Math.min(5,v+r.sube*2))}});
  const R2=calc({...d,mesa});const proy=R2.S;
  const n=L.filter(r=>H[r.id]).length;
- let h=`<p class="quien">${esc(d.nombre)} · Mi plan</p><h1>${n?`Con ${n} ${n>1?"acciones":"acción"} en marcha, el salto llega a ${f1(proy)}${proy>=R.C?" y libra el listón.":`; el listón está en ${f1(R.C)}.`}`:"Marca lo que vas a hacer y mira cómo cambia el salto."}</h1>`;
+ let h=`<p class="quien">${esc(d.nombre)} · Mi plan</p><h1>${n?`Con ${n} ${n>1?"acciones":"acción"} en marcha, el soporte llega a ${f1(proy)}${proy>=R.C?" y supera el piso.":`; el piso está en ${f1(R.C)}.`}`:"Marca lo que vas a hacer y mira cómo cambia el soporte."}</h1>`;
  h+=`<div class="plan"><div class="pl">`+L.map(r=>`<label><input type="checkbox" data-hecho="${r.id}" ${H[r.id]?"checked":""}><span><b>${esc(r.a)}</b><small><span class="fase">${r.fase}</span>${esc(r.quien)} · atiende: ${esc(r.t)}</small></span></label>`).join("")+`</div>
- <div class="c"><div class="t">El listón con tu plan</div><div class="lect">${proy>=R.C?"Con el plan, salta el listón":"Con el plan, todavía no alcanza"}</div>${liston(R,proy)}<p class="nota"><small>El recuadro punteado es el salto que se proyecta si las acciones marcadas se cumplen. Es orientativo: se confirma volviendo a evaluar en cuatro semanas.</small></p></div></div>`;
+ <div class="c"><div class="t">El piso con tu plan</div><div class="lect">${proy>=R.C?"Con el plan, supera el piso":"Con el plan, sigue por debajo del piso"}</div>${piso(R,proy)}<p class="nota"><small>El recuadro punteado es el soporte que se proyecta si las acciones marcadas se cumplen. Es orientativo: se confirma volviendo a evaluar en cuatro semanas.</small></p></div></div>`;
  h+=`<div class="acc2"><button class="btn neg solo-desk" data-print="1">Llévate tu lectura (PDF)</button><span class="solo-movil nota-m">Tu lectura en PDF se descarga desde la computadora.</span><button class="btn" data-go="min">Volver a la lectura</button></div>`;
  return h;
 }
