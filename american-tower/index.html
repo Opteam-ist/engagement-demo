@@ -24,7 +24,7 @@ header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0
 .pie{border-top:1px solid var(--line);color:var(--gray);font-size:14px}.pie p{max-width:1120px;margin:0 auto;padding:18px 24px 26px}
 .bar .sp{flex:1}
 nav{display:flex;gap:4px}
-nav button{padding:10px 14px;font-weight:700;font-size:15px;color:var(--gray);border-radius:8px;min-height:44px}
+nav button{padding:10px 12px;font-weight:700;font-size:15px;color:var(--gray);border-radius:8px;min-height:44px}
 nav button[aria-current=page]{color:var(--red);background:var(--pink)}
 main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:40px 24px 72px}
 h1{font-size:clamp(30px,4.6vw,46px);line-height:1.06;font-weight:900;letter-spacing:-.8px;text-wrap:balance}
@@ -54,7 +54,7 @@ h2{font-size:22px;font-weight:800;line-height:1.2}
 .area h3{font-size:16px;font-weight:800;margin-bottom:10px}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .per{border:1.5px solid var(--line);border-radius:12px;padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;background:#fff}
-.per .n{font-weight:700;line-height:1.25}
+.per .n{font-weight:700;line-height:1.25}.per .n small{display:block;font-weight:500;font-size:13.5px;color:var(--gray);margin-top:2px}
 .st{font-size:13.5px;font-weight:700;color:var(--gray);display:flex;align-items:center;gap:7px}
 .st:before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid #9A9CA3;flex:0 0 auto}
 .listo{background:var(--ok-bg);border-color:#BFE0CB}.listo .st{color:var(--ok)}.listo .st:before{background:var(--ok);border-color:var(--ok)}
@@ -89,7 +89,7 @@ textarea::placeholder{color:#74767D}
 .sub{color:var(--gray);max-width:68ch;margin:6px 0 18px}.sm{display:none}.ver{font-size:14.5px;font-weight:700;color:var(--red)}
 .nota{color:var(--gray);font-size:15px;max-width:72ch;margin-top:24px}.nota .link{display:inline;padding:0;min-height:0;text-decoration:underline}
 .sin{font-size:20px;line-height:1.5;font-weight:600;max-width:60ch;margin:24px 0 36px}
-.tem{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin:18px 0 32px}.tem h3{font-size:18px;font-weight:800;line-height:1.25}.tem small{display:block;color:var(--red-d);font-weight:700;font-size:14px;margin:2px 0 6px}
+.tem{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 36px;margin:18px 0 36px}.tem h2{border-bottom:2px solid var(--ink);padding-bottom:8px}.tem article{padding:16px 0;border-bottom:1px solid var(--line)}.tem p{font-size:15.5px}.tem h3{font-size:18px;font-weight:800;line-height:1.25}.tem small{display:block;color:var(--red-d);font-weight:700;font-size:14px;margin:2px 0 6px}
 .preg{max-width:720px}.preg p{font-size:18px;font-weight:600}
 /* decisiones */
 .lin{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:30px 0 40px;background:var(--soft);border-radius:14px}.lin li{padding:18px 22px}.lin li+li{border-left:1.5px solid #DCDDE1}.lin b{display:block;color:var(--red-d)}.lin span{font-size:15.5px}
@@ -104,6 +104,15 @@ table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15.5px}th,td
 .rv{margin-bottom:36px}.rv h3{font-size:20px;font-weight:800}.rv h3 span{color:var(--red)}.rv .h{color:var(--gray);font-size:15px}
 .rv ul{list-style:none;margin-top:10px}.rv li{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .rv small{display:block;font-size:14.5px;color:var(--gray)}.rv small.ok{color:var(--ok);font-weight:700}.dec.dos{grid-template-columns:1fr 1fr}
+.cfg small{display:block;color:var(--red-d);font-weight:700;font-size:14px}.cfg.dos{grid-template-columns:repeat(2,1fr);margin-top:20px}.lin .link{display:block;padding:6px 0 0;min-height:0}
+.menu .ancho{grid-column:1/-1}
+/* lista */
+.paso{margin-top:44px}.modos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.modo{display:flex;gap:14px;align-items:flex-start;border:1.5px solid #B9BAC0;border-radius:14px;padding:20px;cursor:pointer;color:var(--gray);font-size:15.5px}.modo:has(:checked){border-color:var(--red);background:var(--pink);color:var(--ink)}.modo b{display:block;color:var(--ink);font-size:18px}.modo svg{flex:0 0 auto;color:var(--red)}.modo input{width:22px;height:22px;accent-color:var(--red);flex:0 0 auto;margin-top:3px}
+.hoja{--c:30px 1.5fr 1.6fr 130px 1.2fr 1.3fr}.hoja.sin-c{--c:30px 1.6fr 140px 1.3fr 1.4fr}
+.hd,.fila{display:grid;grid-template-columns:var(--c);gap:8px;align-items:center}.hd{font-weight:800;font-size:14.5px;padding:8px 0;border-bottom:2px solid var(--ink);margin-bottom:6px}.fila{padding:3px 0}.num{font-weight:700;color:var(--gray);font-size:14.5px}.cab,.et{display:none}
+.fila input,.fila select{width:100%;min-width:0;font:inherit;font-size:15px;color:inherit;border:1.5px solid #C9CACF;border-radius:8px;padding:9px 10px;min-height:44px;background:#fff}.fila input:focus,.fila select:focus{border-color:var(--red);outline:2px solid var(--pink)}
+.cuenta{margin-top:8px;font-size:17px}.falta{list-style:none;color:var(--gray);font-size:15px;margin:6px 0 0}
 /* reporte */
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap;margin-bottom:20px}
 .seg button{padding:10px 18px;border-radius:9px;font-weight:700;min-height:44px}
@@ -111,7 +120,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15.5px}th,td
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .com{border:1.5px solid var(--line);border-radius:14px;padding:20px 22px;background:#fff}
 .com p{font-size:17px;line-height:1.5}
-.com .by{font-size:14px;color:var(--gray);margin:8px 0 14px}
+.com .by{font-size:14px;color:var(--gray);margin:8px 0 14px}.com .by:last-child{margin-bottom:0}
 .dec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .dec button{border:1.5px solid #C9CACF;border-radius:9px;padding:9px 6px;font-weight:700;font-size:14.5px;text-align:center;min-height:44px}
 .dec button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
@@ -127,16 +136,17 @@ table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15.5px}th,td
 .done{max-width:640px;padding:40px 0}
 @media(hover:hover){.btn:hover{background:var(--red-d)}.btn2:hover{border-color:var(--ink)}.pick:hover{border-color:var(--red);box-shadow:0 10px 26px rgba(0,0,0,.08)}.per:hover{border-color:var(--ink)}.dec button:hover{border-color:var(--ink)}}
 @media(max-width:900px){.home{grid-template-columns:1fr;gap:36px;min-height:0}.grid{grid-template-columns:repeat(3,1fr)}.form{grid-template-columns:1fr;gap:20px;grid-template-areas:"a" "b" "c";grid-template-rows:none}.form .fld:last-child{margin-bottom:0}.cards{grid-template-columns:1fr}.sum{grid-template-columns:1fr}.eq li{grid-template-columns:1fr;gap:6px}.rv li{grid-template-columns:1fr;gap:12px}.cfg{grid-template-columns:1fr 1fr}.tem{grid-template-columns:1fr}}
-@media(max-width:620px){main{padding:28px 18px 56px}.bar{padding:10px 18px;gap:12px;flex-wrap:wrap}.bar .dm{height:27px}.para{border:0;padding:0;margin-left:auto}.bar .sp{display:none}.pie p{padding:16px 18px 24px}
-nav{order:3;width:100%}nav button{flex:1 1 auto;text-align:center;padding:8px 2px;font-size:13.5px}nav{gap:2px}.menu{grid-template-columns:1fr}.lg{display:none}.sm{display:inline}.seg button{padding:8px 6px;font-size:15px}.cfg,.org{grid-template-columns:1fr}.cfg{gap:22px}.lin{grid-template-columns:1fr}.lin li{padding:14px 18px}.lin li+li{border-left:0;border-top:1.5px solid #DCDDE1}.col ul{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:820px){.hd,.num{display:none}.fila{display:block;border-bottom:1px solid var(--line);padding:0}.fila label{display:none;padding-bottom:12px}.fila.open label{display:block}.et{display:block;font-weight:700;font-size:14.5px;margin-bottom:4px}.fila input,.fila select{font-size:16px}.cab{display:flex;justify-content:space-between;gap:12px;width:100%;padding:14px 0;min-height:48px}.cab span{color:var(--red);font-weight:700;font-size:14.5px;white-space:nowrap}.modos{grid-template-columns:1fr}.fila.open{padding-bottom:8px}}
+@media(max-width:620px){header{position:static}main{padding:28px 18px 56px}.bar{padding:10px 18px;gap:12px;flex-wrap:wrap}.bar .dm{height:27px}.para{border:0;padding:0;margin-left:auto}.bar .sp{display:none}.pie p{padding:16px 18px 24px}
+nav{order:3;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}nav button{text-align:center;padding:8px 4px;font-size:14.5px}.menu{grid-template-columns:1fr}.lg{display:none}.sm{display:inline}.seg button{padding:8px 6px;font-size:15px}.cfg,.cfg.dos,.org{grid-template-columns:1fr}.cfg{gap:22px}.lin{grid-template-columns:1fr}.lin li{padding:14px 18px}.lin li+li{border-left:0;border-top:1.5px solid #DCDDE1}.col ul{display:grid;grid-template-columns:1fr 1fr}
 thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}tbody th{display:block;width:auto;padding:0 0 6px;border:0}td{display:flex;justify-content:space-between;padding:4px 0;border:0}td:before{content:attr(data-c);color:var(--gray)}
 .grid{grid-template-columns:1fr;gap:8px}.per{min-height:56px;flex-direction:row;align-items:center;gap:10px;padding:12px 16px}
-.key{grid-template-columns:1fr;gap:12px;padding:18px}.act .btn,.act .btn2,.foot .btn{width:100%}.seg{display:flex}.seg button{flex:1;padding:8px;text-align:center}.com{padding:18px 14px}.dec{gap:6px}.dec button{font-size:13.5px;padding:9px 2px;white-space:nowrap}.pick{padding:22px 20px}}
+.key{grid-template-columns:1fr;gap:12px;padding:18px}.act .btn,.act .btn2,.foot .btn{width:100%}.seg{display:flex}.seg button{flex:1 1 auto;padding:8px;text-align:center}.com{padding:18px 14px}.dec{gap:6px}.dec button{font-size:13.5px;padding:9px 2px;white-space:nowrap}.pick{padding:22px 20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="demo"><span>Demo con información ficticia</span><button id="reset">Reiniciar</button></div>
+<div class="demo"><span id="cinta">Demo con información ficticia</span><button id="reset">Reiniciar</button></div>
 <header><div class="bar"><button id="logo" aria-label="Ir al inicio"><img class="dm" src="dm.png" alt="Developmind Consulting Group"></button><span class="para">Para American Tower</span><span class="sp"></span><nav id="nav" aria-label="Vistas"></nav></div></header>
 <main id="app" tabindex="-1"></main>
 <footer class="pie"><p>Demo de Developmind Consulting Group, preparado para la sesión The Courage to Talk con American Tower. No es un sitio oficial de American Tower.</p></footer>
@@ -144,17 +154,18 @@ thead{display:none}tr{display:block;padding:14px 0;border-bottom:1px solid var(-
 <script>
 const YO=1,AREAS=[["Ventas",1,5],["Operaciones",6,10],["Legal",11,15]];
 const area=n=>AREAS.find(a=>n>=a[1]&&n<=a[2])[0],P=n=>"Participante "+n;
-const otros=Array.from({length:15},(_,i)=>i+1).filter(n=>n!==YO);
+/* orden aleatorio, distinto para cada persona y estable entre visitas */
+const otros=(l=>{let z=YO*7919+31;const q=()=>(z=(z*1103515245+12345)%2147483648)/2147483648;for(let i=l.length-1;i>0;i--){const j=Math.floor(q()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l})(Array.from({length:15},(_,i)=>i+1).filter(n=>n!==YO));
 const inicial=()=>({
  fb:{
-  2:{e:"A compartir con el equipo cómo preparas tus visitas. La vez que me pasaste tus notas llegué mucho mejor a la junta.",d:"Quedarte con las dudas hasta el final. Si algo no cuadra, dilo en la junta y lo vemos ahí.",f:true,s:"listo"},
-  6:{e:"Avisarme en cuanto veas que una fecha se puede mover, aunque no estés seguro. Prefiero hablarlo con el cliente a tiempo.",d:"Contestar «ya casi» cuando hay un atorón. Si me dices qué falta, te ayudo a conseguirlo.",f:true,s:"listo"},
-  7:{e:"Explicarnos las restricciones técnicas en palabras sencillas. Cuando lo hiciste con el último proyecto, el cliente lo entendió a la primera.",d:"",f:true,s:"listo"},
-  11:{e:"Decirme desde el inicio qué cláusulas son las que más tardan. Así yo preparo al cliente.",d:"Mandar las observaciones en varias tandas. En una sola me ayudas muchísimo.",f:true,s:"listo"},
-  12:{e:"Venir a una o dos juntas con clientes. Tu punto de vista nos ahorraría vueltas.",d:"Esperar a que te preguntemos para avisar que algo se detuvo.",f:true,s:"listo"},
-  8:{e:"Pasar un resumen semanal de cómo van las implementaciones, aunque sea de tres líneas.",d:"",f:false,s:"borrador"},
-  14:{e:"",d:"",f:false,s:"omitido"}},
- dec:{0:"mio",1:"mio",14:"mio",11:"calibro",10:"canalizo"},comp:"",ent:false,tab:"e",rev:{},pide:{},eq:0,lt:"av"});
+  2:{e:"A compartir con el equipo cómo preparas tus visitas. La vez que me pasaste tus notas llegué mucho mejor a la junta.",d:"Quedarte con las dudas hasta el final. Si algo no cuadra, dilo en la junta y lo vemos ahí.",g:"Preparando cada visita con ese detalle. Se nota, y el cliente también lo nota.",f:true,s:"listo"},
+  6:{e:"Avisarme en cuanto veas que una fecha se puede mover, aunque no estés seguro. Prefiero hablarlo con el cliente a tiempo.",d:"Contestar «ya casi» cuando hay un atorón. Si me dices qué falta, te ayudo a conseguirlo.",g:"Resolviendo en sitio como lo haces. Me da mucha tranquilidad saber que estás ahí.",f:true,s:"listo"},
+  7:{e:"Explicarnos las restricciones técnicas en palabras sencillas. Cuando lo hiciste con el último proyecto, el cliente lo entendió a la primera.",d:"",g:"Teniéndome paciencia cuando pregunto dos veces lo mismo :)",f:true,s:"listo"},
+  11:{e:"Decirme desde el inicio qué cláusulas son las que más tardan. Así yo preparo al cliente.",d:"Mandar las observaciones en varias tandas. En una sola me ayudas muchísimo.",g:"Revisando con tanto cuidado. Ya nos salvaste de un problema.",f:true,s:"listo"},
+  12:{e:"Venir a una o dos juntas con clientes. Tu punto de vista nos ahorraría vueltas.",d:"Esperar a que te preguntemos para avisar que algo se detuvo.",g:"",f:true,s:"listo"},
+  8:{e:"Pasar un resumen semanal de cómo van las implementaciones, aunque sea de tres líneas.",d:"",g:"",f:false,s:"borrador"},
+  14:{e:"",d:"",g:"",f:false,s:"omitido"}},
+ dec:{0:"mio",1:"mio",14:"mio",11:"calibro",10:"canalizo"},comp:"",ent:false,tab:"e",rev:{},pide:{},eq:4,lt:"av"});
 /* tercer dato = quien escribe; todo va firmado */
 const R=[
  ["e","Avisarnos en cuanto veas que un proyecto va en serio, aunque todavía no esté firmado. Con dos semanas de anticipación ya puedo ir apartando gente.",6],
@@ -180,10 +191,23 @@ const R=[
  ["d","Ver las observaciones de Legal como un freno. La intención es cuidarte a ti y al cliente.",14],
  ["d","Interrumpir cuando alguien explica un riesgo. Sé que es por las prisas, pero la mitad se queda sin decir.",15],
  ["d","Mandar mensajes a las diez de la noche esperando respuesta. Si es urgente, mejor llámame.",2],
- ["d","Guardarte las cosas cuando algo no te parece. Se nota, y prefiero que me lo digas.",5]];
+ ["d","Guardarte las cosas cuando algo no te parece. Se nota, y prefiero que me lo digas.",5],
+ ["g","Preparando las visitas como lo haces. Yo aprendí viéndote.",2],
+ ["g","Presentándonos con el cliente como un solo equipo, sin llevarte tú el crédito.",3],
+ ["g","Preguntando cómo estamos antes de entrar al tema. Se siente.",4],
+ ["g","Dándole la cara al cliente, aunque la noticia no sea buena.",5],
+ ["g","Yendo a sitio cuando hay un problema. Pocos lo hacen, y al equipo le cambia el día.",6],
+ ["g","Contestándome cuando estoy con la cuadrilla. Me has sacado de varias.",7],
+ ["g","Defendiendo el trabajo de Operaciones frente al cliente.",8],
+ ["g","Reconociendo cuando algo salió mal y buscando cómo arreglarlo, sin buscar culpables.",9],
+ ["g","Buscándome antes de firmar cuando una cláusula te genera duda.",11],
+ ["g","Explicándome qué le importa al cliente. Me ayuda a revisar mejor.",12],
+ ["g","Poniéndole buen humor a las juntas pesadas :)",14],
+ ["g","Reconociendo en público a quien te ayudó.",15]];
+const RD=R.filter(r=>r[0]!=="g");
 const DEC={mio:["Lo hago mío","Me hace sentido y lo voy a accionar."],calibro:["Lo calibro","Necesito entenderlo mejor; lo platico."],canalizo:["Lo canalizo","Le toca a alguien más; se lo hago llegar."]};
 const ST={listo:"Listo",borrador:"Borrador",omitido:"No aplica",pendiente:"Pendiente"};
-const KEY="tctt-demo-v4";let S;
+const KEY="tctt-demo-v5";let S;
 try{S=JSON.parse(sessionStorage.getItem(KEY))}catch(e){}
 S=S||inicial();
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -197,118 +221,185 @@ let ruta="inicio",actual=null,desde="lider",tt;
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2200)};
 function ir(r,n){ruta=r;actual=n||null;pinta();window.scrollTo(0,0);app.focus({preventScroll:true})}
 function pinta(){
- $("#nav").innerHTML=[["inicio","Inicio"],["config","Decisiones"],["escribir","Escribir"],["reporte","Mi reporte"],["lider","Líder"]].map(([r,t])=>`<button data-ir="${r}" ${(ruta===r||(r==="escribir"&&["persona","entregado"].includes(ruta))||(r==="reporte"&&(ruta==="cargo"||(ruta==="tema"&&desde==="reporte")))||(r==="lider"&&ruta==="tema"&&desde==="lider"))?'aria-current="page"':""}>${t}</button>`).join("");
- app.innerHTML=({inicio,escribir,persona,entregado,reporte,cargo,lider,config,tema})[ruta]();
+ $("#nav").innerHTML=[["inicio","Inicio"],["config","Acuerdos"],["lista","Participantes"],["escribir","Escribir"],["reporte","Mi reporte"],["lider","Avance"]].map(([r,t])=>`<button data-ir="${r}" ${(ruta===r||(r==="escribir"&&["persona","entregado"].includes(ruta))||(r==="reporte"&&(ruta==="cargo"||(ruta==="tema"&&desde==="reporte")))||(r==="lider"&&ruta==="tema"&&desde==="lider"))?'aria-current="page"':""}>${t}</button>`).join("");
+ $("#cinta").textContent=ruta==="lista"?"Esta sección es para datos reales: se quedan en tu navegador":"Demo con información ficticia";$("#reset").hidden=ruta==="lista";
+ app.innerHTML=({inicio,escribir,persona,entregado,reporte,cargo,lider,config,tema,lista})[ruta]();
 }
 function inicio(){return `<div class="home"><div><h1><small>The</small>Courage<br><em>to Talk</em></h1><p class="lead">Un espacio para decirnos lo que necesitamos unos de otros y hacernos cargo de lo que nos toca.</p></div>
-<div class="menu"><button class="pick" data-ir="config"><span class="d">A más tardar el 6 de enero</span><div class="t">Decisiones por tomar</div><div class="x">Lo que hay que definir juntos para tenerlo listo el 13 y 14 de enero.</div><span class="go">Ver las decisiones →</span></button>
-<button class="pick" data-ir="escribir"><span class="d">Día 1</span><div class="t">Lo que necesito de ti</div><div class="x">Escribe a tus compañeros qué necesitas que empiecen y que dejen de hacer.</div><span class="go">Escribir mi feedback →</span></button>
-<button class="pick" data-ir="reporte"><span class="d">Día 2</span><div class="t">Me hago cargo</div><div class="x">Lee lo que tus compañeros necesitan de ti y decide qué haces con cada comentario.</div><span class="go">Ver mi reporte →</span></button>
-<button class="pick" data-ir="lider"><span class="d">Para el líder y RH</span><div class="t">Cómo va mi equipo</div><div class="x">Revisa el avance y lee un resumen por persona, con sus temas más frecuentes.</div><span class="go">Ver a mi equipo →</span></button></div></div>`}
+<div class="menu"><button class="pick" data-ir="config"><span class="d">Definido el 23 de diciembre</span><div class="t">Acuerdos</div><div class="x">Lo que quedó decidido para la sesión del 13 y 14 de enero.</div><span class="go">Ver los acuerdos →</span></button>
+<button class="pick" data-ir="lista"><span class="d">A más tardar el 6 de enero</span><div class="t">Lista de participantes</div><div class="x">Para que Recursos Humanos llene los datos de quienes asisten.</div><span class="go">Llenar la lista →</span></button>
+<button class="pick" data-ir="escribir"><span class="d">Día 1</span><div class="t">Lo que necesito de ti</div><div class="x">Escribe a tus compañeros qué empezar, qué dejar y qué seguir haciendo.</div><span class="go">Escribir mi feedback →</span></button>
+<button class="pick" data-ir="reporte"><span class="d">Día 2</span><div class="t">Me hago cargo</div><div class="x">Lee lo que necesitan de ti y decide qué haces con cada comentario.</div><span class="go">Ver mi reporte →</span></button>
+<button class="pick ancho" data-ir="lider"><span class="d">Para líderes, Recursos Humanos y facilitador</span><div class="t">Avance del equipo</div><div class="x">Quién ya le escribió a quién y, para Recursos Humanos, un resumen por persona.</div><span class="go">Ver el avance →</span></button></div></div>`}
 function escribir(){const rev=otros.filter(n=>["listo","omitido"].includes(st(n))).length;
- return `<h1>Lo que necesito <em>de ti</em></h1><p class="lead">En este demo eres el ${P(YO)}. Elige a un compañero y escríbele; puedes ir en el orden que quieras. Si no colaboran de cerca, ábrelo y marca «No aplica».</p>
+ return `<h1>Lo que necesito <em>de ti</em></h1><p class="lead">En este demo eres el ${P(YO)}. Elige a un compañero y escríbele; puedes escribirle qué empezar, qué dejar y qué seguir haciendo. Si no colaboran de cerca, ábrelo y marca «No aplica».</p>
 <div class="prog"><b>${rev} de ${otros.length} personas</b><div class="track" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="${otros.length}" aria-valuenow="${rev}"><i style="width:${rev/otros.length*100}%"></i></div></div>
-${AREAS.map(([a,i,f])=>`<section class="area"><h3>${a}</h3><div class="grid">${Array.from({length:f-i+1},(_,k)=>i+k).map(n=>n===YO?`<button class="per yo" data-yo><span class="n">${P(n)}</span><span style="font-size:13.5px;font-weight:700">Tú</span></button>`:`<button class="per ${st(n)}${S.pide[n]&&st(n)==="pendiente"?" pide":""}" data-per="${n}"><span class="n">${P(n)}</span><span class="st">${S.pide[n]&&st(n)==="pendiente"?"Vuelve a verlo":ST[st(n)]}</span></button>`).join("")}</div></section>`).join("")}
-<div class="foot"><p>${rev<otros.length?`Te faltan ${otros.length-rev}. Puedes entregar lo que llevas y completarlo después; tu líder verá los que falten.`:"Ya revisaste a todos tus compañeros."}</p><button class="btn" data-ent>Entregar mi feedback</button></div>`}
-function persona(){const n=actual,f=S.fb[n]||{e:"",d:"",f:false};
+<div class="grid"><button class="per yo" data-yo><span class="n">${P(YO)}<small>${area(YO)}</small></span><span style="font-size:13.5px;font-weight:700">Tú</span></button>${otros.map(n=>`<button class="per ${st(n)}${S.pide[n]&&st(n)==="pendiente"?" pide":""}" data-per="${n}"><span class="n">${P(n)}<small>${area(n)}</small></span><span class="st">${S.pide[n]&&st(n)==="pendiente"?"Vuelve a verlo":ST[st(n)]}</span></button>`).join("")}</div>
+<p class="nota">El orden es aleatorio y distinto para cada persona, para que todos reciban comentarios desde el inicio.</p>
+<div class="foot"><p>${rev<otros.length?`Te faltan ${otros.length-rev}. Puedes entregar lo que llevas y completarlo después.`:"Ya revisaste a todos tus compañeros."}</p><button class="btn" data-ent>Entregar mi feedback</button></div>`}
+function persona(){const n=actual,f=S.fb[n]||{e:"",d:"",g:"",f:false};
  return `<button class="link" data-ir="escribir">← Todos los participantes</button><h1>Para <em>${P(n)}</em></h1><p class="lead">${area(n)}</p>
 ${S.pide[n]?`<p class="aviso">Tu líder cree que sí colaboran de cerca. ¿Le escribes algo que les ayude, aunque sea breve?</p>`:st(n)==="omitido"?`<p class="aviso">Marcaste «No aplica». Si sí colaboran de cerca, puedes escribirle aquí.</p>`:""}
 <div class="form"><div><div class="fld"><label for="e">Necesito que empieces a…</label><p class="h" id="he">Algo que te ayudaría y que hoy no pasa.</p><textarea id="e" aria-describedby="he" placeholder="Escribe, dicta o pega tu texto">${esc(f.e)}</textarea></div>
 <div class="fld"><label for="d">Necesito que dejes de…</label><p class="h" id="hd">Algo que hoy les complica trabajar juntos.</p><textarea id="d" aria-describedby="hd" placeholder="Escribe, dicta o pega tu texto">${esc(f.d)}</textarea></div>
+<div class="fld"><label for="g">Necesito que sigas…</label><p class="h" id="hg">Algo que hace bien y que no quieres que se pierda.</p><textarea id="g" aria-describedby="hg" placeholder="Escribe, dicta o pega tu texto">${esc(f.g||"")}</textarea></div>
 </div>
-<aside class="tip"><h3>Cómo lo decimos</h3><dl><dt>Hechos, no etiquetas</dt><dd>Qué pasó, si se repite y qué provoca.</dd><dt>En primera persona</dt><dd>«Yo necesito…», no «todos dicen…».</dd><dt>Kind, no nice</dt><dd>Lo importante, con respeto.</dd><dt>Para construir</dt><dd>Algo que sí está en sus manos cambiar.</dd></dl><h3 style="margin-top:20px">Quién lo lee</h3><p style="font-size:15px;color:var(--gray)">Tal cual, solo la persona a quien le escribes. Su líder y Recursos Humanos verán un resumen por temas, sin nombres, que revisa el facilitador.</p></aside>
+<aside class="tip"><h3>Cómo lo decimos</h3><dl><dt>Hechos, no etiquetas</dt><dd>Qué pasó, si se repite y qué provoca.</dd><dt>En primera persona</dt><dd>«Yo necesito…», no «todos dicen…».</dd><dt>Kind, no nice</dt><dd>Lo importante, con respeto.</dd><dt>Para construir</dt><dd>Algo que sí está en sus manos cambiar.</dd></dl><h3 style="margin-top:20px">Quién lo lee</h3><p style="font-size:15px;color:var(--gray)">Tal cual, solo la persona a quien le escribes. Recursos Humanos verá un resumen por temas, sin nombres, que antes revisa el facilitador. Tu líder solo ve a quién le escribiste.</p></aside>
 <div class="sig"><label class="chk" id="chk"><input type="checkbox" id="f" aria-describedby="fe" ${f.f?"checked":""}><span>Lo firmo con mi nombre<small>Me adueño de lo que escribí: lo dije con respeto, para construir, y puedo platicarlo de frente.</small></span></label><p class="err" id="fe" role="alert"></p>
 <div class="act"><button class="btn" data-guardar>Guardar y seguir</button><button class="btn2" data-na>No aplica: no colaboramos de cerca</button></div><div id="na" class="na" role="group" aria-label="Confirmar No aplica" hidden></div></div></div>`}
 function entregado(){const c=otros.filter(n=>st(n)==="listo").length;return `<div class="done"><h1>Listo, <em>gracias</em></h1><p class="lead">Entregaste feedback para ${c} ${c===1?"persona":"personas"}. Mañana cada quien recibirá su reporte y tendrá un momento a solas para leerlo.</p><div class="act"><button class="btn" data-ir="reporte">Ver cómo se recibe</button><button class="btn2" data-ir="escribir">Volver a mis comentarios</button></div></div>`}
-const nd=()=>R.filter((_,i)=>S.dec[i]).length;
-function barra(){const k=nd();return `<div class="prog"><b>${k} de ${R.length} comentarios con decisión</b><div class="track" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="${R.length}" aria-valuenow="${k}"><i style="width:${k/R.length*100}%"></i></div><button class="btn2" data-ir="cargo">Ver mi resumen</button></div>`}
+const nd=()=>RD.filter((_,i)=>S.dec[i]).length;
+function barra(){const k=nd();return `<div class="prog"><b>${k} de ${RD.length} comentarios con decisión</b><div class="track" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="${RD.length}" aria-valuenow="${k}"><i style="width:${k/RD.length*100}%"></i></div><button class="btn2" data-ir="cargo">Ver mi resumen</button></div>`}
 function reporte(){const c=t=>R.filter(r=>r[0]===t).length;
  return `<h1>Lo que necesitan <em>de mí</em></h1><p class="lead">${P(YO)}, esto te escribieron tus compañeros. Léelo con calma: primero se recibe, después se decide.</p>
 <div class="key">${Object.values(DEC).map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("")}</div>
-<p class="nota">Tu líder y Recursos Humanos no ven estos comentarios: reciben un resumen por temas, sin nombres. <button class="link" data-tema="${YO}">Ver lo que ellos leerán</button></p>
+<p class="nota">Tu líder no ve estos comentarios. Recursos Humanos recibe un resumen por temas, sin nombres. <button class="link" data-tema="${YO}">Ver ese resumen</button></p>
 <div id="barra">${barra()}</div>
-<div class="seg" role="group" aria-label="Tipo de comentario"><button data-tab="e" aria-pressed="${S.tab==="e"}">Empieza a… (${c("e")})</button><button data-tab="d" aria-pressed="${S.tab==="d"}">Deja de… (${c("d")})</button></div>
-<div class="cards">${R.map((r,i)=>r[0]!==S.tab?"":`<article class="com"><p>${esc(r[1])}</p><div class="by">${P(r[2])} · ${area(r[2])}</div><div class="dec" role="group" aria-label="Qué hago con este comentario">${Object.entries(DEC).map(([k,v])=>`<button data-dec="${k}" data-i="${i}" aria-pressed="${S.dec[i]===k}">${v[0]}</button>`).join("")}</div></article>`).join("")}</div>`}
+<div class="seg" role="group" aria-label="Tipo de comentario"><button data-tab="e" aria-pressed="${S.tab==="e"}">Empieza a… (${c("e")})</button><button data-tab="d" aria-pressed="${S.tab==="d"}">Deja de… (${c("d")})</button><button data-tab="g" aria-pressed="${S.tab==="g"}">Sigue… (${c("g")})</button></div>
+${S.tab==="g"?`<p class="sub">Aquí no hay nada que decidir. Léelo dos veces: esto ya le funciona a tu equipo.</p>`:""}
+<div class="cards">${R.map((r,i)=>r[0]!==S.tab?"":`<article class="com"><p>${esc(r[1])}</p><div class="by">${P(r[2])} · ${area(r[2])}</div>${r[0]==="g"?"":`<div class="dec" role="group" aria-label="Qué hago con este comentario">${Object.entries(DEC).map(([k,v])=>`<button data-dec="${k}" data-i="${i}" aria-pressed="${S.dec[i]===k}">${v[0]}</button>`).join("")}</div>`}</article>`).join("")}</div>`}
 function cargo(){const vac={mio:"Aún no eliges ninguno.",calibro:"Nada por aclarar todavía.",canalizo:"Nada por canalizar todavía."};
- return `<button class="link" data-ir="reporte">← Mi reporte</button><h1>Me hago <em>cargo</em></h1><p class="lead">Lo que decidiste hacer con cada comentario${nd()<R.length?`. Te faltan ${R.length-nd()} por decidir.`:"."}</p>
+ return `<button class="link" data-ir="reporte">← Mi reporte</button><h1>Me hago <em>cargo</em></h1><p class="lead">Lo que decidiste hacer con cada comentario${nd()<RD.length?`. Te faltan ${RD.length-nd()} por decidir.`:"."}</p>
 <div class="sum">${Object.entries(DEC).map(([k,v])=>{const l=R.map((r,i)=>[r,i]).filter(([,i])=>S.dec[i]===k);return `<section><h3><span>${v[0]}</span><span>${l.length}</span></h3>${l.length?`<ul>${l.map(([r])=>`<li><small>${r[0]==="e"?"Empezar a":"Dejar de"}</small>${esc(r[1])}${k==="calibro"?` <b>Platicarlo con ${P(r[2])}.</b>`:` <span style="color:var(--gray)">— ${P(r[2])}</span>`}</li>`).join("")}</ul>`:`<p class="em">${vac[k]}</p>`}</section>`}).join("")}</div>
 <div class="fld" style="max-width:720px"><label for="comp">Con esto, me comprometo a…</label><p class="h" id="hc">Lo compartirás con el grupo alrededor de la mesa.</p><textarea id="comp" aria-describedby="hc" placeholder="Uno o dos compromisos concretos">${esc(S.comp)}</textarea><div class="act"><button class="btn" data-comp>Guardar mi compromiso</button></div></div>`}
 const JEFE=[5,10,15],TODOS=Array.from({length:15},(_,k)=>k+1);
-const equipo=k=>k===3?TODOS:TODOS.filter(n=>n>=AREAS[k][1]&&n<=AREAS[k][2]&&n!==JEFE[k]);
-function lider(){const rh=S.eq===3,eq=equipo(S.eq);
- return `<h1>Cómo va <em>${rh?"el grupo":"mi equipo"}</em></h1><p class="lead">${rh?"Recursos Humanos ve a los 15 participantes, también a los líderes.":`Así lo ve ${P(JEFE[S.eq])}, líder de ${AREAS[S.eq][0]}: solo a las personas que le reportan.`}</p>
-<div class="seg" style="margin:26px 0 12px" role="group" aria-label="Quién lo está viendo">${[...AREAS.map(a=>a[0]),"RH"].map((t,k)=>`<button data-eq="${k}" aria-pressed="${S.eq===k}">${k<3?`<span class="lg">Líder de </span>${t}`:`<span class="lg">Recursos Humanos</span><span class="sm">RH</span>`}</button>`).join("")}</div>
-<div class="tabs" role="group" aria-label="Sección"><button data-lt="av" aria-pressed="${S.lt==="av"}">Avance</button><button data-lt="re" aria-pressed="${S.lt==="re"}">Reporte por persona</button></div>
-${S.lt==="av"?avance(eq):reportes(eq,rh)}`}
+const equipo=k=>k>=3?TODOS:TODOS.filter(n=>n>=AREAS[k][1]&&n<=AREAS[k][2]&&n!==JEFE[k]);
+/* acuerdo del 23 de diciembre: el líder solo ve el avance de su equipo */
+const LIDER_VE_REPORTE=false;
+function lider(){const k=S.eq,todo=k>=3,eq=equipo(k),re=todo||LIDER_VE_REPORTE,lt=re?S.lt:"av";
+ return `<h1>Avance <em>${todo?"del grupo":"de mi equipo"}</em></h1><p class="lead">${k===4?"Así lo ve el facilitador: a todos los participantes, durante la sesión.":k===3?"Así lo ve Recursos Humanos: a todos los participantes, también a los líderes.":`Así lo ve ${P(JEFE[k])}, líder de ${AREAS[k][0]}: solo el avance de quienes le reportan.`}</p>
+<div class="seg" style="margin:26px 0 12px" role="group" aria-label="Quién lo está viendo">${[["Facilitador",4],["Recursos Humanos",3],...AREAS.map((a,i)=>["Líder de "+a[0],i])].map(([t,i])=>`<button data-eq="${i}" aria-pressed="${k===i}">${t}</button>`).join("")}</div>
+${re?`<div class="tabs" role="group" aria-label="Sección"><button data-lt="av" aria-pressed="${lt==="av"}">Avance</button><button data-lt="re" aria-pressed="${lt==="re"}">Reporte por persona</button></div>`:""}
+${lt==="av"?avance(eq):reportes(eq,todo)}`}
 function reportes(eq,rh){const g=l=>`<div class="grid">${l.map(n=>`<button class="per" data-tema="${n}"><span class="n">${P(n)}</span><span class="ver">Ver reporte →</span></button>`).join("")}</div>`;
- return `<p class="sub">Un resumen de los temas que más le mencionaron a cada quien. No incluye los comentarios textuales ni quién los escribió. Es para acompañar, no para evaluar.</p>${rh?AREAS.map(([a,i,f],k)=>`<section class="area"><h3>${a}</h3>${g(TODOS.filter(n=>n>=i&&n<=f))}</section>`).join(""):g(eq)}`}
+ return `<p class="sub">Lo que más le piden a cada quien empezar, dejar y seguir haciendo. No incluye los comentarios textuales ni quién los escribió. Es para acompañar, no para evaluar.</p>${rh?AREAS.map(([a,i,f])=>`<section class="area"><h3>${a}</h3>${g(TODOS.filter(n=>n>=i&&n<=f))}</section>`).join(""):g(eq)}`}
 function avance(eq){
  const pares=eq.flatMap(x=>TODOS.filter(y=>y!==x&&(de(x,y)==="na"||(x===YO&&S.pide[y]&&S.rev[x+"-"+y]))).map(y=>[x,y]));
  const fila=([x,y])=>{const k=x+"-"+y,o=de(y,x);return `<li><div><b>${P(x)} ${o==="na"?"y":"→"} ${P(y)}</b><small>${area(y)} · ${o==="w"?`${P(y)} sí le escribió`:o==="na"?"los dos marcaron lo mismo":`${P(y)} aún no le escribe`}</small>${S.rev[k]==="si"?`<small class="ok">Le llegará un recordatorio amable para volver a verlo.</small>`:""}</div><div class="dec dos" role="group" aria-label="Revisión"><button data-rev="ok" data-par="${k}" aria-pressed="${S.rev[k]==="ok"}">De acuerdo</button><button data-rev="si" data-par="${k}" aria-pressed="${S.rev[k]==="si"}">Sí colaboran</button></div></li>`};
  const A=pares.filter(([x,y])=>de(y,x)!=="na"),B=pares.filter(([x,y])=>de(y,x)==="na"&&!(y<x&&eq.includes(y)));
  const bloque=(t,h,l,v)=>`<section class="rv"><h3>${t} <span>${l.length}</span></h3><p class="h">${h}</p>${l.length?`<ul>${l.map(fila).join("")}</ul>`:`<p class="h">${v}</p>`}</section>`;
  return `<p class="sub">Quién le escribió a quién y quién marcó «No aplica». Aquí no aparece lo que se escribieron.</p>
-<ul class="eq">${eq.map(x=>{const c=t=>TODOS.filter(y=>y!==x&&de(x,y)===t).length,w=c("w"),n=c("na"),p=c("p");return `<li><b>${P(x)}</b><div class="track" aria-hidden="true"><i style="width:${w/14*100}%"></i><i class="g" style="width:${n/14*100}%"></i></div><span>${w} ${w===1?"escrito":"escritos"} · ${n} no aplica · ${p} ${p===1?"pendiente":"pendientes"}</span></li>`}).join("")}</ul>
+<ul class="eq">${eq.map(x=>{const c=t=>TODOS.filter(y=>y!==x&&de(x,y)===t).length,w=c("w"),n=c("na"),p=c("p");return `<li><b>${P(x)}</b><div class="track" aria-hidden="true"><i style="width:${w/otros.length*100}%"></i><i class="g" style="width:${n/otros.length*100}%"></i></div><span>${w} ${w===1?"escrito":"escritos"} · ${n} no aplica · ${p} ${p===1?"pendiente":"pendientes"}</span></li>`}).join("")}</ul>
 ${bloque("Vale la pena revisar","Una persona marcó «No aplica» y la otra no.",A,"Nada por revisar.")}
 ${bloque("Coinciden","Los dos marcaron que no colaboran de cerca.",B,"Ninguno por ahora.")}`}
-/* resúmenes ficticios: síntesis, temas [título, personas que lo mencionan, prosa] y pregunta para conversar */
+/* resúmenes ficticios: síntesis, empezar, dejar, seguir [título, personas que lo mencionan, prosa] y pregunta para conversar */
 const T={
-1:["Le reconocen su energía y su trato con los clientes. Lo que más le piden es sumar antes a las otras áreas: avisar, consultar y dar contexto desde el principio.",[["Consultar antes de comprometerse",5,"Operaciones le pide revisar juntos las fechas antes de darlas al cliente y sumarse desde la primera visita. Cuando la decisión llega ya tomada, queda poco espacio para proponer algo mejor."],["Pedir las cosas con contexto y prioridad",5,"Varias personas necesitan saber qué va primero, por qué, y qué se acordó con el cliente. Cuando todo llega como urgente o por varios medios, cada quien arranca con una versión distinta."],["Hablar y escuchar con más apertura",5,"Le invitan a pedir ayuda antes, a decir lo que no le parece y a dejar que otros terminen de explicar un riesgo, aunque haya prisa."],["Acompañar hasta el final",4,"Piden que siga cerca después de la firma: contestar aunque sea breve, contar cómo terminó y tener un espacio fijo para revisar pendientes."]],"¿Con quién te conviene platicar antes de tu próxima fecha comprometida?"],
-2:["Sus compañeros aprecian cómo prepara sus visitas y quieren aprender de eso. También le piden decir sus dudas antes.",[["Decir las dudas a tiempo",5,"Cuando algo no le cuadra, suele comentarlo al final. Le piden ponerlo sobre la mesa durante la junta, cuando todavía se puede ajustar."],["Compartir su forma de trabajar",4,"Su preparación ayuda a todo el equipo. Le piden pasar sus notas y contar qué le funciona con cada cliente."]],"¿Qué te ayudaría a decir una duda en el momento?"],
-3:["Reconocen su cercanía con los clientes. Le piden que los cambios lleguen al resto del equipo al mismo tiempo.",[["Avisar los cambios del cliente",6,"Operaciones y Legal se enteran tarde de algunos ajustes. Un aviso corto, el mismo día, les evitaría rehacer trabajo."],["Ordenar prioridades",4,"Le piden distinguir lo que sí corre prisa de lo que puede esperar a la siguiente semana."]],"¿Qué aviso podrías volver costumbre desde esta semana?"],
-4:["Destacan su disposición para ayudar. Lo que más le piden es dejar por escrito lo que se acuerda.",[["Confirmar por escrito",5,"Varios acuerdos se quedan en la llamada. Un correo breve con lo acordado daría tranquilidad a las tres áreas."],["Llegar con la información completa",4,"Le piden reunir los datos del sitio y del cliente antes de solicitar un contrato, para no ir y venir."]],"¿Qué acuerdo reciente valdría la pena dejar por escrito?"],
-5:["Le reconocen su visión del negocio. Las otras áreas quieren participar antes en las decisiones, y su equipo le pide más espacio.",[["Decidir con las otras áreas en la mesa",6,"Operaciones y Legal piden entrar antes de que se fije el compromiso, para ayudar a que se cumpla."],["Dejar que su equipo resuelva",4,"Le piden confiar más en su gente y entrar solo cuando haga falta."]],"¿Qué decisión próxima podrías abrir a las otras áreas?"],
-6:["Valoran su conocimiento técnico. Le piden avisar antes, aunque todavía no tenga la respuesta completa.",[["Avisar en cuanto una fecha se mueve",6,"Ventas prefiere saberlo con tiempo, aun sin certeza, para poder hablar con el cliente."],["Decir qué hace falta",4,"Cuando algo se atora, le piden nombrar qué falta y quién puede ayudar a conseguirlo."]],"¿Qué te detiene para avisar cuando aún no hay certeza?"],
-7:["Aprecian que explique lo técnico con palabras sencillas y le piden hacerlo más seguido.",[["Explicar en sencillo",5,"Cuando lo hace, clientes y compañeros entienden a la primera. Le piden llevar esa claridad a más juntas."],["Responder con opciones",3,"Si algo no se puede, ayuda mucho que proponga una alternativa en la misma respuesta."]],"¿En qué junta próxima podrías explicar tú la parte técnica?"],
-8:["Le ven como alguien que cumple. Le piden que su trabajo sea más visible para los demás.",[["Compartir avances",6,"Un resumen semanal corto evitaría que cada quien pregunte por su lado cómo van las implementaciones."],["Levantar la mano ante un riesgo",3,"Le piden mencionar lo que le preocupa desde que aparece, aunque parezca menor."]],"¿Qué formato de avance te sería fácil sostener?"],
-9:["Confían en su criterio. Le piden decirlo con más fuerza cuando algo no es viable.",[["Decir que no con una alternativa",5,"A veces acepta fechas difíciles. Le piden decirlo pronto y proponer qué sí se puede."],["Participar más en las juntas",3,"Su punto de vista suele llegar después, en corto. Les serviría escucharlo con todos presentes."]],"¿Qué te ayudaría a decirlo en la junta?"],
-10:["Reconocen su compromiso con su equipo. Le piden alinear prioridades con Ventas de forma más constante.",[["Alinear prioridades con Ventas",6,"Las dos áreas trabajan con listas distintas. Piden revisarlas juntas cada semana."],["Hacer visible la carga de su equipo",4,"Si los demás supieran cuánto trabajo hay en curso, pedirían las cosas con más realismo."]],"¿Qué espacio con Ventas podrías abrir este mes?"],
-11:["Valoran lo cuidadoso de su revisión. Le piden que las otras áreas sepan desde el inicio qué esperar.",[["Decir desde el inicio qué tarda más",6,"Conocer las cláusulas delicadas al arranque permitiría preparar al cliente."],["Reunir las observaciones en una sola entrega",5,"Recibirlas en varias tandas alarga el proceso. Juntas, se resuelven más rápido."]],"¿Qué podrías anticipar en el siguiente contrato?"],
-12:["Su punto de vista ahorra vueltas y quieren tenerlo más cerca del cliente.",[["Avisar cuando algo se detiene",5,"Le piden comentarlo en el momento, sin esperar a que alguien pregunte."],["Acercarse al cliente",4,"Participar en una o dos juntas ayudaría a entender la presión con la que llega Ventas."]],"¿A qué junta con cliente te gustaría sumarte?"],
-13:["Le reconocen su orden. Le piden contar más sobre las razones detrás de cada cambio.",[["Explicar el porqué de un cambio",5,"Entender la razón de un ajuste ayuda a defenderlo frente al cliente."],["Dar un tiempo de respuesta",4,"Aunque la revisión tome días, saber cuántos permite organizarse."]],"¿Qué cambio reciente convendría explicar mejor?"],
-14:["Aprecian que cuide a la empresa. Le piden acompañar cada riesgo con un camino para avanzar.",[["Proponer cómo sí",6,"Cuando señala un riesgo, le piden sugerir una redacción o una condición que lo haga posible."],["Estar en el arranque",3,"Sumarse al inicio de los proyectos evitaría sorpresas al final."]],"¿Qué riesgo reciente pudo venir con una propuesta?"],
-15:["Reconocen su experiencia. Le piden dar más margen a su equipo y entrar antes en la negociación.",[["Definir qué se resuelve sin escalar",5,"Con reglas claras, su equipo podría cerrar por su cuenta los temas de rutina."],["Entrar antes en la negociación",4,"Ventas pide su opinión desde que se platican las condiciones, no solo en la firma."]],"¿Qué tema podrías dejar en manos de tu equipo?"]};
-function tema(){const n=actual,[sin,t,q]=T[n],yo=desde==="reporte";
- return `<button class="link" data-ir="${desde}">← ${yo?"Mi reporte":"Volver al equipo"}</button><h1>Reporte de <em>${P(n)}</em></h1><p class="lead">${area(n)}${JEFE.includes(n)?" · Líder de área":""}</p>
-${yo?`<p class="aviso">Esto es exactamente lo que verán tu líder y Recursos Humanos.</p>`:""}
+1:["Le reconocen que da la cara y que cuida el trato. Lo que más le piden es sumar antes a las otras áreas y dar contexto desde el principio.",
+[["Consultar antes de comprometerse",4,"Operaciones pide revisar juntos las fechas antes de darlas al cliente y participar desde la primera visita."],["Dar contexto y prioridad",3,"Necesitan saber qué va primero, por qué, y quién hace qué al salir de una junta."],["Acompañar hasta el final",3,"Responder aunque sea breve, contar cómo terminó y tener un espacio fijo para revisar pendientes."]],
+[["Pedir con prisa o por partes",4,"Cuando todo llega como urgente, o por varios medios, cada quien arranca con una versión distinta."],["Cerrar la conversación antes de tiempo",4,"A veces la decisión llega ya tomada, o un riesgo se queda a medio explicar."]],
+[["Dar la cara con el cliente",5,"Presenta a todos como un solo equipo y ayuda a entender qué le importa al cliente."],["Estar cuando hay un problema",4,"Va a sitio, contesta y busca la solución sin buscar culpables."],["Cuidar el trato",3,"Pregunta cómo están, reconoce en público y aligera las juntas pesadas."]],"¿Con quién te conviene platicar antes de tu próxima fecha comprometida?"],
+2:["Aprecian cómo prepara sus visitas y quieren aprender de eso. Le piden decir sus dudas antes.",[["Compartir su forma de trabajar",4,"Pasar sus notas y contar qué le funciona con cada cliente."]],[["Guardar las dudas para el final",5,"Le piden ponerlas sobre la mesa durante la junta, cuando todavía se puede ajustar."]],[["Preparar a fondo cada visita",5,"Llega con todo listo, y eso le da tranquilidad al equipo y al cliente."]],"¿Qué te ayudaría a decir una duda en el momento?"],
+3:["Reconocen su cercanía con los clientes. Le piden que los cambios lleguen a todos al mismo tiempo.",[["Avisar los cambios del cliente",6,"Un aviso corto, el mismo día, evitaría rehacer trabajo en Operaciones y Legal."]],[["Pedir todo para hoy",4,"Le piden distinguir lo que sí corre prisa de lo que puede esperar a la siguiente semana."]],[["Construir cercanía con el cliente",5,"Conoce a la gente por su nombre, y eso abre puertas a las tres áreas."]],"¿Qué aviso podrías volver costumbre desde esta semana?"],
+4:["Destacan su disposición para ayudar. Lo que más le piden es dejar por escrito lo que se acuerda.",[["Confirmar por escrito",5,"Un correo breve con lo acordado daría tranquilidad a las tres áreas."]],[["Solicitar contratos con datos incompletos",4,"Reunir antes la información del sitio y del cliente evita ir y venir."]],[["Ayudar sin que se lo pidan",6,"Se ofrece cuando alguien tiene mucha carga, y el equipo lo agradece."]],"¿Qué acuerdo reciente valdría la pena dejar por escrito?"],
+5:["Le reconocen su visión del negocio. Las otras áreas quieren participar antes en las decisiones, y su equipo le pide más espacio.",[["Abrir las decisiones a las otras áreas",6,"Operaciones y Legal piden entrar antes de fijar el compromiso, para ayudar a que se cumpla."]],[["Resolver lo que le toca a su equipo",4,"Le piden confiar más en su gente y entrar solo cuando haga falta."]],[["Explicar hacia dónde va el negocio",5,"Cuando comparte el panorama completo, a todos les hace sentido su trabajo."]],"¿Qué decisión próxima podrías abrir a las otras áreas?"],
+6:["Valoran su conocimiento técnico. Le piden avisar antes, aunque todavía no tenga la respuesta completa.",[["Avisar en cuanto una fecha se mueve",6,"Ventas prefiere saberlo con tiempo, aun sin certeza, para poder hablar con el cliente."]],[["Contestar «ya casi»",4,"Le piden nombrar qué falta y quién puede ayudar a conseguirlo."]],[["Resolver lo difícil en sitio",5,"Es a quien buscan cuando algo técnico se complica, y siempre responde."]],"¿Qué te detiene para avisar cuando aún no hay certeza?"],
+7:["Aprecian que explique lo técnico con palabras sencillas y le piden hacerlo más seguido.",[["Llevar su claridad a más juntas",5,"Cuando explica, clientes y compañeros entienden a la primera."]],[["Decir solo «no se puede»",3,"Ayuda mucho que en la misma respuesta proponga una alternativa."]],[["Explicar en sencillo",6,"Es lo que más le agradecen Ventas y Legal."]],"¿En qué junta próxima podrías explicar tú la parte técnica?"],
+8:["Le ven como alguien que cumple. Le piden que su trabajo sea más visible para los demás.",[["Compartir avances cada semana",6,"Un resumen corto evitaría que cada quien pregunte por su lado."]],[["Callar lo que le preocupa",3,"Le piden mencionar un riesgo desde que aparece, aunque parezca menor."]],[["Cumplir lo que promete",6,"Si dice que queda el jueves, queda el jueves."]],"¿Qué formato de avance te sería fácil sostener?"],
+9:["Confían en su criterio. Le piden decirlo con más fuerza cuando algo no es viable.",[["Hablar en la junta",3,"Su punto de vista suele llegar después, en corto. Les serviría escucharlo con todos presentes."]],[["Aceptar fechas que no son viables",5,"Le piden decirlo pronto y proponer qué sí se puede."]],[["Pensar antes de responder",4,"Sus respuestas son confiables porque las revisa a conciencia."]],"¿Qué te ayudaría a decirlo en la junta?"],
+10:["Reconocen su compromiso con su equipo. Le piden alinear prioridades con Ventas de forma más constante.",[["Alinear prioridades con Ventas",6,"Las dos áreas trabajan con listas distintas. Piden revisarlas juntas cada semana."]],[["Absorber todo sin decirlo",4,"Si los demás supieran cuánto trabajo hay en curso, pedirían las cosas con más realismo."]],[["Cuidar a su gente",5,"Su equipo siente respaldo, y eso se nota en cómo trabajan."]],"¿Qué espacio con Ventas podrías abrir este mes?"],
+11:["Valoran lo cuidadoso de su revisión. Le piden que las otras áreas sepan desde el inicio qué esperar.",[["Decir desde el inicio qué tarda más",6,"Conocer las cláusulas delicadas al arranque permitiría preparar al cliente."]],[["Mandar observaciones en varias tandas",5,"Reunidas en una sola entrega, se resuelven más rápido."]],[["Revisar con cuidado",5,"Su atención al detalle ya evitó problemas en más de un contrato."]],"¿Qué podrías anticipar en el siguiente contrato?"],
+12:["Su punto de vista ahorra vueltas y quieren tenerlo más cerca del cliente.",[["Acercarse al cliente",4,"Participar en una o dos juntas ayudaría a entender la presión con la que llega Ventas."]],[["Esperar a que pregunten",5,"Cuando algo se detiene, le piden comentarlo en el momento."]],[["Anticipar lo que puede salir mal",4,"Ve riesgos que otros no ven, y los explica con calma."]],"¿A qué junta con cliente te gustaría sumarte?"],
+13:["Le reconocen su orden. Le piden contar más sobre las razones detrás de cada cambio.",[["Explicar el porqué de un cambio",5,"Entender la razón de un ajuste ayuda a defenderlo frente al cliente."]],[["Dejar solicitudes sin fecha",4,"Aunque la revisión tome días, saber cuántos permite organizarse."]],[["Mantener todo en orden",5,"Siempre se encuentra la última versión, y eso le ahorra tiempo a todos."]],"¿Qué cambio reciente convendría explicar mejor?"],
+14:["Aprecian que cuide a la empresa. Le piden acompañar cada riesgo con un camino para avanzar.",[["Proponer cómo sí",6,"Sugerir una redacción o una condición que haga posible lo que se busca."]],[["Llegar al final del proyecto",3,"Sumarse desde el arranque evitaría sorpresas."]],[["Cuidar a la empresa",5,"Dice lo que hay que decir, aunque sea incómodo, y se lo agradecen."]],"¿Qué riesgo reciente pudo venir con una propuesta?"],
+15:["Reconocen su experiencia. Le piden dar más margen a su equipo y entrar antes en la negociación.",[["Entrar antes en la negociación",4,"Ventas pide su opinión desde que se platican las condiciones, no solo en la firma."]],[["Revisar personalmente cada tema",5,"Con reglas claras, su equipo podría cerrar por su cuenta los temas de rutina."]],[["Compartir su experiencia",5,"Una plática corta con su punto de vista suele destrabar asuntos de semanas."]],"¿Qué tema podrías dejar en manos de tu equipo?"]};
+function tema(){const n=actual,[sin,e,d,g,q]=T[n],yo=desde==="reporte";
+ const col=(t,l)=>`<section><h2>${t}</h2>${l.map(([h,c,p])=>`<article><h3>${h}</h3><small>Lo mencionan ${c} personas</small><p>${p}</p></article>`).join("")}</section>`;
+ return `<button class="link" data-ir="${desde}">← ${yo?"Mi reporte":"Volver al avance"}</button><h1>Reporte de <em>${P(n)}</em></h1><p class="lead">${area(n)}${JEFE.includes(n)?" · Líder de área":""}</p>
+${yo?`<p class="aviso">Esto es exactamente lo que verá Recursos Humanos.</p>`:""}
 <p class="sin">${sin}</p>
-<h2>Temas más frecuentes</h2><div class="tem">${t.map(([h,c,p])=>`<section><h3>${h}</h3><small>Lo mencionan ${c} personas</small><p>${p}</p></section>`).join("")}</div>
+<div class="tem">${col("Que empiece a",e)}${col("Que deje de",d)}${col("Que siga",g)}</div>
 <div class="tip preg"><h3>Para abrir la conversación</h3><p>${q}</p></div>
 <p class="nota">Un tema aparece solo si lo mencionan al menos tres personas. Este es un ejemplo ficticio; en la versión real, la IA prepara el resumen y el facilitador lo revisa antes de entregarlo.</p>`}
-function config(){const pide=[["¿En digital o en papel?","En digital, como este demo, o con formatos impresos. De esto dependen las demás.","digital, para que el Día 2 cada quien reciba su reporte ordenado y fácil de leer."],["¿El feedback va con nombre?","Firmado, para que cada quien se adueñe de lo que dice, o sin firma, para que nadie se guarde lo delicado.","que sí, y avisarlo desde el encuadre."],["¿Qué ve cada líder, y cuándo?","Solo el avance de su equipo, o también un resumen por persona.","resumen por temas, sin nombres, después de la sesión."],["¿Quién le escribe a quién?","Lo definen ustedes, o cada quien marca «No aplica» y su líder lo revisa.","«No aplica»: cada persona se hace responsable de su decisión."],["¿Cuánto tiempo se guarda?","Hasta cuándo se conservan los comentarios y quién confirma que se borraron.","borrarlos 30 días después y conservar solo los compromisos."]];
- const ve=[["Los comentarios tal cual, con nombre","Los suyos","No","No","Sí"],["El resumen por temas, sin nombres","El suyo","Su equipo","Todos","Sí"],["Quién le escribió a quién y los «No aplica»","No","Su equipo","Todos","Sí"]];
- return `<h1>Decisiones <em>antes de la sesión</em></h1><p class="lead">Cinco definiciones que tomamos juntos, a más tardar el <b>miércoles 6 de enero</b>.</p>
-<ol class="lin"><li><b>Miércoles 6 de enero</b><span>Decisiones cerradas y lista de participantes</span></li><li><b>Lunes 11 de enero</b><span>Probamos juntos la herramienta y enviamos los accesos</span></li><li><b>13 y 14 de enero</b><span>Sesión The Courage to Talk</span></li></ol>
-<ol class="cfg">${pide.map(([a,b,c])=>`<li><b>${a}</b><span>${b}</span>${c?`<p><strong>Sugerimos:</strong> ${c}</p>`:""}</li>`).join("")}</ol>
-<h2>Información que necesitamos</h2><p class="sub" style="margin-bottom:44px"><b style="color:var(--ink)">Lista de los 15 participantes:</b> nombre, correo, área, puesto y a quién le reporta cada quien. También, a más tardar el 6 de enero.</p>
-<h2>Cómo queda la estructura</h2><p class="sub">Ejemplo ficticio: cada líder ve los reportes de quienes le reportan, y Recursos Humanos ve los 15.</p>
-<div class="org"><div class="rh"><b>Recursos Humanos</b><span>Ve a los 15, también a los líderes</span></div>${AREAS.map(([a],k)=>`<div class="col"><div class="jf"><b>${P(JEFE[k])}</b><span>Líder de ${a}</span></div><ul>${equipo(k).map(n=>`<li>${P(n)}</li>`).join("")}</ul></div>`).join("")}</div>
-<h2>Quién vería qué, con lo que sugerimos</h2><div class="tw"><table><thead><tr><th scope="col"><span class="vh">Contenido</span></th><th scope="col">Cada persona</th><th scope="col">Su líder</th><th scope="col">RH</th><th scope="col">Facilitador</th></tr></thead><tbody>${ve.map(f=>`<tr><th scope="row">${f[0]}</th>${f.slice(1).map((v,i)=>`<td data-c="${["Cada persona","Su líder","RH","Facilitador"][i]}" class="${v==="No"?"no":""}">${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-<p class="nota">Primero lo lee cada persona, durante la sesión. Su líder y Recursos Humanos reciben el resumen después.</p>`}
-function lee(){return{e:$("#e").value.trim(),d:$("#d").value.trim(),f:$("#f").checked}}
-document.addEventListener("input",e=>{
- if(ruta==="persona"&&["e","d","f"].includes(e.target.id)){const v=lee();if(v.e||v.d)S.fb[actual]={...v,s:"borrador"};else delete S.fb[actual];save()}
+function config(){const ya=[["Formato","Digital","Cada quien escribe y lee desde su celular o computadora."],["Feedback","Con nombre","Cada quien firma lo que escribe."],["Líderes","Ven solo el avance de su equipo","Quién le escribió a quién, no lo que se escribieron. No hace falta que lo revisen durante la sesión: el facilitador sigue el avance de todos."],["Recursos Humanos","Fernanda tiene acceso a todos","Ve el avance y el resumen de cada participante."],["Quién le escribe a quién","Todos con todos, con «No aplica»","Cada quien ve la lista completa y marca «No aplica» si no colaboran de cerca."],["Resguardo","30 días","Los comentarios se borran 30 días después de la sesión: el 13 de febrero de 2027."]];
+ const ve=[["Los comentarios tal cual, con nombre","Los suyos","No","No","Sí"],["El resumen por temas, sin nombres","El suyo",LIDER_VE_REPORTE?"Su equipo":"No","Todos","Sí"],["Quién le escribió a quién y los «No aplica»","No","Su equipo","Todos","Sí"]];
+ const li=l=>l.map(([k,a,b])=>`<li><small>${k}</small><b>${a}</b><span>${b}</span></li>`).join("");
+ return `<h1>Acuerdos <em>para la sesión</em></h1><p class="lead">Lo que definimos juntos el 23 de diciembre de 2026.</p>
+<ol class="cfg">${li(ya)}</ol>
+<h2>Lo que sumamos después de la junta</h2><ol class="cfg dos">${li([["Contenido","También «sigue haciendo»","Además de empezar y dejar, cada quien escribe lo que sus compañeros ya hacen bien."],["Orden","Aleatorio para cada persona","Así todos reciben comentarios desde el inicio y nadie se queda al final."]])}</ol>
+<h2>Lo que sigue</h2>
+<ol class="lin"><li><b>Miércoles 6 de enero</b><span>Lista de participantes y forma de acceso</span><button class="link" data-ir="lista">Llenar la lista →</button></li><li><b>Lunes 11 de enero</b><span>Probamos juntos la herramienta y enviamos los accesos</span></li><li><b>13 y 14 de enero</b><span>Sesión The Courage to Talk</span></li></ol>
+<h2>Cómo queda la estructura</h2><p class="sub">Ejemplo ficticio: cada líder ve el avance de quienes le reportan, y Recursos Humanos ve a todos.</p>
+<div class="org"><div class="rh"><b>Recursos Humanos</b><span>Ve a todos, también a los líderes</span></div>${AREAS.map(([a],k)=>`<div class="col"><div class="jf"><b>${P(JEFE[k])}</b><span>Líder de ${a}</span></div><ul>${equipo(k).map(n=>`<li>${P(n)}</li>`).join("")}</ul></div>`).join("")}</div>
+<h2>Quién ve qué</h2><div class="tw"><table><thead><tr><th scope="col"><span class="vh">Contenido</span></th><th scope="col">Cada persona</th><th scope="col">Su líder</th><th scope="col">RH</th><th scope="col">Facilitador</th></tr></thead><tbody>${ve.map(f=>`<tr><th scope="row">${f[0]}</th>${f.slice(1).map((v,i)=>`<td data-c="${["Cada persona","Su líder","RH","Facilitador"][i]}" class="${v==="No"?"no":""}">${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+/* lista de participantes para Recursos Humanos: vive solo en el navegador de quien la llena */
+const LK="tctt-lista-v1",MAX=20,AR=["Ventas","Operaciones","Legal","Finanzas","Otra"];
+const CAMPOS=[["n","Nombre completo","name"],["c","Correo","email"],["a","Área"],["p","Puesto","organization-title"],["r","Le reporta a"]];
+const vacia=()=>({modo:"",filas:Array.from({length:MAX},()=>({n:"",c:"",a:"",p:"",r:""}))});
+let L;try{L=JSON.parse(localStorage.getItem(LK))}catch(e){}
+L=L&&L.filas&&L.filas.length===MAX?L:vacia();
+const saveL=()=>{try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){}};
+const cols=()=>CAMPOS.filter(c=>c[0]!=="c"||L.modo!=="qr"),conAlgo=f=>cols().some(([k])=>f[k].trim());
+const okCorreo=t=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t.trim());
+function pendientes(){const out=[],v={};L.filas.forEach((f,i)=>{if(!conAlgo(f))return;const x=[];cols().forEach(([k,t])=>{if(!f[k].trim())x.push(k==="r"?"falta a quién le reporta":"falta "+(k==="n"?"nombre":t.toLowerCase()))});
+ if(L.modo!=="qr"&&f.c.trim()){const m=f.c.trim().toLowerCase();if(!okCorreo(m))x.push("revisa el correo");else if(v[m])x.push("correo repetido");v[m]=1}
+ if(x.length)out.push([i+1,x])});return out}
+const icoM='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>',icoQ='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM17.5 14H20M14 20h1"/></svg>';
+function estado(){const n=L.filas.filter(conAlgo).length,p=pendientes(),l=n-p.length;
+ return `<p class="cuenta"><b>${l} ${l===1?"persona lista":"personas listas"}</b>${p.length?` · ${p.length} por completar`:""} · espacio para ${MAX}</p>${p.length?`<ul class="falta">${p.slice(0,6).map(([i,x])=>`<li>Persona ${i}: ${x.join(", ")}.</li>`).join("")}${p.length>6?`<li>Y ${p.length-6} más.</li>`:""}</ul>`:""}`}
+const cabeza=(f,i)=>`<b>${i+1}. ${f.n.trim()?esc(f.n):"Sin llenar"}</b><span>${conAlgo(f)?(pendientes().some(([k])=>k===i+1)?"Por completar":"Lista"):"Agregar"}</span>`;
+function lista(){const c=cols();
+ return `<h1>Lista de <em>participantes</em></h1><p class="lead">Fernanda, aquí puedes llenar los datos de quienes asisten a la sesión. Esta sección sí es para información real. La necesitamos a más tardar el <b>miércoles 6 de enero</b>.</p>
+<h2 class="paso">1. ¿Cómo entra cada persona?</h2><p class="sub">Elige una de las dos. En ambas, cada quien entra directo a lo suyo, sin usuario ni contraseña. El acceso es personal y no se comparte.</p>
+<div class="modos" role="radiogroup" aria-label="Forma de acceso">
+<label class="modo"><input type="radio" name="modo" value="liga" ${L.modo==="liga"?"checked":""}>${icoM}<span><b>Liga única por correo</b>Nos compartes los correos y a cada persona le llega su liga.</span></label>
+<label class="modo"><input type="radio" name="modo" value="qr" ${L.modo==="qr"?"checked":""}>${icoQ}<span><b>Tarjeta con QR individual</b>Si prefieren no compartir correos, solo llenas los nombres. El día de la sesión, cada quien recibe una tarjeta con su código.</span></label></div>
+<h2 class="paso">2. ¿Quiénes participan?</h2><p class="sub">Hay espacio para ${MAX}, por si se suman personas de Finanzas. <span class="lg">¿Ya la tienes en Excel? Copia las celdas y pégalas en la primera casilla.</span></p>
+<div class="hoja ${L.modo==="qr"?"sin-c":""}"><div class="hd" aria-hidden="true"><span></span>${c.map(x=>`<span>${x[1]}</span>`).join("")}</div>
+${L.filas.map((f,i)=>`<div class="fila" data-f="${i}"><button class="cab" data-abre="${i}" aria-expanded="false">${cabeza(f,i)}</button><span class="num">${i+1}</span>${c.map(([k,t,ac])=>`<label><span class="et">${t}</span>${k==="a"?`<select data-k="a" aria-label="${t}, persona ${i+1}"><option value="">Elegir</option>${AR.concat(f.a&&!AR.includes(f.a)?[f.a]:[]).map(o=>`<option ${o===f.a?"selected":""}>${esc(o)}</option>`).join("")}</select>`:`<input data-k="${k}" type="${k==="c"?"email":"text"}" ${k==="r"?'list="jefes"':""} autocomplete="off" aria-label="${t}, persona ${i+1}" value="${esc(f[k])}">`}</label>`).join("")}</div>`).join("")}</div>
+<datalist id="jefes">${jefes()}</datalist>
+<h2 class="paso">3. Envíanos la lista</h2><div id="estado" aria-live="polite">${estado()}</div>
+<p class="sub">Lo que escribes se queda en este navegador y no se publica. Descárgala antes de cerrar la página y mándasela a Enrique por correo.</p><p class="err" id="ferr" role="alert"></p>
+<div class="act"><button class="btn" data-baja>Descargar en Excel</button><button class="btn2" data-borra>Borrar la lista</button></div>`}
+const jefes=()=>[...new Set(L.filas.map(f=>f.n.trim()).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join("");
+function refresca(i){$("#estado").innerHTML=estado();$("#jefes").innerHTML=jefes();if(i!=null)$(`[data-abre="${i}"]`).innerHTML=cabeza(L.filas[i],i)}
+/* archivo .xlsx sin librerías */
+function xlsx(filas,anchos){const te=new TextEncoder(),x=t=>String(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const h='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',M="http://schemas.openxmlformats.org/",ct="application/vnd.openxmlformats-";
+ const sh=h+`<worksheet xmlns="${M}spreadsheetml/2006/main"><cols>${anchos.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${filas.map((f,r)=>`<row r="${r+1}">${f.map((v,c)=>`<c r="${String.fromCharCode(65+c)}${r+1}" t="inlineStr"${f.b?' s="1"':""}><is><t xml:space="preserve">${x(v)}</t></is></c>`).join("")}</row>`).join("")}</sheetData></worksheet>`;
+ const A=[["[Content_Types].xml",h+`<Types xmlns="${M}package/2006/content-types"><Default Extension="rels" ContentType="${ct}package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${ct}officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${ct}officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${ct}officedocument.spreadsheetml.worksheet+xml"/></Types>`],
+ ["_rels/.rels",h+`<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="r1" Type="${M}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+ ["xl/workbook.xml",h+`<workbook xmlns="${M}spreadsheetml/2006/main" xmlns:r="${M}officeDocument/2006/relationships"><sheets><sheet name="Participantes" sheetId="1" r:id="r1"/></sheets></workbook>`],
+ ["xl/_rels/workbook.xml.rels",h+`<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="r1" Type="${M}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="r2" Type="${M}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+ ["xl/styles.xml",h+`<styleSheet xmlns="${M}spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf fontId="0"/><xf fontId="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],["xl/worksheets/sheet1.xml",sh]];
+ const crc=b=>{let c=-1;for(const y of b){c^=y;for(let k=0;k<8;k++)c=c>>>1^(c&1?0xEDB88320:0)}return(c^-1)>>>0},u=(...v)=>{const o=[];v.forEach(([n,s])=>{for(let i=0;i<s;i++)o.push(n>>>8*i&255)});return Uint8Array.from(o)};
+ const P=[],C=[];let off=0,cs=0;A.forEach(([n,t])=>{const N=te.encode(n),D=te.encode(t),k=crc(D),m=[[20,2],[2048,2],[0,2],[0,2],[33,2],[k,4],[D.length,4],[D.length,4],[N.length,2],[0,2]],H=u([0x04034b50,4],...m);P.push(H,N,D);const E=u([0x02014b50,4],[20,2],...m,[0,2],[0,2],[0,2],[0,4],[off,4]);C.push(E,N);cs+=E.length+N.length;off+=H.length+N.length+D.length});
+ return new Blob([...P,...C,u([0x06054b50,4],[0,2],[0,2],[A.length,2],[A.length,2],[cs,4],[off,4],[0,2])],{type:ct+"officedocument.spreadsheetml.sheet"})}
+function baja(){const e=$("#ferr"),n=L.filas.filter(conAlgo);if(!L.modo){e.textContent="Elige primero cómo entra cada persona (paso 1).";return}if(!n.length){e.textContent="Agrega al menos a una persona.";return}e.textContent="";
+ const c=cols(),t=c.map(x=>x[1]);t.b=1;const a=["Acceso: "+(L.modo==="liga"?"liga única por correo":"tarjeta con QR individual")];a.b=1;
+ const b=xlsx([a,[""],t,...n.map(f=>c.map(([k])=>f[k].trim()))],c.map(([k])=>k==="a"?16:32)),l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="Participantes_The_Courage_to_Talk.xlsx";document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),9000);
+ const p=pendientes().length;toast(p?`Descargada, con ${p} por completar`:"Lista descargada")}
+document.addEventListener("paste",e=>{const f=e.target.closest&&e.target.closest(".fila");if(!f)return;const t=(e.clipboardData||window.clipboardData).getData("text");if(!/[\t\n]/.test(t.trim()))return;e.preventDefault();
+ const c=cols(),c0=c.findIndex(x=>x[0]===e.target.dataset.k),r0=+f.dataset.f,R=t.replace(/\r/g,"").replace(/\n+$/,"").split("\n");
+ R.slice(0,MAX-r0).forEach((l,i)=>l.split("\t").forEach((v,j)=>{const k=c[c0+j];if(!k)return;v=v.trim();if(k[0]==="a")v=AR.find(o=>o.toLowerCase()===v.toLowerCase())||v;L.filas[r0+i][k[0]]=v}));
+ saveL();const y=scrollY;pinta();window.scrollTo(0,y);toast(R.length>MAX-r0?`Solo caben ${MAX} personas`:"Datos pegados")});
+function lee(){return{e:$("#e").value.trim(),d:$("#d").value.trim(),g:$("#g").value.trim(),f:$("#f").checked}}
+document.addEventListener("input",e=>{const fl=e.target.closest(".fila");if(fl&&e.target.dataset.k){const i=+fl.dataset.f;L.filas[i][e.target.dataset.k]=e.target.value;saveL();$("#ferr").textContent="";refresca(i);return}
+ if(e.target.name==="modo"){L.modo=e.target.value;saveL();const y=scrollY;pinta();window.scrollTo(0,y);$(`[name=modo][value=${L.modo}]`).focus({preventScroll:true});return}
+ if(ruta==="persona"&&["e","d","g","f"].includes(e.target.id)){const v=lee();if(v.e||v.d||v.g)S.fb[actual]={...v,s:"borrador"};else delete S.fb[actual];save()}
  if(e.target.id==="f"){$("#chk").classList.remove("mal");$("#fe").textContent=""}
  if(e.target.id==="comp"){S.comp=e.target.value;save()}});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(b.id==="reset"){S=inicial();save();ir("inicio");toast("Demo reiniciado");return}
  if(b.id==="logo")return ir("inicio");
  if(d.ir)return ir(d.ir);
+ if(d.abre){const f=b.parentNode,o=f.classList.toggle("open");b.setAttribute("aria-expanded",o);if(o)f.querySelector("input").focus();return}
+ if("baja"in d)return baja();
+ if("borra"in d){if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmar: borrar todo";return}L=vacia();saveL();pinta();toast("Lista borrada");return}
  if("yo"in d)return toast("Este eres tú. Elige a un compañero.");
  if(d.per)return ir("persona",+d.per);
- if("na"in d){const v=lee(),q=$("#na");q.innerHTML=`<h3>«No aplica» es para quienes no colaboran de cerca</h3><p>Si sí colaboran, vale la pena escribirle algo, aunque sea breve. Tu líder verá a quiénes marcaste así, por si hay algo que revisar.${v.e||v.d?" Se borrará lo que ya escribiste.":""}</p><div class="act"><button class="btn" data-omitir>Confirmo: no colaboramos de cerca</button><button class="btn2" data-si>Sí colaboramos, le escribo</button></div>`;q.hidden=false;$(".sig>.act").hidden=true;$("#chk").classList.remove("mal");$("#fe").textContent="";q.querySelector("button").focus();q.scrollIntoView({block:"nearest"});return}
+ if("na"in d){const v=lee(),q=$("#na");q.innerHTML=`<h3>«No aplica» es para quienes no colaboran de cerca</h3><p>Si sí colaboran, vale la pena escribirle algo, aunque sea breve. Tu líder verá a quiénes marcaste así, por si hay algo que revisar.${v.e||v.d||v.g?" Se borrará lo que ya escribiste.":""}</p><div class="act"><button class="btn" data-omitir>Confirmo: no colaboramos de cerca</button><button class="btn2" data-si>Sí colaboramos, le escribo</button></div>`;q.hidden=false;$(".sig>.act").hidden=true;$("#chk").classList.remove("mal");$("#fe").textContent="";q.querySelector("button").focus();q.scrollIntoView({block:"nearest"});return}
  if("si"in d){$("#na").hidden=true;$(".sig>.act").hidden=false;$("#e").focus();return}
  if(d.tema){desde=ruta==="reporte"?"reporte":"lider";return ir("tema",+d.tema)}
  if(d.lt){S.lt=d.lt;save();const y=scrollY;pinta();window.scrollTo(0,y);$(`[data-lt="${d.lt}"]`).focus({preventScroll:true});return}
  if(d.eq){S.eq=+d.eq;save();const y=scrollY;pinta();window.scrollTo(0,y);return}
  if(d.rev){const [x,y]=d.par.split("-").map(Number),k=d.par,q=S.rev[k]===d.rev;if(q)delete S.rev[k];else S.rev[k]=d.rev;
-  if(x===YO){if(S.rev[k]==="si"){delete S.fb[y];S.pide[y]=true}else{delete S.pide[y];if(st(y)==="pendiente")S.fb[y]={e:"",d:"",f:false,s:"omitido"}}}
+  if(x===YO){if(S.rev[k]==="si"){delete S.fb[y];S.pide[y]=true}else{delete S.pide[y];if(st(y)==="pendiente")S.fb[y]={e:"",d:"",g:"",f:false,s:"omitido"}}}
   save();const sy=scrollY;pinta();window.scrollTo(0,sy);const f=$(`[data-par="${k}"][data-rev="${d.rev}"]`);if(f)f.focus({preventScroll:true});return}
  if("guardar"in d||"omitir"in d){
-  if("guardar"in d){const v=lee();if(!v.e&&!v.d){toast("Escribe al menos uno de los dos");$("#e").focus();return}if(!v.f){$("#chk").classList.add("mal");$("#fe").textContent="Para guardarlo, fírmalo con tu nombre.";$("#f").focus();return}S.fb[actual]={...v,s:"listo"};toast("Guardado para "+P(actual))}
-  else{S.fb[actual]={e:"",d:"",f:false,s:"omitido"};toast("«No aplica» para "+P(actual))}
+  if("guardar"in d){const v=lee();if(!v.e&&!v.d&&!v.g){toast("Escribe al menos uno de los tres");$("#e").focus();return}if(!v.f){$("#chk").classList.add("mal");$("#fe").textContent="Para guardarlo, fírmalo con tu nombre.";$("#f").focus();return}S.fb[actual]={...v,s:"listo"};toast("Guardado para "+P(actual))}
+  else{S.fb[actual]={e:"",d:"",g:"",f:false,s:"omitido"};toast("«No aplica» para "+P(actual))}
   delete S.pide[actual];delete S.rev[YO+"-"+actual];
-  save();const pend=otros.filter(n=>["pendiente","borrador"].includes(st(n))),sig=pend.find(n=>n>actual)||pend[0];return sig?ir("persona",sig):ir("escribir")}
+  save();const pend=otros.filter(n=>["pendiente","borrador"].includes(st(n))),sig=pend.find(n=>otros.indexOf(n)>otros.indexOf(actual))||pend[0];return sig?ir("persona",sig):ir("escribir")}
  if("ent"in d){S.ent=true;save();return ir("entregado")}
  if(d.tab){S.tab=d.tab;save();const y=scrollY;pinta();window.scrollTo(0,y);$(`[data-tab="${d.tab}"]`).focus({preventScroll:true});return}
  if(d.dec){const i=+d.i;if(S.dec[i]===d.dec)delete S.dec[i];else S.dec[i]=d.dec;save();b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",S.dec[i]===x.dataset.dec));$("#barra").innerHTML=barra();return}
