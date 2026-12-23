@@ -94,7 +94,7 @@ textarea::placeholder{color:#74767D}
 /* decisiones */
 .lin{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:30px 0 40px;background:var(--soft);border-radius:14px}.lin li{padding:18px 22px}.lin li+li{border-left:1.5px solid #DCDDE1}.lin b{display:block;color:var(--red-d)}.lin span{font-size:15.5px}
 .cfg p{font-size:15.5px;margin-top:8px}
-.cfg{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 36px;margin:30px 0 48px}.cfg li{border-top:2px solid var(--ink);padding-top:12px}.cfg b{display:block;font-size:18px;font-weight:800}.cfg span{color:var(--gray);font-size:15.5px}
+.cfg{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 28px;margin:30px 0 48px}.cfg li{border-top:2px solid var(--ink);padding-top:12px}.cfg b{display:block;font-size:18px;font-weight:800}.cfg span{color:var(--gray);font-size:15.5px}
 .org{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px}.org .rh{grid-column:1/-1;background:var(--ink);color:#fff;border-radius:12px;padding:14px 18px;text-align:center}.org .rh span{display:block;font-size:14.5px;opacity:.85}
 .col{border:1.5px solid var(--line);border-radius:12px;overflow:hidden}.jf{background:var(--pink);padding:14px 18px}.jf span{display:block;color:var(--red-d);font-size:14.5px;font-weight:600}.col ul{list-style:none;padding:8px 18px 12px}.col li{padding:6px 0;font-size:15.5px}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15.5px}th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-weight:800;border-bottom:2px solid var(--ink)}tbody th{font-weight:700;width:38%}td.no{color:var(--gray)}
@@ -112,6 +112,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15.5px}th,td
 .hoja{--c:30px 1.5fr 1.6fr 130px 1.2fr 1.3fr}.hoja.sin-c{--c:30px 1.6fr 140px 1.3fr 1.4fr}
 .hd,.fila{display:grid;grid-template-columns:var(--c);gap:8px;align-items:center}.hd{font-weight:800;font-size:14.5px;padding:8px 0;border-bottom:2px solid var(--ink);margin-bottom:6px}.fila{padding:3px 0}.num{font-weight:700;color:var(--gray);font-size:14.5px}.cab,.et{display:none}
 .fila input,.fila select{width:100%;min-width:0;font:inherit;font-size:15px;color:inherit;border:1.5px solid #C9CACF;border-radius:8px;padding:9px 10px;min-height:44px;background:#fff}.fila input:focus,.fila select:focus{border-color:var(--red);outline:2px solid var(--pink)}
+.aviso.ok{background:var(--ok-bg);color:#14552F}.btn:disabled{opacity:.6;cursor:default}
 .cuenta{margin-top:8px;font-size:17px}.falta{list-style:none;color:var(--gray);font-size:15px;margin:6px 0 0}
 /* reporte */
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap;margin-bottom:20px}
@@ -222,11 +223,11 @@ const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearT
 function ir(r,n){ruta=r;actual=n||null;pinta();window.scrollTo(0,0);app.focus({preventScroll:true})}
 function pinta(){
  $("#nav").innerHTML=[["inicio","Inicio"],["config","Acuerdos"],["lista","Participantes"],["escribir","Escribir"],["reporte","Mi reporte"],["lider","Avance"]].map(([r,t])=>`<button data-ir="${r}" ${(ruta===r||(r==="escribir"&&["persona","entregado"].includes(ruta))||(r==="reporte"&&(ruta==="cargo"||(ruta==="tema"&&desde==="reporte")))||(r==="lider"&&ruta==="tema"&&desde==="lider"))?'aria-current="page"':""}>${t}</button>`).join("");
- $("#cinta").textContent=ruta==="lista"?"Esta sección es para datos reales: se quedan en tu navegador":"Demo con información ficticia";$("#reset").hidden=ruta==="lista";
+ $("#cinta").textContent=ruta==="lista"?"Esta sección es para datos reales":"Demo con información ficticia";$("#reset").hidden=ruta==="lista";
  app.innerHTML=({inicio,escribir,persona,entregado,reporte,cargo,lider,config,tema,lista})[ruta]();
 }
 function inicio(){return `<div class="home"><div><h1><small>The</small>Courage<br><em>to Talk</em></h1><p class="lead">Un espacio para decirnos lo que necesitamos unos de otros y hacernos cargo de lo que nos toca.</p></div>
-<div class="menu"><button class="pick" data-ir="config"><span class="d">Definido el 23 de diciembre</span><div class="t">Acuerdos</div><div class="x">Lo que quedó decidido para la sesión del 13 y 14 de enero.</div><span class="go">Ver los acuerdos →</span></button>
+<div class="menu"><button class="pick" data-ir="config"><span class="d">Ya definido</span><div class="t">Acuerdos</div><div class="x">Lo que quedó decidido para la sesión del 13 y 14 de enero.</div><span class="go">Ver los acuerdos →</span></button>
 <button class="pick" data-ir="lista"><span class="d">A más tardar el 6 de enero</span><div class="t">Lista de participantes</div><div class="x">Para que Recursos Humanos llene los datos de quienes asisten.</div><span class="go">Llenar la lista →</span></button>
 <button class="pick" data-ir="escribir"><span class="d">Día 1</span><div class="t">Lo que necesito de ti</div><div class="x">Escribe a tus compañeros qué empezar, qué dejar y qué seguir haciendo.</div><span class="go">Escribir mi feedback →</span></button>
 <button class="pick" data-ir="reporte"><span class="d">Día 2</span><div class="t">Me hago cargo</div><div class="x">Lee lo que necesitan de ti y decide qué haces con cada comentario.</div><span class="go">Ver mi reporte →</span></button>
@@ -310,12 +311,11 @@ ${yo?`<p class="aviso">Esto es exactamente lo que verá Recursos Humanos.</p>`:"
 <div class="tem">${col("Que empiece a",e)}${col("Que deje de",d)}${col("Que siga",g)}</div>
 <div class="tip preg"><h3>Para abrir la conversación</h3><p>${q}</p></div>
 <p class="nota">Un tema aparece solo si lo mencionan al menos tres personas. Este es un ejemplo ficticio; en la versión real, la IA prepara el resumen y el facilitador lo revisa antes de entregarlo.</p>`}
-function config(){const ya=[["Formato","Digital","Cada quien escribe y lee desde su celular o computadora."],["Feedback","Con nombre","Cada quien firma lo que escribe."],["Líderes","Ven solo el avance de su equipo","Quién le escribió a quién, no lo que se escribieron. No hace falta que lo revisen durante la sesión: el facilitador sigue el avance de todos."],["Recursos Humanos","Fernanda tiene acceso a todos","Ve el avance y el resumen de cada participante."],["Quién le escribe a quién","Todos con todos, con «No aplica»","Cada quien ve la lista completa y marca «No aplica» si no colaboran de cerca."],["Resguardo","30 días","Los comentarios se borran 30 días después de la sesión: el 13 de febrero de 2027."]];
+function config(){const ya=[["Formato","Digital","Cada quien escribe y lee desde su celular o computadora."],["Feedback","Con nombre","Cada quien firma lo que escribe."],["Líderes","Ven solo el avance de su equipo","Quién le escribió a quién, no lo que se escribieron. No hace falta que lo revisen durante la sesión: el facilitador sigue el avance de todos."],["Recursos Humanos","Fernanda tiene acceso a todos","Ve el avance y el resumen de cada participante."],["Quién le escribe a quién","Todos con todos, con «No aplica»","Cada quien ve la lista completa y marca «No aplica» si no colaboran de cerca."],["Contenido","Empezar, dejar y seguir","Cada quien escribe lo que necesita que cambie y lo que sus compañeros ya hacen bien."],["Orden de la lista","Aleatorio","Los participantes aparecen en un orden distinto para cada persona. Así todos reciben comentarios desde el inicio."],["Resguardo","30 días","Los comentarios se borran 30 días después de la sesión: el 13 de febrero de 2027."]];
  const ve=[["Los comentarios tal cual, con nombre","Los suyos","No","No","Sí"],["El resumen por temas, sin nombres","El suyo",LIDER_VE_REPORTE?"Su equipo":"No","Todos","Sí"],["Quién le escribió a quién y los «No aplica»","No","Su equipo","Todos","Sí"]];
  const li=l=>l.map(([k,a,b])=>`<li><small>${k}</small><b>${a}</b><span>${b}</span></li>`).join("");
- return `<h1>Acuerdos <em>para la sesión</em></h1><p class="lead">Lo que definimos juntos el 23 de diciembre de 2026.</p>
+ return `<h1>Acuerdos <em>para la sesión</em></h1><p class="lead">Así va a funcionar la herramienta el 13 y 14 de enero.</p>
 <ol class="cfg">${li(ya)}</ol>
-<h2>Lo que sumamos después de la junta</h2><ol class="cfg dos">${li([["Contenido","También «sigue haciendo»","Además de empezar y dejar, cada quien escribe lo que sus compañeros ya hacen bien."],["Orden","Aleatorio para cada persona","Así todos reciben comentarios desde el inicio y nadie se queda al final."]])}</ol>
 <h2>Lo que sigue</h2>
 <ol class="lin"><li><b>Miércoles 6 de enero</b><span>Lista de participantes y forma de acceso</span><button class="link" data-ir="lista">Llenar la lista →</button></li><li><b>Lunes 11 de enero</b><span>Probamos juntos la herramienta y enviamos los accesos</span></li><li><b>13 y 14 de enero</b><span>Sesión The Courage to Talk</span></li></ol>
 <h2>Cómo queda la estructura</h2><p class="sub">Ejemplo ficticio: cada líder ve el avance de quienes le reportan, y Recursos Humanos ve a todos.</p>
@@ -347,33 +347,29 @@ function lista(){const c=cols();
 <div class="hoja ${L.modo==="qr"?"sin-c":""}"><div class="hd" aria-hidden="true"><span></span>${c.map(x=>`<span>${x[1]}</span>`).join("")}</div>
 ${L.filas.map((f,i)=>`<div class="fila" data-f="${i}"><button class="cab" data-abre="${i}" aria-expanded="false">${cabeza(f,i)}</button><span class="num">${i+1}</span>${c.map(([k,t,ac])=>`<label><span class="et">${t}</span>${k==="a"?`<select data-k="a" aria-label="${t}, persona ${i+1}"><option value="">Elegir</option>${AR.concat(f.a&&!AR.includes(f.a)?[f.a]:[]).map(o=>`<option ${o===f.a?"selected":""}>${esc(o)}</option>`).join("")}</select>`:`<input data-k="${k}" type="${k==="c"?"email":"text"}" ${k==="r"?'list="jefes"':""} autocomplete="off" aria-label="${t}, persona ${i+1}" value="${esc(f[k])}">`}</label>`).join("")}</div>`).join("")}</div>
 <datalist id="jefes">${jefes()}</datalist>
-<h2 class="paso">3. Envíanos la lista</h2><div id="estado" aria-live="polite">${estado()}</div>
-<p class="sub">Lo que escribes se queda en este navegador y no se publica. Descárgala antes de cerrar la página y mándasela a Enrique por correo.</p><p class="err" id="ferr" role="alert"></p>
-<div class="act"><button class="btn" data-baja>Descargar en Excel</button><button class="btn2" data-borra>Borrar la lista</button></div>`}
+<h2 class="paso">3. Envía la lista</h2><div id="estado" aria-live="polite">${estado()}</div>
+<p class="sub">Al enviarla, nos llega directo. No se publica ni se puede ver desde esta página. Si algo cambia, corrígelo aquí y vuelve a enviarla.</p><div id="res" role="status">${L.env?recibo():""}</div><p class="err" id="ferr" role="alert"></p>
+<div class="act"><button class="btn" data-envia>${L.env?"Enviar de nuevo":"Enviar la lista"}</button><button class="btn2" data-borra>Borrar lo que escribí</button></div></div>`}
 const jefes=()=>[...new Set(L.filas.map(f=>f.n.trim()).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join("");
 function refresca(i){$("#estado").innerHTML=estado();$("#jefes").innerHTML=jefes();if(i!=null)$(`[data-abre="${i}"]`).innerHTML=cabeza(L.filas[i],i)}
-/* archivo .xlsx sin librerías */
-function xlsx(filas,anchos){const te=new TextEncoder(),x=t=>String(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
- const h='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',M="http://schemas.openxmlformats.org/",ct="application/vnd.openxmlformats-";
- const sh=h+`<worksheet xmlns="${M}spreadsheetml/2006/main"><cols>${anchos.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${filas.map((f,r)=>`<row r="${r+1}">${f.map((v,c)=>`<c r="${String.fromCharCode(65+c)}${r+1}" t="inlineStr"${f.b?' s="1"':""}><is><t xml:space="preserve">${x(v)}</t></is></c>`).join("")}</row>`).join("")}</sheetData></worksheet>`;
- const A=[["[Content_Types].xml",h+`<Types xmlns="${M}package/2006/content-types"><Default Extension="rels" ContentType="${ct}package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${ct}officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${ct}officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${ct}officedocument.spreadsheetml.worksheet+xml"/></Types>`],
- ["_rels/.rels",h+`<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="r1" Type="${M}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
- ["xl/workbook.xml",h+`<workbook xmlns="${M}spreadsheetml/2006/main" xmlns:r="${M}officeDocument/2006/relationships"><sheets><sheet name="Participantes" sheetId="1" r:id="r1"/></sheets></workbook>`],
- ["xl/_rels/workbook.xml.rels",h+`<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="r1" Type="${M}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="r2" Type="${M}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
- ["xl/styles.xml",h+`<styleSheet xmlns="${M}spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf fontId="0"/><xf fontId="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],["xl/worksheets/sheet1.xml",sh]];
- const crc=b=>{let c=-1;for(const y of b){c^=y;for(let k=0;k<8;k++)c=c>>>1^(c&1?0xEDB88320:0)}return(c^-1)>>>0},u=(...v)=>{const o=[];v.forEach(([n,s])=>{for(let i=0;i<s;i++)o.push(n>>>8*i&255)});return Uint8Array.from(o)};
- const P=[],C=[];let off=0,cs=0;A.forEach(([n,t])=>{const N=te.encode(n),D=te.encode(t),k=crc(D),m=[[20,2],[2048,2],[0,2],[0,2],[33,2],[k,4],[D.length,4],[D.length,4],[N.length,2],[0,2]],H=u([0x04034b50,4],...m);P.push(H,N,D);const E=u([0x02014b50,4],[20,2],...m,[0,2],[0,2],[0,2],[0,4],[off,4]);C.push(E,N);cs+=E.length+N.length;off+=H.length+N.length+D.length});
- return new Blob([...P,...C,u([0x06054b50,4],[0,2],[0,2],[A.length,2],[A.length,2],[cs,4],[off,4],[0,2])],{type:ct+"officedocument.spreadsheetml.sheet"})}
-function baja(){const e=$("#ferr"),n=L.filas.filter(conAlgo);if(!L.modo){e.textContent="Elige primero cómo entra cada persona (paso 1).";return}if(!n.length){e.textContent="Agrega al menos a una persona.";return}e.textContent="";
- const c=cols(),t=c.map(x=>x[1]);t.b=1;const a=["Acceso: "+(L.modo==="liga"?"liga única por correo":"tarjeta con QR individual")];a.b=1;
- const b=xlsx([a,[""],t,...n.map(f=>c.map(([k])=>f[k].trim()))],c.map(([k])=>k==="a"?16:32)),l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="Participantes_The_Courage_to_Talk.xlsx";document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),9000);
- const p=pendientes().length;toast(p?`Descargada, con ${p} por completar`:"Lista descargada")}
+/* recibe: hoja en el Drive de Enrique, por Apps Script. Solo escribe; no se puede leer desde aquí */
+const ENDPOINT="https://script.google.com/macros/s/AKfycbzZ_P1SLLgNycFYmo77Ro_Cd4Oj7u6GFFBv8rk1lxq99DiJb0amavTAFc4dbPq_8SjA/exec";
+const recibo=()=>`<p class="aviso ok"><b>Listo, recibimos la lista.</b> ${L.env.n} ${L.env.n===1?"persona":"personas"} · ${esc(L.env.t)}</p>`;
+async function envia(b){const e=$("#ferr"),n=L.filas.filter(conAlgo),p=pendientes();const falla=t=>{e.textContent=t;b.disabled=false;b.textContent=L.env?"Enviar de nuevo":"Enviar la lista"};
+ if(!L.modo)return falla("Elige primero cómo entra cada persona (paso 1).");if(!n.length)return falla("Agrega al menos a una persona.");
+ const mal=p.filter(([,x])=>x.some(t=>t.includes("correo")));if(mal.length)return falla(`Revisa el correo de: ${mal.map(([i])=>"persona "+i).join(", ")}.`);
+ if(p.length&&!b.dataset.ok){b.dataset.ok=1;e.textContent=`Hay ${p.length} por completar. Puedes enviarla así y mandarla de nuevo cuando la tengas completa.`;b.textContent="Enviar así";return}
+ delete b.dataset.ok;e.textContent="";b.disabled=true;b.textContent="Enviando…";
+ try{const c=cols().map(x=>x[0]),r=await (await fetch(ENDPOINT,{method:"POST",body:JSON.stringify({modo:L.modo,filas:n.map(f=>Object.fromEntries(c.map(k=>[k,f[k].trim()])))})})).json();if(!r.ok)throw 0;
+  L.env={n:r.personas,t:new Date().toLocaleString("es-MX",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})};saveL();
+  if(ruta==="lista"){$("#res").innerHTML=recibo();b.disabled=false;b.textContent="Enviar de nuevo"}toast("Lista enviada")}
+ catch(x){falla("No se pudo enviar. Lo que escribiste sigue aquí: revisa tu conexión y vuelve a intentarlo.")}}
 document.addEventListener("paste",e=>{const f=e.target.closest&&e.target.closest(".fila");if(!f)return;const t=(e.clipboardData||window.clipboardData).getData("text");if(!/[\t\n]/.test(t.trim()))return;e.preventDefault();
  const c=cols(),c0=c.findIndex(x=>x[0]===e.target.dataset.k),r0=+f.dataset.f,R=t.replace(/\r/g,"").replace(/\n+$/,"").split("\n");
  R.slice(0,MAX-r0).forEach((l,i)=>l.split("\t").forEach((v,j)=>{const k=c[c0+j];if(!k)return;v=v.trim();if(k[0]==="a")v=AR.find(o=>o.toLowerCase()===v.toLowerCase())||v;L.filas[r0+i][k[0]]=v}));
  saveL();const y=scrollY;pinta();window.scrollTo(0,y);toast(R.length>MAX-r0?`Solo caben ${MAX} personas`:"Datos pegados")});
 function lee(){return{e:$("#e").value.trim(),d:$("#d").value.trim(),g:$("#g").value.trim(),f:$("#f").checked}}
-document.addEventListener("input",e=>{const fl=e.target.closest(".fila");if(fl&&e.target.dataset.k){const i=+fl.dataset.f;L.filas[i][e.target.dataset.k]=e.target.value;saveL();$("#ferr").textContent="";refresca(i);return}
+document.addEventListener("input",e=>{const fl=e.target.closest(".fila");if(fl&&e.target.dataset.k){const i=+fl.dataset.f;L.filas[i][e.target.dataset.k]=e.target.value;saveL();$("#ferr").textContent="";const bt=$("[data-envia]");if(bt.dataset.ok){delete bt.dataset.ok;bt.textContent=L.env?"Enviar de nuevo":"Enviar la lista"}refresca(i);return}
  if(e.target.name==="modo"){L.modo=e.target.value;saveL();const y=scrollY;pinta();window.scrollTo(0,y);$(`[name=modo][value=${L.modo}]`).focus({preventScroll:true});return}
  if(ruta==="persona"&&["e","d","g","f"].includes(e.target.id)){const v=lee();if(v.e||v.d||v.g)S.fb[actual]={...v,s:"borrador"};else delete S.fb[actual];save()}
  if(e.target.id==="f"){$("#chk").classList.remove("mal");$("#fe").textContent=""}
@@ -383,7 +379,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(b.id==="logo")return ir("inicio");
  if(d.ir)return ir(d.ir);
  if(d.abre){const f=b.parentNode,o=f.classList.toggle("open");b.setAttribute("aria-expanded",o);if(o)f.querySelector("input").focus();return}
- if("baja"in d)return baja();
+ if("envia"in d)return envia(b);
  if("borra"in d){if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Confirmar: borrar todo";return}L=vacia();saveL();pinta();toast("Lista borrada");return}
  if("yo"in d)return toast("Este eres tú. Elige a un compañero.");
  if(d.per)return ir("persona",+d.per);
