@@ -14,3 +14,6 @@ Ninguna cifra, nombre ni comentario corresponde a una empresa real.
 - developmind/360/: demo de evaluaciones 360 y 180 (Leadership for Execution™) para Coca-Cola FEMSA, con versión para computadora y teléfono.
 - `cambio/`: maqueta de Opteamist Change Management for Execution™ (preparación al cambio), con lectura por rol, valor en riesgo (supuestos de beneficio que se mueven) y cómo lo vive la gente; pensada primero para celular. Datos ficticios, sin captura de datos: lo que se escribe se queda en el navegador. No está ligada desde opteam.ist (18 de diciembre de 2026).
 - `cierre/`: maqueta de «Tu cierre de año» para prospectos de Opteamist: página personal por nombre (`?n=Nombre`), primero lo que lograron y aprendieron en 2026, luego una meta para el primer trimestre con su daruma (primer ojo al fijarla, segundo al lograrla) y su aterrizaje en acción, hábito e indicador. Datos ficticios, sin captura de datos: lo que se escribe se queda en el navegador; el correo y WhatsApp no envían nada. No está ligada desde opteam.ist (18 de diciembre de 2026).
+
+## american-tower/
+Demo de los formatos digitales de feedback de «The Courage to Talk» (American Tower, vía Developmind). Datos ficticios; nada se envía ni se guarda fuera del navegador. Se muestra en opteam.ist/developmind/american-tower. Retirar cuando termine el programa (sesión en enero de 2027).
