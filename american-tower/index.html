@@ -79,6 +79,16 @@ textarea::placeholder{color:#74767D}
 .tip{background:var(--soft);border-radius:14px;padding:22px}
 .tip h3{font-size:16px;font-weight:800;margin-bottom:10px}
 .tip dt{font-weight:700;font-size:15px;margin-top:10px}.tip dd{font-size:15px;color:var(--gray)}
+.aviso{background:var(--pink);border-radius:12px;padding:14px 18px;margin-top:20px;font-weight:600;max-width:760px}
+.pide .st{color:var(--red-d)}.pide .st:before{border-color:var(--red)}
+.na{border:1.5px solid var(--ink);border-radius:14px;padding:20px 22px;margin-top:24px}.na h3{font-size:18px;font-weight:800;margin-bottom:6px}.na .act{margin-top:16px}
+[hidden]{display:none!important}
+/* líder */
+.eq{list-style:none;margin:4px 0 40px}.eq li{display:grid;grid-template-columns:150px 1fr 330px;gap:20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.eq .track{min-width:0;display:flex}.eq .track i{border-radius:0}.eq .track .g{background:#8C8E96}.eq span{font-size:15px;color:var(--gray)}
+.rv{margin-bottom:36px}.rv h3{font-size:20px;font-weight:800}.rv h3 span{color:var(--red)}.rv .h{color:var(--gray);font-size:15px}
+.rv ul{list-style:none;margin-top:10px}.rv li{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.rv small{display:block;font-size:14.5px;color:var(--gray)}.rv small.ok{color:var(--ok);font-weight:700}.dec.dos{grid-template-columns:1fr 1fr}
 /* reporte */
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap;margin-bottom:20px}
 .seg button{padding:10px 18px;border-radius:9px;font-weight:700;min-height:44px}
@@ -101,9 +111,9 @@ textarea::placeholder{color:#74767D}
 .toast.on{opacity:1}
 .done{max-width:640px;padding:40px 0}
 @media(hover:hover){.btn:hover{background:var(--red-d)}.btn2:hover{border-color:var(--ink)}.pick:hover{border-color:var(--red);box-shadow:0 10px 26px rgba(0,0,0,.08)}.per:hover{border-color:var(--ink)}.dec button:hover{border-color:var(--ink)}}
-@media(max-width:900px){.home{grid-template-columns:1fr;gap:36px;min-height:0}.grid{grid-template-columns:repeat(3,1fr)}.form{grid-template-columns:1fr;gap:20px;grid-template-areas:"a" "b" "c";grid-template-rows:none}.form .fld:last-child{margin-bottom:0}.cards{grid-template-columns:1fr}.sum{grid-template-columns:1fr}}
+@media(max-width:900px){.home{grid-template-columns:1fr;gap:36px;min-height:0}.grid{grid-template-columns:repeat(3,1fr)}.form{grid-template-columns:1fr;gap:20px;grid-template-areas:"a" "b" "c";grid-template-rows:none}.form .fld:last-child{margin-bottom:0}.cards{grid-template-columns:1fr}.sum{grid-template-columns:1fr}.eq li{grid-template-columns:1fr;gap:6px}.rv li{grid-template-columns:1fr;gap:12px}}
 @media(max-width:620px){main{padding:28px 18px 56px}.bar{padding:10px 18px;gap:12px;flex-wrap:wrap}.bar .at{height:32px}.bar .dm{height:21px}
-nav{order:3;width:100%}nav button{flex:1;text-align:center;padding:8px 6px}
+nav{order:3;width:100%}nav button{flex:1 1 auto;text-align:center;padding:8px 6px;font-size:15px}
 .grid{grid-template-columns:1fr;gap:8px}.per{min-height:56px;flex-direction:row;align-items:center;gap:10px;padding:12px 16px}
 .key{grid-template-columns:1fr;gap:12px;padding:18px}.act .btn,.act .btn2,.foot .btn{width:100%}.seg{display:flex}.seg button{flex:1;padding:8px;text-align:center}.com{padding:18px 14px}.dec{gap:6px}.dec button{font-size:13.5px;padding:9px 2px;white-space:nowrap}.pick{padding:22px 20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -127,7 +137,7 @@ const inicial=()=>({
   12:{e:"Venir a una o dos juntas con clientes. Tu punto de vista nos ahorraría vueltas.",d:"Esperar a que te preguntemos para avisar que algo se detuvo.",f:true,s:"listo"},
   8:{e:"Pasar un resumen semanal de cómo van las implementaciones, aunque sea de tres líneas.",d:"",f:false,s:"borrador"},
   14:{e:"",d:"",f:false,s:"omitido"}},
- dec:{0:"mio",1:"mio",14:"mio",11:"calibro",10:"canalizo"},comp:"",ent:false,tab:"e"});
+ dec:{0:"mio",1:"mio",14:"mio",11:"calibro",10:"canalizo"},comp:"",ent:false,tab:"e",rev:{},pide:{},eq:0});
 /* tercer dato = quien escribe; todo va firmado */
 const R=[
  ["e","Avisarnos en cuanto veas que un proyecto va en serio, aunque todavía no esté firmado. Con dos semanas de anticipación ya puedo ir apartando gente.",6],
@@ -155,37 +165,42 @@ const R=[
  ["d","Mandar mensajes a las diez de la noche esperando respuesta. Si es urgente, mejor llámame.",2],
  ["d","Guardarte las cosas cuando algo no te parece. Se nota, y prefiero que me lo digas.",5]];
 const DEC={mio:["Lo hago mío","Me hace sentido y lo voy a accionar."],calibro:["Lo calibro","Necesito entenderlo mejor; lo platico."],canalizo:["Lo canalizo","Le toca a alguien más; se lo hago llegar."]};
-const ST={listo:"Listo",borrador:"Borrador",omitido:"Sin comentario",pendiente:"Pendiente"};
-const KEY="tctt-demo-v2";let S;
+const ST={listo:"Listo",borrador:"Borrador",omitido:"No aplica",pendiente:"Pendiente"};
+const KEY="tctt-demo-v3";let S;
 try{S=JSON.parse(sessionStorage.getItem(KEY))}catch(e){}
 S=S||inicial();
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $=s=>document.querySelector(s),app=$("#app");
+/* a quién marcó "No aplica" cada quien y qué le falta (datos ficticios) */
+const NA={2:[8,14],3:[15,10],4:[9,10],5:[13],6:[15],8:[2,12],9:[4],10:[4],12:[8],13:[5],14:[2],15:[3]},FALTA={3:[9],5:[12,14],10:[11],13:[4,6]};
+const de=(a,b)=>a===YO?({listo:"w",omitido:"na"})[st(b)]||"p":(NA[a]||[]).includes(b)?"na":(FALTA[a]||[]).includes(b)?"p":"w";
 const st=n=>S.fb[n]?S.fb[n].s:"pendiente";
 let ruta="inicio",actual=null,tt;
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2200)};
 function ir(r,n){ruta=r;actual=n||null;pinta();window.scrollTo(0,0);app.focus({preventScroll:true})}
 function pinta(){
- $("#nav").innerHTML=[["inicio","Inicio"],["escribir","Escribir"],["reporte","Mi reporte"]].map(([r,t])=>`<button data-ir="${r}" ${(ruta===r||(r==="escribir"&&["persona","entregado"].includes(ruta))||(r==="reporte"&&ruta==="cargo"))?'aria-current="page"':""}>${t}</button>`).join("");
- app.innerHTML=({inicio,escribir,persona,entregado,reporte,cargo})[ruta]();
+ $("#nav").innerHTML=[["inicio","Inicio"],["escribir","Escribir"],["reporte","Mi reporte"],["lider","Líder"]].map(([r,t])=>`<button data-ir="${r}" ${(ruta===r||(r==="escribir"&&["persona","entregado"].includes(ruta))||(r==="reporte"&&ruta==="cargo"))?'aria-current="page"':""}>${t}</button>`).join("");
+ app.innerHTML=({inicio,escribir,persona,entregado,reporte,cargo,lider})[ruta]();
 }
 function inicio(){return `<div class="home"><div><h1><small>The</small>Courage<br><em>to Talk</em></h1><p class="lead">Un espacio para decirnos lo que necesitamos unos de otros y hacernos cargo de lo que nos toca.</p></div>
 <div><button class="pick" data-ir="escribir"><span class="d">Día 1</span><div class="t">Lo que necesito de ti</div><div class="x">Escribe a tus compañeros qué necesitas que empiecen y que dejen de hacer.</div><span class="go">Escribir mi feedback →</span></button>
-<button class="pick" data-ir="reporte"><span class="d">Día 2</span><div class="t">Me hago cargo</div><div class="x">Lee lo que tus compañeros necesitan de ti y decide qué haces con cada comentario.</div><span class="go">Ver mi reporte →</span></button></div></div>`}
+<button class="pick" data-ir="reporte"><span class="d">Día 2</span><div class="t">Me hago cargo</div><div class="x">Lee lo que tus compañeros necesitan de ti y decide qué haces con cada comentario.</div><span class="go">Ver mi reporte →</span></button>
+<button class="pick" data-ir="lider"><span class="d">Para el líder</span><div class="t">Quién le escribe a quién</div><div class="x">Mira cómo va tu equipo y revisa a quiénes marcaron «No aplica».</div><span class="go">Ver a mi equipo →</span></button></div></div>`}
 function escribir(){const rev=otros.filter(n=>["listo","omitido"].includes(st(n))).length;
- return `<h1>Lo que necesito <em>de ti</em></h1><p class="lead">En este demo eres el ${P(YO)}. Elige a un compañero y escríbele; puedes ir en el orden que quieras.</p>
+ return `<h1>Lo que necesito <em>de ti</em></h1><p class="lead">En este demo eres el ${P(YO)}. Elige a un compañero y escríbele; puedes ir en el orden que quieras. Si no trabajan juntos, ábrelo y marca «No aplica».</p>
 <div class="prog"><b>${rev} de ${otros.length} personas</b><div class="track" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="${otros.length}" aria-valuenow="${rev}"><i style="width:${rev/otros.length*100}%"></i></div></div>
-${AREAS.map(([a,i,f])=>`<section class="area"><h3>${a}</h3><div class="grid">${Array.from({length:f-i+1},(_,k)=>i+k).map(n=>n===YO?`<button class="per yo" data-yo><span class="n">${P(n)}</span><span style="font-size:13.5px;font-weight:700">Tú</span></button>`:`<button class="per ${st(n)}" data-per="${n}"><span class="n">${P(n)}</span><span class="st">${ST[st(n)]}</span></button>`).join("")}</div></section>`).join("")}
-<div class="foot"><p>${rev<otros.length?`Te faltan ${otros.length-rev}. También puedes entregar solo lo que ya escribiste.`:"Ya revisaste a todos tus compañeros."}</p><button class="btn" data-ent>Entregar mi feedback</button></div>`}
+${AREAS.map(([a,i,f])=>`<section class="area"><h3>${a}</h3><div class="grid">${Array.from({length:f-i+1},(_,k)=>i+k).map(n=>n===YO?`<button class="per yo" data-yo><span class="n">${P(n)}</span><span style="font-size:13.5px;font-weight:700">Tú</span></button>`:`<button class="per ${st(n)}${S.pide[n]&&st(n)==="pendiente"?" pide":""}" data-per="${n}"><span class="n">${P(n)}</span><span class="st">${S.pide[n]&&st(n)==="pendiente"?"Vuelve a verlo":ST[st(n)]}</span></button>`).join("")}</div></section>`).join("")}
+<div class="foot"><p>${rev<otros.length?`Te faltan ${otros.length-rev}. Puedes entregar lo que llevas y completarlo después; tu líder verá los que falten.`:"Ya revisaste a todos tus compañeros."}</p><button class="btn" data-ent>Entregar mi feedback</button></div>`}
 function persona(){const n=actual,f=S.fb[n]||{e:"",d:"",f:false};
  return `<button class="link" data-ir="escribir">← Todos los participantes</button><h1>Para <em>${P(n)}</em></h1><p class="lead">${area(n)}</p>
+${S.pide[n]?`<p class="aviso">Tu líder cree que sí trabajan juntos. ¿Le escribes algo que les ayude, aunque sea breve?</p>`:st(n)==="omitido"?`<p class="aviso">Marcaste «No aplica». Si sí trabajan juntos, puedes escribirle aquí.</p>`:""}
 <div class="form"><div><div class="fld"><label for="e">Necesito que empieces a…</label><p class="h" id="he">Algo que te ayudaría y que hoy no pasa.</p><textarea id="e" aria-describedby="he" placeholder="Escribe, dicta o pega tu texto">${esc(f.e)}</textarea></div>
 <div class="fld"><label for="d">Necesito que dejes de…</label><p class="h" id="hd">Algo que hoy les complica trabajar juntos.</p><textarea id="d" aria-describedby="hd" placeholder="Escribe, dicta o pega tu texto">${esc(f.d)}</textarea></div>
 </div>
 <aside class="tip"><h3>Cómo lo decimos</h3><dl><dt>Hechos, no etiquetas</dt><dd>Qué pasó, si se repite y qué provoca.</dd><dt>En primera persona</dt><dd>«Yo necesito…», no «todos dicen…».</dd><dt>Kind, no nice</dt><dd>Lo importante, con respeto.</dd><dt>Para construir</dt><dd>Algo que sí está en sus manos cambiar.</dd></dl></aside>
 <div class="sig"><label class="chk" id="chk"><input type="checkbox" id="f" aria-describedby="fe" ${f.f?"checked":""}><span>Lo firmo con mi nombre<small>Me adueño de lo que escribí: lo dije con respeto, para construir, y puedo platicarlo de frente.</small></span></label><p class="err" id="fe" role="alert"></p>
-<div class="act"><button class="btn" data-guardar>Guardar y seguir</button><button class="btn2" data-omitir>No tengo comentario</button></div></div></div>`}
+<div class="act"><button class="btn" data-guardar>Guardar y seguir</button><button class="btn2" data-na>No aplica: no trabajamos juntos</button></div><div id="na" class="na" role="group" aria-label="Confirmar No aplica" hidden></div></div></div>`}
 function entregado(){const c=otros.filter(n=>st(n)==="listo").length;return `<div class="done"><h1>Listo, <em>gracias</em></h1><p class="lead">Entregaste feedback para ${c} ${c===1?"persona":"personas"}. Mañana cada quien recibirá su reporte y tendrá un momento a solas para leerlo.</p><div class="act"><button class="btn" data-ir="reporte">Ver cómo se recibe</button><button class="btn2" data-ir="escribir">Volver a mis comentarios</button></div></div>`}
 const nd=()=>R.filter((_,i)=>S.dec[i]).length;
 function barra(){const k=nd();return `<div class="prog"><b>${k} de ${R.length} comentarios con decisión</b><div class="track" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="${R.length}" aria-valuenow="${k}"><i style="width:${k/R.length*100}%"></i></div><button class="btn2" data-ir="cargo">Ver mi resumen</button></div>`}
@@ -199,6 +214,16 @@ function cargo(){const vac={mio:"Aún no eliges ninguno.",calibro:"Nada por acla
  return `<button class="link" data-ir="reporte">← Mi reporte</button><h1>Me hago <em>cargo</em></h1><p class="lead">Lo que decidiste hacer con cada comentario${nd()<R.length?`. Te faltan ${R.length-nd()} por decidir.`:"."}</p>
 <div class="sum">${Object.entries(DEC).map(([k,v])=>{const l=R.map((r,i)=>[r,i]).filter(([,i])=>S.dec[i]===k);return `<section><h3><span>${v[0]}</span><span>${l.length}</span></h3>${l.length?`<ul>${l.map(([r])=>`<li><small>${r[0]==="e"?"Empezar a":"Dejar de"}</small>${esc(r[1])}${k==="calibro"?` <b>Platicarlo con ${P(r[2])}.</b>`:` <span style="color:var(--gray)">— ${P(r[2])}</span>`}</li>`).join("")}</ul>`:`<p class="em">${vac[k]}</p>`}</section>`}).join("")}</div>
 <div class="fld" style="max-width:720px"><label for="comp">Con esto, me comprometo a…</label><p class="h" id="hc">Lo compartirás con el grupo alrededor de la mesa.</p><textarea id="comp" aria-describedby="hc" placeholder="Uno o dos compromisos concretos">${esc(S.comp)}</textarea><div class="act"><button class="btn" data-comp>Guardar mi compromiso</button></div></div>`}
+function lider(){const [a,i,f]=AREAS[S.eq],eq=Array.from({length:f-i+1},(_,k)=>i+k),todos=Array.from({length:15},(_,k)=>k+1);
+ const pares=eq.flatMap(x=>todos.filter(y=>y!==x&&(de(x,y)==="na"||(x===YO&&S.pide[y]&&S.rev[x+"-"+y]))).map(y=>[x,y]));
+ const fila=([x,y])=>{const k=x+"-"+y,o=de(y,x);return `<li><div><b>${P(x)} → ${P(y)}</b><small>${area(y)} · ${o==="w"?`${P(y)} sí le escribió`:o==="na"?"los dos marcaron lo mismo":`${P(y)} aún no le escribe`}</small>${S.rev[k]==="si"?`<small class="ok">Le llegará un recordatorio amable para volver a verlo.</small>`:""}</div><div class="dec dos" role="group" aria-label="Revisión"><button data-rev="ok" data-par="${k}" aria-pressed="${S.rev[k]==="ok"}">De acuerdo</button><button data-rev="si" data-par="${k}" aria-pressed="${S.rev[k]==="si"}">Sí trabajan juntos</button></div></li>`};
+ const A=pares.filter(([x,y])=>de(y,x)!=="na"),B=pares.filter(([x,y])=>de(y,x)==="na");
+ const bloque=(t,h,l,v)=>`<section class="rv"><h3>${t} <span>${l.length}</span></h3><p class="h">${h}</p>${l.length?`<ul>${l.map(fila).join("")}</ul>`:`<p class="h">${v}</p>`}</section>`;
+ return `<h1>Cómo va <em>mi equipo</em></h1><p class="lead">Ves quién le escribió a quién y quién marcó «No aplica». El contenido de los comentarios es privado y no aparece aquí.</p>
+<div class="seg" style="margin-top:26px" role="group" aria-label="Equipo">${AREAS.map(([t],k)=>`<button data-eq="${k}" aria-pressed="${S.eq===k}">${t}</button>`).join("")}</div>
+<ul class="eq">${eq.map(x=>{const c=t=>todos.filter(y=>y!==x&&de(x,y)===t).length,w=c("w"),n=c("na"),p=c("p");return `<li><b>${P(x)}</b><div class="track" aria-hidden="true"><i style="width:${w/14*100}%"></i><i class="g" style="width:${n/14*100}%"></i></div><span>${w} ${w===1?"escrito":"escritos"} · ${n} no aplica · ${p} ${p===1?"pendiente":"pendientes"}</span></li>`}).join("")}</ul>
+${bloque("Vale la pena revisar","Una persona marcó «No aplica» y la otra no.",A,"Nada por revisar.")}
+${bloque("Coinciden","Los dos marcaron que no trabajan juntos.",B,"Ninguno por ahora.")}`}
 function lee(){return{e:$("#e").value.trim(),d:$("#d").value.trim(),f:$("#f").checked}}
 document.addEventListener("input",e=>{
  if(ruta==="persona"&&["e","d","f"].includes(e.target.id)){const v=lee();if(v.e||v.d)S.fb[actual]={...v,s:"borrador"};else delete S.fb[actual];save()}
@@ -210,9 +235,16 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(d.ir)return ir(d.ir);
  if("yo"in d)return toast("Este eres tú. Elige a un compañero.");
  if(d.per)return ir("persona",+d.per);
+ if("na"in d){const v=lee(),q=$("#na");q.innerHTML=`<h3>«No aplica» es para quienes no trabajan juntos</h3><p>Si sí interactúan, vale la pena escribirle algo, aunque sea breve. Tu líder verá a quiénes marcaste así, por si hay algo que revisar.${v.e||v.d?" Se borrará lo que ya escribiste.":""}</p><div class="act"><button class="btn" data-omitir>Confirmo: no trabajamos juntos</button><button class="btn2" data-si>Sí trabajamos juntos, le escribo</button></div>`;q.hidden=false;$(".sig>.act").hidden=true;$("#chk").classList.remove("mal");$("#fe").textContent="";q.querySelector("button").focus();q.scrollIntoView({block:"nearest"});return}
+ if("si"in d){$("#na").hidden=true;$(".sig>.act").hidden=false;$("#e").focus();return}
+ if(d.eq){S.eq=+d.eq;save();const y=scrollY;pinta();window.scrollTo(0,y);return}
+ if(d.rev){const [x,y]=d.par.split("-").map(Number),k=d.par,q=S.rev[k]===d.rev;if(q)delete S.rev[k];else S.rev[k]=d.rev;
+  if(x===YO){if(S.rev[k]==="si"){delete S.fb[y];S.pide[y]=true}else{delete S.pide[y];if(st(y)==="pendiente")S.fb[y]={e:"",d:"",f:false,s:"omitido"}}}
+  save();const sy=scrollY;pinta();window.scrollTo(0,sy);const f=$(`[data-par="${k}"][data-rev="${d.rev}"]`);if(f)f.focus({preventScroll:true});return}
  if("guardar"in d||"omitir"in d){
   if("guardar"in d){const v=lee();if(!v.e&&!v.d){toast("Escribe al menos uno de los dos");$("#e").focus();return}if(!v.f){$("#chk").classList.add("mal");$("#fe").textContent="Para guardarlo, fírmalo con tu nombre.";$("#f").focus();return}S.fb[actual]={...v,s:"listo"};toast("Guardado para "+P(actual))}
-  else{const v=lee();if((v.e||v.d)&&!b.dataset.ok){b.dataset.ok=1;b.textContent="Sí, borrar y omitir";return}S.fb[actual]={e:"",d:"",f:false,s:"omitido"}}
+  else{S.fb[actual]={e:"",d:"",f:false,s:"omitido"};toast("«No aplica» para "+P(actual))}
+  delete S.pide[actual];delete S.rev[YO+"-"+actual];
   save();const pend=otros.filter(n=>["pendiente","borrador"].includes(st(n))),sig=pend.find(n=>n>actual)||pend[0];return sig?ir("persona",sig):ir("escribir")}
  if("ent"in d){S.ent=true;save();return ir("entregado")}
  if(d.tab){S.tab=d.tab;save();const y=scrollY;pinta();window.scrollTo(0,y);$(`[data-tab="${d.tab}"]`).focus({preventScroll:true});return}
