@@ -63,14 +63,16 @@ h2{font-size:22px;font-weight:800;line-height:1.2}
 .foot{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap}
 .foot p{flex:1;min-width:240px;color:var(--gray);font-size:15px}
 /* formulario */
-.form{display:grid;grid-template-columns:1fr 300px;gap:48px;margin-top:28px;align-items:start}
+.form{display:grid;grid-template-columns:1fr 300px;gap:0 48px;margin-top:28px;align-items:start;grid-template-areas:"a b" "c b";grid-template-rows:auto 1fr}
+.form>div{grid-area:a}.form>.tip{grid-area:b}.form>.sig{grid-area:c}
+.err{color:var(--red-d);font-weight:700;font-size:15px;margin-top:8px}.err:empty{display:none}
 .fld{margin-bottom:24px}
 .fld label{display:block;font-weight:800;font-size:20px}
 .fld .h{color:var(--gray);font-size:15px;margin:2px 0 8px}
 textarea{width:100%;min-height:132px;border:1.5px solid #B9BAC0;border-radius:12px;padding:14px 16px;font-size:17px;line-height:1.5;resize:vertical;background:#fff}
 textarea:focus{border-color:var(--red);outline:2px solid var(--pink)}
 textarea::placeholder{color:#74767D}
-.chk{display:flex;gap:12px;align-items:flex-start;padding:4px 0;cursor:pointer}
+.chk{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1.5px solid #B9BAC0;border-radius:12px;cursor:pointer}.chk:has(input:checked){border-color:var(--ink)}.chk.mal{border-color:var(--red);background:var(--pink)}.chk span{font-weight:700}.chk small{font-weight:400}
 .chk input{width:22px;height:22px;accent-color:var(--red);margin-top:1px;flex:0 0 auto}
 .chk span small{display:block;color:var(--gray);font-size:14.5px}
 .act{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
@@ -99,7 +101,7 @@ textarea::placeholder{color:#74767D}
 .toast.on{opacity:1}
 .done{max-width:640px;padding:40px 0}
 @media(hover:hover){.btn:hover{background:var(--red-d)}.btn2:hover{border-color:var(--ink)}.pick:hover{border-color:var(--red);box-shadow:0 10px 26px rgba(0,0,0,.08)}.per:hover{border-color:var(--ink)}.dec button:hover{border-color:var(--ink)}}
-@media(max-width:900px){.home{grid-template-columns:1fr;gap:36px;min-height:0}.grid{grid-template-columns:repeat(3,1fr)}.form{grid-template-columns:1fr;gap:28px}.cards{grid-template-columns:1fr}.sum{grid-template-columns:1fr}}
+@media(max-width:900px){.home{grid-template-columns:1fr;gap:36px;min-height:0}.grid{grid-template-columns:repeat(3,1fr)}.form{grid-template-columns:1fr;gap:20px;grid-template-areas:"a" "b" "c";grid-template-rows:none}.form .fld:last-child{margin-bottom:0}.cards{grid-template-columns:1fr}.sum{grid-template-columns:1fr}}
 @media(max-width:620px){main{padding:28px 18px 56px}.bar{padding:10px 18px;gap:12px;flex-wrap:wrap}.bar .at{height:32px}.bar .dm{height:21px}
 nav{order:3;width:100%}nav button{flex:1;text-align:center;padding:8px 6px}
 .grid{grid-template-columns:1fr;gap:8px}.per{min-height:56px;flex-direction:row;align-items:center;gap:10px;padding:12px 16px}
@@ -120,41 +122,41 @@ const inicial=()=>({
  fb:{
   2:{e:"A compartir con el equipo cómo preparas tus visitas. La vez que me pasaste tus notas llegué mucho mejor a la junta.",d:"Quedarte con las dudas hasta el final. Si algo no cuadra, dilo en la junta y lo vemos ahí.",f:true,s:"listo"},
   6:{e:"Avisarme en cuanto veas que una fecha se puede mover, aunque no estés seguro. Prefiero hablarlo con el cliente a tiempo.",d:"Contestar «ya casi» cuando hay un atorón. Si me dices qué falta, te ayudo a conseguirlo.",f:true,s:"listo"},
-  7:{e:"Explicarnos las restricciones técnicas en palabras sencillas. Cuando lo hiciste con el último proyecto, el cliente lo entendió a la primera.",d:"",f:false,s:"listo"},
+  7:{e:"Explicarnos las restricciones técnicas en palabras sencillas. Cuando lo hiciste con el último proyecto, el cliente lo entendió a la primera.",d:"",f:true,s:"listo"},
   11:{e:"Decirme desde el inicio qué cláusulas son las que más tardan. Así yo preparo al cliente.",d:"Mandar las observaciones en varias tandas. En una sola me ayudas muchísimo.",f:true,s:"listo"},
-  12:{e:"Venir a una o dos juntas con clientes. Tu punto de vista nos ahorraría vueltas.",d:"Esperar a que te preguntemos para avisar que algo se detuvo.",f:false,s:"listo"},
+  12:{e:"Venir a una o dos juntas con clientes. Tu punto de vista nos ahorraría vueltas.",d:"Esperar a que te preguntemos para avisar que algo se detuvo.",f:true,s:"listo"},
   8:{e:"Pasar un resumen semanal de cómo van las implementaciones, aunque sea de tres líneas.",d:"",f:false,s:"borrador"},
   14:{e:"",d:"",f:false,s:"omitido"}},
  dec:{0:"mio",1:"mio",14:"mio",11:"calibro",10:"canalizo"},comp:"",ent:false,tab:"e"});
-/* de = quien escribe (solo se muestra si firmó) */
+/* tercer dato = quien escribe; todo va firmado */
 const R=[
  ["e","Avisarnos en cuanto veas que un proyecto va en serio, aunque todavía no esté firmado. Con dos semanas de anticipación ya puedo ir apartando gente.",6],
- ["e","Mandarnos el contexto completo desde el primer correo: qué quiere el cliente, qué ya le ofreciste y qué sí se puede negociar. Cuando lo tengo, el contrato sale mucho más rápido.",0],
+ ["e","Mandarnos el contexto completo desde el primer correo: qué quiere el cliente, qué ya le ofreciste y qué sí se puede negociar. Cuando lo tengo, el contrato sale mucho más rápido.",12],
  ["e","Compartirnos lo que te funciona con los clientes difíciles. Se te da muy bien y nos lo cuentas poquito :)",3],
- ["e","Contestar aunque sea con un «lo veo mañana». Cuando no sé si lo leíste, me quedo en pausa.",0],
+ ["e","Contestar aunque sea con un «lo veo mañana». Cuando no sé si lo leíste, me quedo en pausa.",10],
  ["e","Preguntarme qué tan viable es una fecha antes de dársela al cliente. Con una llamada de cinco minutos me basta.",9],
  ["e","1) Decirnos cuál contrato va primero. 2) Decirnos por qué. Con eso yo me organizo.",11],
- ["e","Invitar a alguien de Operaciones a la primera visita. En la última que hicimos juntos resolvimos ahí mismo tres dudas que normalmente nos toman una semana.",0],
+ ["e","Invitar a alguien de Operaciones a la primera visita. En la última que hicimos juntos resolvimos ahí mismo tres dudas que normalmente nos toman una semana.",8],
  ["e","Pedir ayuda más pronto. A veces cargas un tema por tu cuenta y nos enteramos cuando ya está encima.",4],
- ["e","Cerrar las juntas diciendo quién hace qué y para cuándo.",0],
+ ["e","Cerrar las juntas diciendo quién hace qué y para cuándo.",5],
  ["e","Contarnos cómo terminan las cosas. Muchas veces entregamos el contrato y ya no supimos si se firmó.",13],
  ["e","Apartar media hora a la semana entre Ventas y Legal para revisar pendientes. Nos ahorraría muchísimos mensajes.",15],
- ["e","Decir con más confianza «no sé, lo reviso». Te lo digo con cariño: nadie espera que tengas todas las respuestas.",0],
- ["e","Cuidar también nuestros tiempos frente al cliente, así como cuidas los suyos frente a nosotros.",0],
- ["d","Marcar todo como urgente. Cuando todo es urgente, ya no sé por dónde empezar.",0],
+ ["e","Decir con más confianza «no sé, lo reviso». Te lo digo con cariño: nadie espera que tengas todas las respuestas.",2],
+ ["e","Cuidar también nuestros tiempos frente al cliente, así como cuidas los suyos frente a nosotros.",7],
+ ["d","Marcar todo como urgente. Cuando todo es urgente, ya no sé por dónde empezar.",11],
  ["d","Escribirle a mi jefe antes de hablar conmigo. Si me buscas primero, casi siempre lo resolvemos el mismo día.",12],
- ["d","Dar por hecho que leímos toda la cadena de correos. Un resumen de tres líneas hasta arriba nos salva.",0],
+ ["d","Dar por hecho que leímos toda la cadena de correos. Un resumen de tres líneas hasta arriba nos salva.",13],
  ["d","Cambiar el alcance por WhatsApp. Se nos pierde y luego cada quien trae una versión distinta.",7],
- ["d","Prometer fechas sin consultarnos. Entiendo la presión del cliente, pero cuando no llegamos quedamos mal todos.",0],
+ ["d","Prometer fechas sin consultarnos. Entiendo la presión del cliente, pero cuando no llegamos quedamos mal todos.",6],
  ["d","Llegar a la junta con la decisión ya tomada. A veces traemos una mejor opción y ya no hay espacio para platicarla.",10],
  ["d","Soltar el tema cuando se firma. Justo ahí empieza lo más pesado para nosotros, y nos ayudaría tenerte cerca.",8],
  ["d","Ver las observaciones de Legal como un freno. La intención es cuidarte a ti y al cliente.",14],
- ["d","Interrumpir cuando alguien explica un riesgo. Sé que es por las prisas, pero la mitad se queda sin decir.",0],
+ ["d","Interrumpir cuando alguien explica un riesgo. Sé que es por las prisas, pero la mitad se queda sin decir.",15],
  ["d","Mandar mensajes a las diez de la noche esperando respuesta. Si es urgente, mejor llámame.",2],
  ["d","Guardarte las cosas cuando algo no te parece. Se nota, y prefiero que me lo digas.",5]];
 const DEC={mio:["Lo hago mío","Me hace sentido y lo voy a accionar."],calibro:["Lo calibro","Necesito entenderlo mejor; lo platico."],canalizo:["Lo canalizo","Le toca a alguien más; se lo hago llegar."]};
 const ST={listo:"Listo",borrador:"Borrador",omitido:"Sin comentario",pendiente:"Pendiente"};
-const KEY="tctt-demo-v1";let S;
+const KEY="tctt-demo-v2";let S;
 try{S=JSON.parse(sessionStorage.getItem(KEY))}catch(e){}
 S=S||inicial();
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -172,17 +174,18 @@ function inicio(){return `<div class="home"><div><h1><small>The</small>Courage<b
 <div><button class="pick" data-ir="escribir"><span class="d">Día 1</span><div class="t">Lo que necesito de ti</div><div class="x">Escribe a tus compañeros qué necesitas que empiecen y que dejen de hacer.</div><span class="go">Escribir mi feedback →</span></button>
 <button class="pick" data-ir="reporte"><span class="d">Día 2</span><div class="t">Me hago cargo</div><div class="x">Lee lo que tus compañeros necesitan de ti y decide qué haces con cada comentario.</div><span class="go">Ver mi reporte →</span></button></div></div>`}
 function escribir(){const rev=otros.filter(n=>["listo","omitido"].includes(st(n))).length;
- return `<h1>Lo que necesito <em>de ti</em></h1><p class="lead">Elige a una persona y escríbele. Puedes ir en el orden que quieras y regresar cuando gustes.</p>
+ return `<h1>Lo que necesito <em>de ti</em></h1><p class="lead">En este demo eres el ${P(YO)}. Elige a un compañero y escríbele; puedes ir en el orden que quieras.</p>
 <div class="prog"><b>${rev} de ${otros.length} personas</b><div class="track" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="${otros.length}" aria-valuenow="${rev}"><i style="width:${rev/otros.length*100}%"></i></div></div>
-${AREAS.map(([a,i,f])=>`<section class="area"><h3>${a}</h3><div class="grid">${Array.from({length:f-i+1},(_,k)=>i+k).map(n=>n===YO?`<div class="per yo"><span class="n">${P(n)}</span><span style="font-size:13.5px;font-weight:700">Tú</span></div>`:`<button class="per ${st(n)}" data-per="${n}"><span class="n">${P(n)}</span><span class="st">${ST[st(n)]}</span></button>`).join("")}</div></section>`).join("")}
+${AREAS.map(([a,i,f])=>`<section class="area"><h3>${a}</h3><div class="grid">${Array.from({length:f-i+1},(_,k)=>i+k).map(n=>n===YO?`<button class="per yo" data-yo><span class="n">${P(n)}</span><span style="font-size:13.5px;font-weight:700">Tú</span></button>`:`<button class="per ${st(n)}" data-per="${n}"><span class="n">${P(n)}</span><span class="st">${ST[st(n)]}</span></button>`).join("")}</div></section>`).join("")}
 <div class="foot"><p>${rev<otros.length?`Te faltan ${otros.length-rev}. También puedes entregar solo lo que ya escribiste.`:"Ya revisaste a todos tus compañeros."}</p><button class="btn" data-ent>Entregar mi feedback</button></div>`}
 function persona(){const n=actual,f=S.fb[n]||{e:"",d:"",f:false};
  return `<button class="link" data-ir="escribir">← Todos los participantes</button><h1>Para <em>${P(n)}</em></h1><p class="lead">${area(n)}</p>
 <div class="form"><div><div class="fld"><label for="e">Necesito que empieces a…</label><p class="h" id="he">Algo que te ayudaría y que hoy no pasa.</p><textarea id="e" aria-describedby="he" placeholder="Escribe, dicta o pega tu texto">${esc(f.e)}</textarea></div>
 <div class="fld"><label for="d">Necesito que dejes de…</label><p class="h" id="hd">Algo que hoy les complica trabajar juntos.</p><textarea id="d" aria-describedby="hd" placeholder="Escribe, dicta o pega tu texto">${esc(f.d)}</textarea></div>
-<label class="chk"><input type="checkbox" id="f" ${f.f?"checked":""}><span>Firmar con mi nombre<small>Así sabrá con quién platicarlo. Si no lo marcas, llega sin firma.</small></span></label>
-<div class="act"><button class="btn" data-guardar>Guardar y seguir</button><button class="btn2" data-omitir>No tengo comentario</button></div></div>
-<aside class="tip"><h3>Para que se entienda bien</h3><dl><dt>El hecho</dt><dd>Qué pasó, sin adjetivos.</dd><dt>El patrón</dt><dd>Si se repite, dilo.</dd><dt>El impacto</dt><dd>Qué provoca en la relación o en el negocio.</dd></dl><p style="font-size:15px;margin-top:16px">Se entrega tal como lo escribes. Lo que quieras reconocerle se lo dirás en persona, al cierre.</p></aside></div>`}
+</div>
+<aside class="tip"><h3>Cómo lo decimos</h3><dl><dt>Hechos, no etiquetas</dt><dd>Qué pasó, si se repite y qué provoca.</dd><dt>En primera persona</dt><dd>«Yo necesito…», no «todos dicen…».</dd><dt>Kind, no nice</dt><dd>Lo importante, con respeto.</dd><dt>Para construir</dt><dd>Algo que sí está en sus manos cambiar.</dd></dl></aside>
+<div class="sig"><label class="chk" id="chk"><input type="checkbox" id="f" aria-describedby="fe" ${f.f?"checked":""}><span>Lo firmo con mi nombre<small>Me adueño de lo que escribí: lo dije con respeto, para construir, y puedo platicarlo de frente.</small></span></label><p class="err" id="fe" role="alert"></p>
+<div class="act"><button class="btn" data-guardar>Guardar y seguir</button><button class="btn2" data-omitir>No tengo comentario</button></div></div></div>`}
 function entregado(){const c=otros.filter(n=>st(n)==="listo").length;return `<div class="done"><h1>Listo, <em>gracias</em></h1><p class="lead">Entregaste feedback para ${c} ${c===1?"persona":"personas"}. Mañana cada quien recibirá su reporte y tendrá un momento a solas para leerlo.</p><div class="act"><button class="btn" data-ir="reporte">Ver cómo se recibe</button><button class="btn2" data-ir="escribir">Volver a mis comentarios</button></div></div>`}
 const nd=()=>R.filter((_,i)=>S.dec[i]).length;
 function barra(){const k=nd();return `<div class="prog"><b>${k} de ${R.length} comentarios con decisión</b><div class="track" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="${R.length}" aria-valuenow="${k}"><i style="width:${k/R.length*100}%"></i></div><button class="btn2" data-ir="cargo">Ver mi resumen</button></div>`}
@@ -191,22 +194,24 @@ function reporte(){const c=t=>R.filter(r=>r[0]===t).length;
 <div class="key">${Object.values(DEC).map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("")}</div>
 <div id="barra">${barra()}</div>
 <div class="seg" role="group" aria-label="Tipo de comentario"><button data-tab="e" aria-pressed="${S.tab==="e"}">Empieza a… (${c("e")})</button><button data-tab="d" aria-pressed="${S.tab==="d"}">Deja de… (${c("d")})</button></div>
-<div class="cards">${R.map((r,i)=>r[0]!==S.tab?"":`<article class="com"><p>${esc(r[1])}</p><div class="by">${r[2]?`${P(r[2])} · ${area(r[2])}`:"Sin firma"}</div><div class="dec" role="group" aria-label="Qué hago con este comentario">${Object.entries(DEC).map(([k,v])=>`<button data-dec="${k}" data-i="${i}" aria-pressed="${S.dec[i]===k}">${v[0]}</button>`).join("")}</div></article>`).join("")}</div>`}
+<div class="cards">${R.map((r,i)=>r[0]!==S.tab?"":`<article class="com"><p>${esc(r[1])}</p><div class="by">${P(r[2])} · ${area(r[2])}</div><div class="dec" role="group" aria-label="Qué hago con este comentario">${Object.entries(DEC).map(([k,v])=>`<button data-dec="${k}" data-i="${i}" aria-pressed="${S.dec[i]===k}">${v[0]}</button>`).join("")}</div></article>`).join("")}</div>`}
 function cargo(){const vac={mio:"Aún no eliges ninguno.",calibro:"Nada por aclarar todavía.",canalizo:"Nada por canalizar todavía."};
  return `<button class="link" data-ir="reporte">← Mi reporte</button><h1>Me hago <em>cargo</em></h1><p class="lead">Lo que decidiste hacer con cada comentario${nd()<R.length?`. Te faltan ${R.length-nd()} por decidir.`:"."}</p>
-<div class="sum">${Object.entries(DEC).map(([k,v])=>{const l=R.map((r,i)=>[r,i]).filter(([,i])=>S.dec[i]===k);return `<section><h3><span>${v[0]}</span><span>${l.length}</span></h3>${l.length?`<ul>${l.map(([r])=>`<li><small>${r[0]==="e"?"Empezar a":"Dejar de"}</small>${esc(r[1])}${r[2]&&k==="calibro"?` <b>Platicarlo con ${P(r[2])}.</b>`:""}</li>`).join("")}</ul>`:`<p class="em">${vac[k]}</p>`}</section>`}).join("")}</div>
+<div class="sum">${Object.entries(DEC).map(([k,v])=>{const l=R.map((r,i)=>[r,i]).filter(([,i])=>S.dec[i]===k);return `<section><h3><span>${v[0]}</span><span>${l.length}</span></h3>${l.length?`<ul>${l.map(([r])=>`<li><small>${r[0]==="e"?"Empezar a":"Dejar de"}</small>${esc(r[1])}${k==="calibro"?` <b>Platicarlo con ${P(r[2])}.</b>`:` <span style="color:var(--gray)">— ${P(r[2])}</span>`}</li>`).join("")}</ul>`:`<p class="em">${vac[k]}</p>`}</section>`}).join("")}</div>
 <div class="fld" style="max-width:720px"><label for="comp">Con esto, me comprometo a…</label><p class="h" id="hc">Lo compartirás con el grupo alrededor de la mesa.</p><textarea id="comp" aria-describedby="hc" placeholder="Uno o dos compromisos concretos">${esc(S.comp)}</textarea><div class="act"><button class="btn" data-comp>Guardar mi compromiso</button></div></div>`}
 function lee(){return{e:$("#e").value.trim(),d:$("#d").value.trim(),f:$("#f").checked}}
 document.addEventListener("input",e=>{
  if(ruta==="persona"&&["e","d","f"].includes(e.target.id)){const v=lee();if(v.e||v.d)S.fb[actual]={...v,s:"borrador"};else delete S.fb[actual];save()}
+ if(e.target.id==="f"){$("#chk").classList.remove("mal");$("#fe").textContent=""}
  if(e.target.id==="comp"){S.comp=e.target.value;save()}});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(b.id==="reset"){S=inicial();save();ir("inicio");toast("Demo reiniciado");return}
  if(b.id==="logo")return ir("inicio");
  if(d.ir)return ir(d.ir);
+ if("yo"in d)return toast("Este eres tú. Elige a un compañero.");
  if(d.per)return ir("persona",+d.per);
  if("guardar"in d||"omitir"in d){
-  if("guardar"in d){const v=lee();if(!v.e&&!v.d){toast("Escribe al menos uno de los dos");$("#e").focus();return}S.fb[actual]={...v,s:"listo"};toast("Guardado para "+P(actual))}
+  if("guardar"in d){const v=lee();if(!v.e&&!v.d){toast("Escribe al menos uno de los dos");$("#e").focus();return}if(!v.f){$("#chk").classList.add("mal");$("#fe").textContent="Para guardarlo, fírmalo con tu nombre.";$("#f").focus();return}S.fb[actual]={...v,s:"listo"};toast("Guardado para "+P(actual))}
   else{const v=lee();if((v.e||v.d)&&!b.dataset.ok){b.dataset.ok=1;b.textContent="Sí, borrar y omitir";return}S.fb[actual]={e:"",d:"",f:false,s:"omitido"}}
   save();const pend=otros.filter(n=>["pendiente","borrador"].includes(st(n))),sig=pend.find(n=>n>actual)||pend[0];return sig?ir("persona",sig):ir("escribir")}
  if("ent"in d){S.ent=true;save();return ir("entregado")}
